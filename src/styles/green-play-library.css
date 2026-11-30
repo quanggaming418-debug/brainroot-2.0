@@ -1,0 +1,332 @@
+/* ==========================================================================
+   BR-T047 — Green Play "The Play Garden" (/games)
+   Modern × Cozy Storybook × 2.5D. Scoped to .gpl-*; reuses repo tokens (tokens.css).
+   Layers: L00 base gradient · L01 sky · L02 garden · L03 art/mascot · L04 content · L05 foliage edges.
+   All SVG layers share one 1600×900 canvas and the same cover anchor.
+   ========================================================================== */
+
+.gpl-page {
+  --gpl-surface: #fffdf7;
+  --gpl-card-border: #ddd3bd;
+  --gpl-cta: var(--color-forest);
+  --gpl-cta-hover: var(--color-forest-deep);
+  --gpl-muted: var(--color-ink-muted);
+  --gpl-max: 1180px;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+/* Stage: own stacking context; clipping stays inside the stage (never header/footer). */
+.gpl-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(180deg, #f6eee0 0%, var(--color-ivory) 100%); /* L00 */
+  padding: 0 32px 56px;
+}
+
+.gpl-environment {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gpl-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gpl-layer--sky { z-index: 0; }
+.gpl-layer--garden { z-index: 1; }
+/* Foliage stays on the edges; content cards sit above it (z 3). */
+.gpl-layer--foliage { z-index: 2; }
+
+.gpl-leaf,
+.gpl-sparkle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.gpl-leaf { width: 40px; height: auto; }
+.gpl-leaf--left { left: 20%; top: 96px; transform: rotate(-25deg); }
+.gpl-leaf--right { right: 21%; top: 128px; transform: rotate(30deg) scaleX(-1); }
+.gpl-sparkle { width: 22px; height: 22px; left: 71%; top: 64px; opacity: 0.7; }
+
+/* L04 — content */
+.gpl-content {
+  position: relative;
+  z-index: 3;
+  width: min(100%, var(--gpl-max));
+  margin: 0 auto;
+}
+
+.gpl-breadcrumbs {
+  padding-top: 10px;
+}
+
+/* Soft backdrop so the trail stays readable over the tree layer. */
+.gpl-breadcrumbs .breadcrumbs {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 247, 0.78);
+}
+
+.gpl-intro {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.gpl-intro__eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-forest);
+}
+
+.gpl-intro__title {
+  margin: 6px 0 8px;
+  font-size: clamp(48px, 4.3vw, 64px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.gpl-intro__text {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-ink);
+  text-shadow: 0 0 14px rgba(255, 250, 238, 0.9);
+}
+
+/* Library: two equal columns, data-driven, no carousel. */
+.gpl-library {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1120px;
+  margin: 104px auto 0;
+  align-items: stretch;
+}
+
+.gpl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--gpl-surface);
+  border: 1px solid var(--gpl-card-border);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(38, 59, 49, 0.12), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth);
+}
+
+.gpl-card:hover,
+.gpl-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(38, 59, 49, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+/* Mascot peeking over the top edge; never over text or CTA. */
+.gpl-card__mascot {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 16px);
+  width: 110px;
+  height: 110px;
+  margin-left: -55px;
+  pointer-events: none;
+  z-index: 1;
+  animation: gpl-mascot-idle 8s ease-in-out infinite;
+}
+
+.gpl-card:nth-child(2) .gpl-card__mascot { animation-delay: -4s; }
+
+.gpl-card__mascot-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity var(--duration-base) ease;
+}
+
+.gpl-card__mascot-img--winking { opacity: 0; }
+.gpl-card:hover .gpl-card__mascot-img--winking,
+.gpl-card:focus-within .gpl-card__mascot-img--winking { opacity: 1; }
+.gpl-card:hover .gpl-card__mascot-img--peeking,
+.gpl-card:focus-within .gpl-card__mascot-img--peeking { opacity: 0; }
+
+@keyframes gpl-mascot-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* L03 — artwork, 16:9 with a controlled height so both CTAs fit the first screen. */
+.gpl-card__art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 224px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eee6d2;
+}
+
+.gpl-card__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-base) var(--ease-smooth);
+}
+
+.gpl-card__art--o-an-quan-xanh { background: #dfe9c9; }
+.gpl-card__art--o-an-quan-xanh img { object-fit: contain; }
+
+.gpl-card:hover .gpl-card__art img,
+.gpl-card:focus-within .gpl-card__art img { transform: scale(1.03); }
+
+/* OFF build neutral artwork: abstract 10 + 2 pit pattern drawn in CSS. */
+.gpl-card__art--neutral {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #eef4e2, #d7e6cf);
+}
+
+.gpl-neutral-board {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 74%;
+  padding: 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.75);
+  box-shadow: inset 0 0 0 2px rgba(99, 137, 76, 0.25);
+}
+
+.gpl-neutral-board__end {
+  flex: 0 0 15%;
+  border-radius: 999px;
+  background: rgba(166, 198, 182, 0.55);
+}
+
+.gpl-neutral-board__pits {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.gpl-neutral-board__pit {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(99, 137, 76, 0.22);
+}
+
+.gpl-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.gpl-card__title {
+  margin: 16px 0 2px;
+  font-size: 28px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.gpl-card__edition {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gpl-muted);
+}
+
+/* flex:1 keeps both CTAs on the same baseline when descriptions differ in length. */
+.gpl-card__description {
+  flex: 1;
+  margin: 8px 0 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.gpl-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  border-radius: var(--radius-pill);
+  background: var(--gpl-cta);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color var(--duration-base) ease;
+}
+
+.gpl-card__cta:hover { background: var(--gpl-cta-hover); }
+
+.gpl-card__cta:focus-visible {
+  outline: 3px solid var(--color-peach);
+  outline-offset: 4px;
+}
+
+.gpl-card__cta-arrow {
+  transition: transform var(--duration-base) var(--ease-smooth);
+}
+
+.gpl-card__cta:hover .gpl-card__cta-arrow { transform: translateX(3px); }
+
+@media (min-width: 1700px) {
+  .gpl-page { --gpl-max: 1360px; }
+  .gpl-library { max-width: 1240px; }
+  .gpl-card__art { max-height: 260px; }
+}
+
+/* Small screens: smoke only (Desktop-only policy); keep content readable, no clipping. */
+@media (max-width: 900px) {
+  .gpl-stage { padding: 0 16px 40px; }
+  .gpl-library { grid-template-columns: minmax(0, 1fr); gap: 112px; margin-top: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpl-card,
+  .gpl-card__art img,
+  .gpl-card__mascot-img,
+  .gpl-card__cta,
+  .gpl-card__cta-arrow {
+    transition: none;
+  }
+
+  .gpl-card__mascot { animation: none; }
+
+  .gpl-card:hover,
+  .gpl-card:focus-within,
+  .gpl-card:hover .gpl-card__art img,
+  .gpl-card:focus-within .gpl-card__art img,
+  .gpl-card__cta:hover .gpl-card__cta-arrow {
+    transform: none;
+  }
+}

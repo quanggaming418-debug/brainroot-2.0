@@ -3,3 +3,30 @@
 Append mỗi phiên theo [WORK_LOG_TEMPLATE.md](../templates/WORK_LOG_TEMPLATE.md) và quy tắc [AGENTS.md](../AGENTS.md).
 
 Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_LOG.md).
+
+## Session — 2026-11-30 13:47+07:00 — Claude Code — BR-T047
+
+- **Agent và model** — Claude Code, Claude Opus 5.5 (phiên cloud claude.ai, có cầu nối tới máy Product Owner).
+- **Task, mục tiêu và trạng thái** — BR-T047 Green Play "The Play Garden": `TODO` → `IN_REVIEW` (chờ CI, merge, deploy FULL). PO duyệt phạm vi, cho phép G0–G5 có điều kiện.
+- **Git baseline** — Workspace cloud `brainroot-2.0`, `origin/main` = `cfcb89c` (BR-T046) sau `git fetch`, không có thay đổi chưa commit; nhánh `claude/br-t047-green-play` tách từ `cfcb89c`. Máy PO (`C:\Users\Windows\OneDrive\Documents\brainroot-2.0`) cũng ở `main` `cfcb89c`, chỉ có các thư mục local được giữ (`brainroot-assets/`, `brainroot-assets-v1/`, `tools/`, `internal-data/`, `dist-full/`); không đụng tới. Task ID BR-T047 chưa dùng trong repo.
+- **Context đã đọc** — AGENTS.md, CLAUDE.md, PROJECT_STATE, TASKS, OPEN_QUESTIONS, HANDOFF (BR-T046/BR-T045), RELEASE_PLAYBOOK, QUALITY_AND_TESTING; DesignKit ngoài repo (README, DESIGN_BRIEF, DESIGN_TOKENS, COMPONENT_SPEC, ASSET_MANIFEST, I18N_CONTENT, ACCEPTANCE_CRITERIA, RELEASE_CHECKLIST, PACKAGE_QA, preview HTML/PNG, concept board).
+- **Phạm vi và dependency** — Chỉ `main` của `/games`; không sửa header/footer chung, route, engine, luật, dữ liệu thẻ, i18n toàn cục, prototype 3D.
+- **Thay đổi và lý do** —
+  - `src/pages/GameLibraryPage.tsx`: viết lại thành breadcrumb + intro (H1 duy nhất) + 2 card dữ liệu hóa.
+  - Mới: `src/data/greenPlayLibrary.ts` (copy VI/EN từ I18N_CONTENT, nhãn edition/CTA theo chế độ OQ V2), `src/components/games/{GameLibraryCard,GreenPlayEnvironment}.tsx`, `src/components/games/greenPlayLibraryArt.ts`, `src/styles/green-play-library.css` (scoped `.gpl-*`, dùng token repo).
+  - Asset: 11 tệp runtime vào `public/assets/green-play/br-t047/` theo target manifest; ảnh bàn V2 vào `src/assets/green-play-library/o-an-quan-board.webp` (đổi tên/vị trí so với manifest để gate được trong OFF). Không đưa pose dự phòng, ảnh nguồn crop, concept board, screenshot gameplay hay tài liệu kit vào repo.
+  - `vite.config.ts` (`oqv2Gate`): khi OFF, import ảnh bàn V2 trả về chuỗi rỗng nên tệp không được phát vào `dist/`. `scripts/check-oqv2-isolation.mjs`: chế độ OFF thêm điều kiện bắt `o-an-quan-board` trong tên tệp (siết, không nới).
+  - Xóa (đã kiểm toán tham chiếu): `src/components/games/GreenPlayPavilionBanner.tsx`, `src/components/games/GameProductShowcase.tsx`, `src/styles/green-play-pavilion.css` (chỉ thư viện cũ dùng). Giữ `vis-006-*`/`vis-008-*` vì `oanquan3d-prototype.css`, trang chi tiết OQ và landing còn dùng; giữ `getGreenPlayLibraryCopy`/dữ liệu cũ trong `siteCopy.ts`/`games.ts` để không đụng i18n toàn cục và test cũ.
+  - Test mới `tests/br-t047-green-play-library.test.ts` (7 test: 2 card, route theo chế độ, chỉ FULL ghi 100 thẻ, VI/EN + accessible name, SHA-256 asset, không section thừa).
+- **Quyết định kỹ thuật và trade-off** — Nền là 4 lớp SVG cùng canvas 1600×900, `object-fit: cover` neo đáy; ở 2560 px (stage rất ngang) bầu trời bị cắt, đồi/vườn chiếm nền (không tái hiện pixel concept). Ảnh Truth or Dare `cover`, ảnh bàn V2 `contain` để không cắt 12 ô. Card dùng token repo (`--color-forest` cho CTA thay `#315B42` của kit, chênh rất nhỏ). Mascot peeking → winking bằng crossfade cùng khung, không nhảy vị trí. OFF: không nhãn edition, CTA "Khám phá trò chơi", artwork trung tính CSS (10 + 2 ô trừu tượng).
+- **Lỗi, nguyên nhân và bản sửa** — Lần build OFF đầu vẫn phát tệp ảnh bàn V2 vào `dist/` dù không tham chiếu (Vite phát asset khi load module) → chặn trong `oqv2Gate`; đối chứng âm: chèn lại ảnh vào bản OFF thì `check-oqv2-isolation` FAIL đúng. Hộp mascot chạm hộp đoạn intro → tăng khoảng cách lưới 96→104 px.
+- **Hành vi người dùng hoặc giao diện** — 1440×900: cả hai CTA trong màn đầu (đáy CTA 813 px VI/EN). Ảnh trước/sau, ảnh 6 kích thước × chế độ lưu ngoài repo (thư mục QA của phiên cloud).
+- **Kiểm thử thực tế** —
+  - `npm ci` PASS; `npm run typecheck` PASS; `npm run lint` PASS (0 lỗi); `npm test` 106 test: 105 pass, 0 fail, 1 skip (kiểm tra bộ thẻ nội bộ tự bỏ qua vì môi trường cloud không có `internal-data/`); baseline trước khi sửa 99: 98 pass, 1 skip.
+  - `npm run build` + `check-oqv2-isolation dist` PASS; OFF base `/brainroot-2.0/` PASS; DEMO `--leak-only` PASS; `npm run build:full` (bộ thẻ local của PO, SHA-256 `76733A21E80C2F1C`, tham chiếu `BR-RC1-PUBLICATION-20261124`) + `--full` PASS (100/100 thẻ).
+  - Playwright Chromium 153 (script QA ngoài repo): OFF `/` 90/90, OFF `/brainroot-2.0/` 90/90, DEMO 91/91, FULL 91/91 PASS — 1280×720, 1280×900, 1366×768, 1440×900, 1920×1080, 2560×1440: không tràn ngang, 1 H1, header/footer chung, 2 card bằng nhau, CTA cùng baseline ≥48 px, mascot không đè chữ/CTA, không ảnh vỡ; VI/EN; axe `main` VI+EN 0 vi phạm; Tab tới 2 CTA có focus-visible, Enter điều hướng; reduced-motion; hover crossfade; CTA thật, back/forward, direct load 9 route cũ + `/play?x=1#h`, OFF `/play` vẫn 404 ứng dụng, prototype `/?preview=oanquan3d`; smoke Truth or Dare (rút thẻ → Xong → lượt mới) và OQ V2 (chọn ô D3 → rải → bàn đổi); màn hình nhỏ 390×844 smoke. 0 lỗi console/request ngoài 2 nhóm do môi trường: Google Fonts bị proxy chặn và `favicon.ico` 404 của máy chủ tĩnh dùng để thử (repo không có favicon; có từ trước).
+- **Acceptance criteria** — G0–G3 PASS như trên. Thiết bị thật, nghe âm thanh: NOT RUN. G4/G5: xem mục bàn giao/closeout.
+- **Rủi ro và giới hạn** — Font Be Vietnam Pro không tải được trong môi trường kiểm thử (fallback), cần xác nhận trên production. Ảnh bàn V2 mang nhãn tiếng Việt vốn có của màn chơi (alt EN ghi rõ).
+- **Trạng thái Git** — Commit trên `claude/br-t047-green-play`; push, PR, CI, merge ghi trong closeout.
+- **Triển khai** — Chưa deploy trong commit này. Production hiện hành: FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e`.
+- **Còn lại và bàn giao** — CI, merge, build FULL trên máy có bộ thẻ, deploy Cloudflare thủ công qua Wrangler theo playbook §6.1, xác minh live, dọn nhánh.

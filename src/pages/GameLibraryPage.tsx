@@ -1,97 +1,53 @@
-import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
-import { GameProductShowcase } from '../components/games/GameProductShowcase';
-import { GreenPlayPavilionBanner } from '../components/games/GreenPlayPavilionBanner';
-import { useI18n } from '../i18n/I18nContext';
+import { GameLibraryCard } from '../components/games/GameLibraryCard';
+import { GreenPlayEnvironment } from '../components/games/GreenPlayEnvironment';
 import {
-  getBreadcrumbsUiCopy,
-  getGreenPlayLibraryCopy,
-} from '../i18n/siteCopy';
+  getGreenPlayLibraryCards,
+  getGreenPlayLibraryIntro,
+} from '../data/greenPlayLibrary';
+import { useI18n } from '../i18n/I18nContext';
+import { getBreadcrumbsUiCopy } from '../i18n/siteCopy';
+import { OQV2_MODE } from '../utils/featureFlags';
+import '../styles/green-play-library.css';
 
+/**
+ * BR-T047 — Green Play "The Play Garden": compact intro and two equal game cards.
+ * Shared header/footer come from AppLayout; only this route's main content changes.
+ */
 export function GameLibraryPage() {
   const { locale } = useI18n();
-  const copy = getGreenPlayLibraryCopy(locale);
   const crumbs = getBreadcrumbsUiCopy(locale);
+  const intro = getGreenPlayLibraryIntro(locale);
+  const cards = getGreenPlayLibraryCards(locale, OQV2_MODE);
 
   return (
-    <div className="gp-page">
-      <div className="gp-breadcrumb-bar">
-        <Breadcrumbs
-          items={[
-            { label: crumbs.homeLabel, to: '/' },
-            { label: 'Green Play' },
-          ]}
-        />
-      </div>
+    <div className="gpl-page">
+      <div className="gpl-stage">
+        <GreenPlayEnvironment />
 
-      <GreenPlayPavilionBanner />
-
-      <section
-        className="gp-section gp-library"
-        aria-labelledby="green-play-library-heading"
-      >
-        <div className="gp-container">
-          <div className="gp-section-header">
-            <p className="gp-eyebrow">{copy.intro.eyebrow}</p>
-            <h2
-              className="gp-section-heading"
-              id="green-play-library-heading"
-            >
-              {copy.intro.heading}
-            </h2>
-            <p className="gp-section-summary">{copy.intro.summary}</p>
+        <div className="gpl-content">
+          <div className="gpl-breadcrumbs">
+            <Breadcrumbs
+              items={[
+                { label: crumbs.homeLabel, to: '/' },
+                { label: 'Green Play' },
+              ]}
+            />
           </div>
 
-          <div className="game-showcase-list">
-            {copy.products.map((product) => (
-              <GameProductShowcase key={product.id} product={product} />
+          <header className="gpl-intro">
+            <p className="gpl-intro__eyebrow">{intro.eyebrow}</p>
+            <h1 className="gpl-intro__title">{intro.title}</h1>
+            <p className="gpl-intro__text">{intro.intro}</p>
+          </header>
+
+          <section className="gpl-library" aria-label={intro.libraryLabel}>
+            {cards.map((card) => (
+              <GameLibraryCard key={card.id} card={card} />
             ))}
-          </div>
+          </section>
         </div>
-      </section>
-
-      <section
-        className="gp-section gp-phygital"
-        aria-labelledby="phygital-heading"
-      >
-        <div className="gp-container">
-          <div className="gp-phygital__panel">
-            <div className="gp-phygital__intro">
-              <p className="gp-eyebrow">{copy.phygital.eyebrow}</p>
-              <h2 className="gp-section-heading" id="phygital-heading">
-                {copy.phygital.heading}
-              </h2>
-              <p className="gp-section-summary">{copy.phygital.summary}</p>
-            </div>
-
-            <div className="gp-phygital__grid">
-              {copy.phygital.pillars.map((pillar, index) => (
-                <article className="gp-pillar" key={pillar.title}>
-                  <span className="gp-pillar__index" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                  <h3 className="gp-pillar__title">{pillar.title}</h3>
-                  <p className="gp-pillar__description">{pillar.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="gp-return-band" aria-label={copy.returnNavAria}>
-        <div className="gp-container gp-return-band__inner">
-          <p className="gp-return-band__text">{copy.returnPrompt}</p>
-          <div className="gp-return-band__actions">
-            <Link className="gp-button gp-button--secondary" to="/">
-              {copy.returnHomeBtn}
-            </Link>
-            <Link className="gp-text-link" to="/#about">
-              {copy.returnAboutLink}
-            </Link>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

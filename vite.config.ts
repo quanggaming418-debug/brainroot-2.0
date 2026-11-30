@@ -11,6 +11,8 @@ import { loadDevDeck, loadFullDeck, resolveOqv2Mode, type Oqv2Env, type Oqv2Mode
 function oqv2Gate(mode: Oqv2Mode, root: string, env: Oqv2Env): Plugin {
   const STUB = '\0oqv2-disabled';
   const DECK = '\0virtual:oqv2-deck';
+  // BR-T047: ảnh bàn chơi V2 trên thư viện /games chỉ có mặt khi V2 chơi được; OFF thay bằng chuỗi rỗng để ảnh không vào dist/.
+  const LIBRARY_ART_OFF = '\0oqv2-library-art-off';
   return {
     name: 'brainroot-oqv2-gate',
     enforce: 'pre',
@@ -23,10 +25,12 @@ function oqv2Gate(mode: Oqv2Mode, root: string, env: Oqv2Env): Plugin {
     resolveId(id) {
       if (id === 'virtual:oqv2-deck') return DECK;
       if (mode === 'off' && /features\/oanquan-v2\/ui\/OAnQuanV2Page/.test(id)) return STUB;
+      if (mode === 'off' && /assets\/green-play-library\/o-an-quan-board\.webp$/.test(id)) return LIBRARY_ART_OFF;
       return null;
     },
     load(id) {
       if (id === STUB) return 'export default function OAnQuanV2Disabled() { return null; }';
+      if (id === LIBRARY_ART_OFF) return "export default '';";
       if (id === DECK) {
         const raw = mode === 'full' ? loadFullDeck(env, root) : mode === 'dev' ? loadDevDeck(root) : null;
         // FULL: bỏ siêu dữ liệu nguồn (tên tệp PDF, số trang) khỏi bundle; chỉ giữ nội dung được phép công bố.

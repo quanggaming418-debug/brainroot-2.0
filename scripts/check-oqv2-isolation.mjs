@@ -16,7 +16,7 @@ const text = files.filter((f) => /\.(js|css|html|json|svg)$/.test(f)).map((f) =>
 const bad = [];
 if (!leakOnly && /oq2-|oqv2|oanquan-v2|OAnQuanV2Page/.test(text)) bad.push('chuỗi V2 trong mã/CSS');
 if (/internal-data|cards\.internal|\.pdf/i.test(text)) bad.push('tham chiếu dữ liệu nội bộ / tên PDF');
-if (!leakOnly) for (const f of files) if (/(brainie|rootie)_0\d_|garden_(desktop|mobile)_\d|OAnQuanV2/.test(f)) bad.push('asset/chunk V2: ' + f);
+if (!leakOnly) for (const f of files) if (/(brainie|rootie)_0\d_|garden_(desktop|mobile)_\d|OAnQuanV2|o-an-quan-board/.test(f)) bad.push('asset/chunk V2: ' + f);
 if (leakOnly && !full && !/Góc cây trong lớp/.test(text)) bad.push('bản DEMO không chứa thẻ DEMO (kỳ vọng thẻ DEMO)');
 const cards = process.env.OQV2_DECK_FILE ?? 'internal-data/cards.internal.json';
 if (existsSync(cards)) {
