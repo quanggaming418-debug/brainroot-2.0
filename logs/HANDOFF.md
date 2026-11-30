@@ -1,6 +1,12 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục BR-T046. Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục BR-T047. Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-11-30 — BR-T047 · Claude Code → Product Owner / phiên kế tiếp
+
+- **Trạng thái:** `BR-T047` → `IN_REVIEW`. `/games` được dựng lại thành Green Play "The Play Garden" (2 trò chơi ngang hàng) trên nhánh `claude/br-t047-green-play` từ `cfcb89c`.
+- **Kiểm thử:** typecheck, lint, unit 105/106 (1 skip do thiếu bộ thẻ trong môi trường cloud), build OFF/DEMO/FULL + isolation, Playwright 362/362 PASS. Chi tiết trong `logs/CLAUDE_CODE_LOG.md`.
+- **Tiếp theo:** chờ CI xanh → merge `main` → build FULL trên máy có `internal-data/cards.internal.json` theo `docs/RELEASE_PLAYBOOK.md` §6.1 → `npx wrangler pages deploy dist-full --project-name brainroot --branch main` → xác minh live → dọn nhánh. Rollback: FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e`.
 
 ## 2026-11-28 — BR-T046 · Antigravity → Product Owner / phiên kế tiếp
 
