@@ -30,3 +30,21 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Trạng thái Git** — Commit trên `claude/br-t047-green-play`; push, PR, CI, merge ghi trong closeout.
 - **Triển khai** — Chưa deploy trong commit này. Production hiện hành: FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e`.
 - **Còn lại và bàn giao** — CI, merge, build FULL trên máy có bộ thẻ, deploy Cloudflare thủ công qua Wrangler theo playbook §6.1, xác minh live, dọn nhánh.
+
+## Session — 2026-11-30 14:35+07:00 — Claude Code — BR-T047 (G4/G5 closeout)
+
+- **Agent và model** — Claude Code, Claude Opus 5.5 (phiên cloud claude.ai).
+- **Task, mục tiêu và trạng thái** — BR-T047: `IN_REVIEW` → `MERGED`; G5 deploy FULL `BLOCKED`.
+- **Git baseline** — `main` `cfcb89c` → merge PR #21 `3a884e4` (merge commit, không squash); commit task `f8166dc` là ancestor của `origin/main` (`git merge-base --is-ancestor` PASS). Nhánh hồ sơ `claude/br-t047-release-record` từ `3a884e4`.
+- **Context đã đọc** — Như phiên trước; `docs/RELEASE_PLAYBOOK.md` §6.1, DesignKit `RELEASE_CHECKLIST.md`.
+- **Phạm vi và dependency** — Chỉ hồ sơ (`planning/TASKS.md`, `planning/PROJECT_STATE.md`, `logs/*`).
+- **Thay đổi và lý do** — Cập nhật trạng thái MERGED, bằng chứng CI và blocker G5.
+- **Quyết định kỹ thuật và trade-off** — Không deploy OFF/DEMO thay cho FULL, không tự đổi cấu hình Cloudflare, không chép artifact FULL đè `dist-full/` trên máy PO.
+- **Lỗi, nguyên nhân và bản sửa** — `gh pr create` (GraphQL) bị chặn trong phiên → tạo PR và merge qua REST API.
+- **Hành vi người dùng hoặc giao diện** — Không đổi so với phiên trước.
+- **Kiểm thử thực tế** — PR #21 checks: `build` success, `Cloudflare Pages` success (preview `0e5a124f`), `deploy` skipped (đúng: chỉ chạy trên `main`). `main` `3a884e4`: `build` + `deploy` success, Run #46 `46371489100`. Preview thật `claude-br-t047-green-play.brainroot-55i.pages.dev/games` qua trình duyệt tích hợp trên máy PO, 1440×900: 1 H1, 2 card, CTA OFF đúng (`/games/fact-act/play`, `/games/o-an-quan-xanh` "Khám phá trò chơi"), đáy CTA 812 px, không ảnh bàn V2 trong DOM, Be Vietnam Pro tải được, 0 ảnh vỡ, 0 lỗi console: PASS. Build FULL từ `3a884e4` trong môi trường cloud (bộ thẻ SHA-256 `76733A21E80C2F1C`): 107 tệp, isolation `--full` 100/100 PASS (chỉ để kiểm tra; artifact không được deploy).
+- **Acceptance criteria** — G0–G4 PASS. G5: deploy FULL, xác minh production, hash/deployment ID `BLOCKED`/`NOT RUN`.
+- **Rủi ro và giới hạn** — Production chưa có thư viện mới; nhãn "100 thẻ" chỉ xác minh trên bản FULL cục bộ của phiên.
+- **Trạng thái Git** — `main` `3a884e4`; nhánh hồ sơ đẩy lên và merge qua PR riêng; nhánh task `claude/br-t047-green-play` xóa local + remote sau merge.
+- **Triển khai** — `NOT RUN` (BLOCKED). Production: FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e`; GitHub Pages redirect và auto-production OFF giữ nguyên.
+- **Còn lại và bàn giao** — PO chạy lệnh trong `logs/HANDOFF.md` (BR-T047), xác minh live, rồi đổi BR-T047 sang `RELEASED` với deployment ID.
