@@ -2,6 +2,11 @@
 
 > Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-11-30 — Bản nháp baseline Hackathon · Claude Code → Product Owner
+
+- **Trạng thái:** thêm `docs/HACKATHON_BASELINE.md` (bản nháp: SHA, production, chức năng, nội dung/công cụ AI cần khai báo, kiểm thử, phần 24h dự thảo). Nhánh `claude/hackathon-baseline-draft`, chưa merge; không đổi mã, không deploy, tests NOT RUN.
+- **Cần PO:** điền mục `[PO ĐIỀN]`/`[PO CHỌN]` (số người thử, hạng mục 24h), chốt BR-T009, kênh liên hệ, nhãn Learn, nhánh `codex/r0-stabilization`. Tag baseline chưa tạo.
+
 ## 2026-11-30 — Đồng bộ hồ sơ sau BR-T047 · Claude Code → Product Owner / phiên kế tiếp
 
 - **Trạng thái:** chỉ docs. `planning/TASKS.md`: BR-T032…T041 `ACCEPTED_LOCAL` → `MERGED` (nằm trong `main` qua PR #16 `d65b0f9`, đã phát hành ở BR-T042); BR-T022 → `MERGED` (PR #3), BR-T024 → `MERGED` (PR #6), BR-T025 → `MERGED` (PR #9). `PROJECT_STATE.md`: sửa hai dòng Cloudflare/Branch control còn ghi production cũ.

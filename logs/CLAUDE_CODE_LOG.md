@@ -66,3 +66,9 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — NOT RUN (chỉ docs). Đối chiếu Git: PR #3, #6, #9, #16 là merge trong `origin/main`.
 - **Rủi ro và giới hạn** — T004/T006/T007/T011/T008/T009 chưa đổi vì thiếu bằng chứng; cần PO xác nhận.
 - **Trạng thái Git** — nhánh `claude/docs-task-sync`; không deploy.
+
+## Session — 2026-11-30 — Claude Code — Bản nháp baseline Hackathon (docs)
+
+- **Thay đổi và lý do** — Thêm `docs/HACKATHON_BASELINE.md` theo roadmap mục 2; số liệu lấy từ PROJECT_STATE, log BR-T047 và production QA. Mục không xác minh được để `[PO ĐIỀN]`.
+- **Kiểm thử thực tế** — NOT RUN (chỉ docs).
+- **Trạng thái Git** — nhánh `claude/hackathon-baseline-draft`, chưa merge, không deploy.
