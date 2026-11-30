@@ -2,6 +2,12 @@
 
 > Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-11-30 — Phát hành gỡ nhãn Learn · Claude Code → Product Owner
+
+- **Trạng thái:** PR #26 merge `main` `64d750e`; production FULL `702ff636-905f-4248-8259-92764ebf186a` (build từ `64d750e`). Rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`. Automatic production deployments giữ Disabled. PR #7 đã đóng (nhánh `codex/r0-stabilization` giữ lại).
+- **Kiểm thử:** typecheck, lint, unit 106/106, build FULL + isolation (107 tệp, 100 thẻ), production QA: Learn không còn nhãn bản thảo, nguồn còn nguyên, trang chủ/games/V2 100 thẻ/Truth or Dare/Quest/Connect/About 200, 0 lỗi, GitHub Pages vẫn chuyển hướng: PASS. Thiết bị thật, âm thanh: NOT RUN.
+- **Còn lại (PO):** điền `[PO ĐIỀN]` trong `docs/HACKATHON_BASELINE.md`, video/screenshot máy thật, chọn hạng mục 24h, đóng băng baseline + tag trước 14:00 19/12/2026.
+
 ## 2026-11-30 — Gỡ nhãn bản thảo Green Learn · Claude Code → Product Owner
 
 - **Quyết định PO 30/11:** gỡ nhãn "bản thảo/chờ duyệt" ở Green Learn; hồ sơ sơ tuyển (BR-T009) đã nộp; chưa có kênh liên hệ chính thức (Connect/About giữ nguyên); đóng PR #7.

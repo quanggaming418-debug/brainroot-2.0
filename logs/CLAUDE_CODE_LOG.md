@@ -77,3 +77,8 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 
 - **Thay đổi và lý do** — Quyết định PO: gỡ nhãn bản thảo. Sửa `GreenLearnPage.tsx`, `landing.ts`; cập nhật `HACKATHON_BASELINE.md`, `TASKS.md` (BR-T009 DONE theo xác nhận PO).
 - **Kiểm thử thực tế** — typecheck, lint, 106/106 unit: PASS.
+
+## Session — 2026-11-30 — Claude Code — Deploy FULL sau gỡ nhãn Learn
+
+- **Kiểm thử thực tế** — `npm ci`, typecheck, lint, unit 106/106, `build:full` + isolation PASS; `wrangler pages deploy` → `702ff636-905f-4248-8259-92764ebf186a`; QA production PASS (xem HANDOFF).
+- **Triển khai** — production `702ff636-905f-4248-8259-92764ebf186a` từ `main` `64d750e`; rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`. Git: nhánh `claude/release-record-learn`.
