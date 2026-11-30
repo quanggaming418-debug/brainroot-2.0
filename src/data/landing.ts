@@ -157,8 +157,8 @@ export const ECOSYSTEM_AREAS: readonly EcosystemArea[] = [
     subtitle: '5 chủ đề kỹ năng xanh cốt lõi',
     description:
       'Tìm hiểu tiêu dùng bền vững, nước, năng lượng, rác thải và không gian xanh học đường.',
-    statusLabel: 'Bản thảo khung · Đang kiểm duyệt',
-    note: 'Nội dung và nguồn tham khảo chính thức đang được hoàn thiện.',
+    statusLabel: '5 chủ đề kỹ năng xanh',
+    note: 'Đọc nhanh từng chủ đề, số liệu có nguồn công khai ghi kèm.',
     variant: 'learn',
     ctaLabel: 'Xem 5 chủ đề kỹ năng xanh',
     ctaTo: '/learn',
