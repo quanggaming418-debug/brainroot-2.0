@@ -58,3 +58,11 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — `npm ci` PASS; typecheck PASS; lint PASS; `npm test` 106/106 PASS; `npm run build:full` (approval `BR-RC1-PUBLICATION-20261124`) PASS; `check-oqv2-isolation dist-full --full` PASS (107 tệp, 100 thẻ); `wrangler pages deploy dist-full --project-name brainroot --branch main` PASS → `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`. Production QA: route 200 ×11, `/games` Green Play, asset mascot 200, EN, focus, reduced-motion, 0 lỗi, autoplay trọn ván V2 PASS. Keyboard script: tới ô chọn PASS; bước "Rải" của script cũ không khớp UI mới (NOT VERIFIED riêng bước này, ván chơi bằng chuột PASS). Thiết bị thật, nghe âm thanh: NOT RUN.
 - **Rủi ro và giới hạn** — Hai deployment Production nguồn Git trước đó còn trong danh sách; cần PO xác nhận auto production deploy đang tắt.
 - **Triển khai** — Cloudflare production `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`; rollback `10feaa4b-e3a9-46e6-bf9c-452958c9430e`.
+
+## Session — 2026-11-30 — Claude Code — Đồng bộ trạng thái TASKS (docs)
+
+- **Task, mục tiêu và trạng thái** — Roadmap mục 1 sau Product Completion Audit: đồng bộ trạng thái đã merge. Không có Task ID mới; chỉ hồ sơ.
+- **Thay đổi và lý do** — 13 dòng trạng thái trong `planning/TASKS.md` (T022, T024, T025, T032–T041 → `MERGED`) đối chiếu `git log origin/main`; sửa 2 dòng production cũ trong `PROJECT_STATE.md`; thêm mục HANDOFF.
+- **Kiểm thử thực tế** — NOT RUN (chỉ docs). Đối chiếu Git: PR #3, #6, #9, #16 là merge trong `origin/main`.
+- **Rủi ro và giới hạn** — T004/T006/T007/T011/T008/T009 chưa đổi vì thiếu bằng chứng; cần PO xác nhận.
+- **Trạng thái Git** — nhánh `claude/docs-task-sync`; không deploy.

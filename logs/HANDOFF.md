@@ -2,6 +2,12 @@
 
 > Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-11-30 — Đồng bộ hồ sơ sau BR-T047 · Claude Code → Product Owner / phiên kế tiếp
+
+- **Trạng thái:** chỉ docs. `planning/TASKS.md`: BR-T032…T041 `ACCEPTED_LOCAL` → `MERGED` (nằm trong `main` qua PR #16 `d65b0f9`, đã phát hành ở BR-T042); BR-T022 → `MERGED` (PR #3), BR-T024 → `MERGED` (PR #6), BR-T025 → `MERGED` (PR #9). `PROJECT_STATE.md`: sửa hai dòng Cloudflare/Branch control còn ghi production cũ.
+- **Chưa đổi (thiếu bằng chứng Git, cần PO xác nhận):** BR-T004, T006, T007, T011 (`IN_REVIEW`, route đã có trên production), BR-T008/T009 (`TODO`, hồ sơ sơ tuyển), BR-T005 (một phần: 20 thẻ Truth or Dare đã nạp). BR-T023 giữ `IN_PROGRESS`. Nhánh Codex `r0-stabilization` (PR #7 mở) và 3 nhánh khác chờ PO quyết định.
+- **Kiểm thử:** NOT RUN (không đổi mã). Git: nhánh `claude/docs-task-sync`, chưa merge; không deploy.
+
 ## 2026-11-30 — BR-T047 G5 closeout · Claude Code → Product Owner / phiên kế tiếp
 
 - **Trạng thái:** `BR-T047` → `RELEASED`, G5 PASS. Production FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a` (Wrangler, `main` `8fe4c5b`). Rollback: `10feaa4b-e3a9-46e6-bf9c-452958c9430e`. Automatic production deployments và GitHub Pages Redirect Gateway không đổi (chuyển hướng vẫn đúng).
