@@ -13,7 +13,7 @@
 | BR-T006 | P0 | IN_REVIEW | Google AI Studio (UI/FSM prototype) → Codex QA | T004, T005 (cho nội dung công khai) | Đã dựng máy trạng thái Fact–Act hoàn chỉnh tại `/games/fact-act/play` (`idle → fact → action → feedback → reflection → complete` + chơi lại, kiểm thử unit + E2E PASS) trên dữ liệu mẫu nội bộ tách biệt (`reviewStatus: 'internal_demo_fixture'`, không lộ thẻ trả phí); chưa đóng `DONE` do vẫn phụ thuộc nội dung đã duyệt từ `BR-T005` và QA độc lập của Codex. |
 | BR-T007 | P0 | IN_REVIEW | Google AI Studio → Codex QA | T003 | Đã dựng `/about` và `/connect` minh bạch sứ mệnh, ngữ cảnh pilot ULIS/Hà Nội, trạng thái tài sản/nội dung và ghi rõ kênh liên hệ chính thức đang chờ công bố (không bịa email/MXH/đối tác/số liệu). Chờ Codex kiểm chứng & chốt PR. |
 | BR-T008 | P0 | TODO | Codex candidate | T003,T006,T007 | lint/typecheck/build/test & manual guest E2E; log evidence |
-| BR-T009 | P0 | TODO | Team | T008 | Sơ tuyển: demo URL, screenshot, ngắn gọn test report, trạng thái phiên bản; 6 slides |
+| BR-T009 | P0 | DONE | Team | T008 | Sơ tuyển: demo URL, screenshot, ngắn gọn test report, trạng thái phiên bản; 6 slides **PO xác nhận 30/11/2026: hồ sơ sơ tuyển đã nộp** (không có bản lưu trong repo). |
 | BR-T010 | P1 | TODO | unassigned | R0 | Content schema & controlled import; content review workflow |
 | BR-T011 | P1 | IN_REVIEW | Google AI Studio → Codex QA | R0 | Đã dựng Green Quest Lite tại `/quest` (1 thử thách xanh 1 ngày, bắt đầu/hoàn thành/bỏ qua/phản tư tùy chọn/đặt lại, lưu cục bộ trên trình duyệt không cần đăng nhập/vị trí/ảnh, kèm ghi chú minh bạch tự ghi nhận). Chờ Codex QA & PR. |
 | BR-T012 | P1 | BLOCKED | Product owner | privacy/access decision | Auth + basic member progress with server policies |

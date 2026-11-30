@@ -20,7 +20,7 @@
 | Ô ăn quan xanh V2 | `/games/o-an-quan-xanh/play` | Chơi trọn ván 2 người, luật `PLAYTEST_V1`, **100 thẻ**, VI/EN, âm thanh Web Audio có nút tắt |
 | Truth or Dare | `/games/fact-act/play` | **20/63 thẻ** |
 | Green Quest | `/quest` | 12 thử thách, huy hiệu, lưu trong trình duyệt |
-| Green Learn | `/learn` | 5 chủ đề, 9 fact có nguồn; trang ghi rõ nội dung đang biên tập/nháp |
+| Green Learn | `/learn` | 5 chủ đề, 9 fact có nguồn công khai ghi kèm (nhãn "bản thảo" đã gỡ theo quyết định PO 30/11/2026) |
 | Green Connect | `/connect` | Gợi ý tham gia theo vai trò; chưa niêm yết kênh liên hệ |
 | About | `/about` | Câu chuyện Brainroot |
 | Prototype 3D (rollback) | `/?preview=oanquan3d` | Giữ nguyên |
@@ -32,7 +32,7 @@ Giới hạn: phát triển Desktop-only (≥1280 px); không có tài khoản, 
 - **Hình ảnh:** Brainie/Rootie là hình gốc của PO. Bảng biểu cảm/pose, nền vườn, bàn tay hoạt họa, SVG/icon/hiệu ứng ArtPack V3 được tạo bằng **ChatGPT (nội dung do AI tạo)**. Không tuyên bố quyền thương mại. Âm thanh tổng hợp bằng Web Audio trong mã.
 - **Phát triển phần mềm có hỗ trợ AI:** Claude Code (Anthropic), Codex (OpenAI), Google Antigravity, Google AI Studio. Lịch sử từng phiên nằm ở `logs/*_LOG.md`.
 - **Mã nguồn mở:** React 19, Vite 7, TypeScript, React Router, Three.js (prototype 3D), Playwright và axe-core (kiểm thử). Danh sách đầy đủ ở `package.json`.
-- Nội dung Learn do AI soạn nháp và chờ nhóm duyệt (đã ghi trên trang).
+- Nội dung Learn do AI soạn từ nguồn công khai; PO quyết định gỡ nhãn "bản thảo" trên trang 30/11/2026, nên việc khai báo AI nằm ở hồ sơ này.
 
 ## 4. Kiểm thử đã thực hiện (bằng chứng trong log)
 - `npm ci`, typecheck, lint, 106 unit test (106 pass), build OFF/DEMO/FULL và kiểm tra cô lập: PASS (30/11/2026).
@@ -52,5 +52,6 @@ Chỉ phần phát sinh sau 14:00 19/12/2026 được tính là thành quả 24h
 ## 6. Việc còn lại để hoàn tất baseline
 - [ ] PO duyệt bản nháp này và điền các mục `[PO ĐIỀN]`/`[PO CHỌN]`.
 - [ ] Quay video/chụp màn hình các flow trên máy thật; ghi thiết bị và trình duyệt.
-- [ ] Xác nhận hồ sơ sơ tuyển (BR-T009) và yêu cầu nộp của BTC cho giai đoạn 28/11–10/12.
+- [x] Hồ sơ sơ tuyển (BR-T009): PO xác nhận đã nộp (30/11/2026).
+- [ ] Yêu cầu nộp của BTC cho giai đoạn 28/11–10/12: PO xác nhận.
 - [ ] Đóng băng: cập nhật SHA, tạo tag baseline, ghi deployment ID production tại thời điểm đó.

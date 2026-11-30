@@ -16,14 +16,14 @@ const FACT_UI = {
     source: 'Nguồn',
     opens: 'mở trong tab mới',
     none: 'Đang tra cứu số liệu có nguồn cho chủ đề này.',
-    noteVi: 'Số liệu lấy từ nguồn công khai ghi kèm; nội dung do AI soạn nháp và đang chờ nhóm duyệt.',
+    noteVi: 'Số liệu lấy từ nguồn công khai ghi kèm.',
   },
   en: {
     heading: 'Sourced facts',
     source: 'Source',
     opens: 'opens in a new tab',
     none: 'We are still looking up sourced figures for this topic.',
-    noteVi: 'Figures come from the public sources shown; AI-drafted content pending team review.',
+    noteVi: 'Figures come from the public sources shown.',
   },
 } as const;
 
@@ -76,15 +76,6 @@ export function GreenLearnPage() {
         aria-labelledby="learn-explorer-heading"
       >
         <div className="gp-container learn-container">
-          <aside className="trial-disclosure" role="note">
-            <span className="trial-disclosure__badge">
-              {copy.intro.provenanceBannerTitle}
-            </span>
-            <p className="trial-disclosure__text">
-              {copy.intro.provenanceBannerBody}
-            </p>
-          </aside>
-
           <div className="learn-controls-top">
             <LearningProgress
               current={activeIndex + 1}
@@ -122,7 +113,6 @@ export function GreenLearnPage() {
           >
             <div className="learn-card__top">
               <span className="trial-topic-pill">{currentTopic.shortTag}</span>
-              <span className="learn-card__status">{copy.draftPill}</span>
             </div>
 
             <h2 className="learn-card__title" id="learn-explorer-heading">
@@ -185,11 +175,7 @@ export function GreenLearnPage() {
               )}
               <p className="learn-facts__note">{FACT_UI[locale].noteVi}</p>
             </div>
-
-            <p className="trial-source-note">
-              <strong>{copy.editorialLabel}</strong> {currentTopic.provenanceNote}
-            </p>
-
+
             <div className="learn-card__nav">
               <button
                 type="button"

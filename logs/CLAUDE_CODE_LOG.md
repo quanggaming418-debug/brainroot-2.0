@@ -72,3 +72,8 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Thay đổi và lý do** — Thêm `docs/HACKATHON_BASELINE.md` theo roadmap mục 2; số liệu lấy từ PROJECT_STATE, log BR-T047 và production QA. Mục không xác minh được để `[PO ĐIỀN]`.
 - **Kiểm thử thực tế** — NOT RUN (chỉ docs).
 - **Trạng thái Git** — nhánh `claude/hackathon-baseline-draft`, chưa merge, không deploy.
+
+## Session — 2026-11-30 — Claude Code — Gỡ nhãn bản thảo Green Learn
+
+- **Thay đổi và lý do** — Quyết định PO: gỡ nhãn bản thảo. Sửa `GreenLearnPage.tsx`, `landing.ts`; cập nhật `HACKATHON_BASELINE.md`, `TASKS.md` (BR-T009 DONE theo xác nhận PO).
+- **Kiểm thử thực tế** — typecheck, lint, 106/106 unit: PASS.

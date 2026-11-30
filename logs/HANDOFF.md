@@ -2,6 +2,12 @@
 
 > Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-11-30 — Gỡ nhãn bản thảo Green Learn · Claude Code → Product Owner
+
+- **Quyết định PO 30/11:** gỡ nhãn "bản thảo/chờ duyệt" ở Green Learn; hồ sơ sơ tuyển (BR-T009) đã nộp; chưa có kênh liên hệ chính thức (Connect/About giữ nguyên); đóng PR #7.
+- **Thay đổi:** `src/pages/GreenLearnPage.tsx` bỏ banner biên tập, nhãn "Bản thảo khung" và dòng trạng thái biên tập, rút gọn ghi chú số liệu; `src/data/landing.ts` đổi nhãn Learn trên trang chủ. Dữ liệu `reviewStatus` giữ nguyên. Việc khai báo AI nằm ở `docs/HACKATHON_BASELINE.md`.
+- **Kiểm thử:** typecheck, lint, unit 106/106 PASS; build FULL/deploy/QA ghi ở mục kế tiếp nếu có.
+
 ## 2026-11-30 — Bản nháp baseline Hackathon · Claude Code → Product Owner
 
 - **Trạng thái:** thêm `docs/HACKATHON_BASELINE.md` (bản nháp: SHA, production, chức năng, nội dung/công cụ AI cần khai báo, kiểm thử, phần 24h dự thảo). Nhánh `claude/hackathon-baseline-draft`, chưa merge; không đổi mã, không deploy, tests NOT RUN.
