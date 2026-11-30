@@ -82,3 +82,7 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 
 - **Kiểm thử thực tế** — `npm ci`, typecheck, lint, unit 106/106, `build:full` + isolation PASS; `wrangler pages deploy` → `702ff636-905f-4248-8259-92764ebf186a`; QA production PASS (xem HANDOFF).
 - **Triển khai** — production `702ff636-905f-4248-8259-92764ebf186a` từ `main` `64d750e`; rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`. Git: nhánh `claude/release-record-learn`.
+
+## Session — 2026-11-30 — Claude Code — Baseline: ghi rõ chưa có thử nghiệm người dùng
+
+- **Thay đổi** — `docs/HACKATHON_BASELINE.md`: bỏ mục điền số người thử (PO xác nhận sản phẩm chưa đưa vào sử dụng), ghi ảnh minh chứng. Chỉ docs, tests NOT RUN.

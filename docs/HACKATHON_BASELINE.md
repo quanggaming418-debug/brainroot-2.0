@@ -38,7 +38,9 @@ Giới hạn: phát triển Desktop-only (≥1280 px); không có tài khoản, 
 - `npm ci`, typecheck, lint, 106 unit test (106 pass), build OFF/DEMO/FULL và kiểm tra cô lập: PASS (30/11/2026).
 - Playwright desktop trên 4 build, 362/362 PASS (BR-T047); production QA 30/11: route 200, ván V2 chơi trọn vẹn, VI/EN, focus, reduced-motion, 0 lỗi console.
 - axe: 0 vi phạm trên các trang đã đo (BR-T042).
-- **Chưa thực hiện:** thử nghiệm với người dùng thật, thiết bị iOS/Android thật, nghe âm thanh. Báo cáo người dùng chỉ ghi số thật: `[PO ĐIỀN: số người, phương pháp, kết quả]`.
+- **Thử nghiệm với người dùng thật: chưa có.** Sản phẩm vẫn đang trong giai đoạn xây dựng và chưa đưa vào sử dụng, nên hồ sơ không có số người thử, kết quả hay phản hồi. Mọi bằng chứng ở trên là kiểm thử tự động và QA trên production. Không đưa số liệu người dùng nào vào hồ sơ cho tới khi có buổi thử thật.
+- **Chưa thực hiện:** thiết bị iOS/Android thật, nghe âm thanh.
+- **Ảnh minh chứng:** ảnh chụp 1440×900 trên Chrome desktop (tự động, không phải thiết bị thật) lưu ngoài Git ở `evidence-baseline/` trên máy PO.
 
 ## 5. Phần dự kiến xây mới trong 24h (DỰ THẢO — PO chọn, không phải cam kết)
 Chỉ phần phát sinh sau 14:00 19/12/2026 được tính là thành quả 24h. Gợi ý các hạng mục nằm ngoài baseline hiện tại, mỗi hạng mục có acceptance criteria rõ để chứng minh trước/sau:
@@ -50,8 +52,8 @@ Chỉ phần phát sinh sau 14:00 19/12/2026 được tính là thành quả 24h
 `[PO CHỌN]` hạng mục và acceptance criteria trước khi đóng băng. Mỗi hạng mục dùng Task ID và nhánh riêng, commit theo mốc có timestamp.
 
 ## 6. Việc còn lại để hoàn tất baseline
-- [ ] PO duyệt bản nháp này và điền các mục `[PO ĐIỀN]`/`[PO CHỌN]`.
-- [ ] Quay video/chụp màn hình các flow trên máy thật; ghi thiết bị và trình duyệt.
+- [ ] PO duyệt bản nháp này và chọn hạng mục 24h (`[PO CHỌN]`). Không còn mục `[PO ĐIỀN]` về người dùng: chưa có thử nghiệm thật.
+- [x] Ảnh chụp các trang chính trên production (Chrome desktop, 30/11/2026). [ ] Video ván V2 trọn vẹn và quay trên máy thật: chưa làm.
 - [x] Hồ sơ sơ tuyển (BR-T009): PO xác nhận đã nộp (30/11/2026).
 - [ ] Yêu cầu nộp của BTC cho giai đoạn 28/11–10/12: PO xác nhận.
 - [ ] Đóng băng: cập nhật SHA, tạo tag baseline, ghi deployment ID production tại thời điểm đó.
