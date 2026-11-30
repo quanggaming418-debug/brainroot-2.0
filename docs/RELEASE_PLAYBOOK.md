@@ -53,7 +53,7 @@ Cloudflare Preview vẫn build từ các nhánh ngoài `main`, mặc định OFF
 
 - Pages project `brainroot` giữ Git integration và URL [brainroot-55i.pages.dev](https://brainroot-55i.pages.dev/). Production branch `main`, automatic production deployments **tắt**, automatic preview deployments **mọi nhánh ngoài production**. Pages vẫn báo check cho các preview PR.
 - Build command của preview giữ nguyên, output `dist`. `CF_PAGES=1` đặt base `/`; build command xử lý `dist/404.html`. npm và `package-lock.json` là nguồn dependency, không thêm lại `bun.lock`.
-- **Production:** Cloudflare production FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`, build từ `main` `8fe4c5b692cc91a1e76e5394ffdceec923d67bb3` (BR-T047). Rollback về FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e` (build `78d96b7`, PR #18). Automatic production deployments tắt; preview Git tiếp tục. Desktop-only là mặc định. Chỉ đặt `VITE_LAYOUT_MODE=responsive` khi Product Owner yêu cầu.
+- **Production:** Cloudflare production FULL `702ff636-905f-4248-8259-92764ebf186a`, build từ `main` `64d750ebc7eb95ff2d30be4145217f069ae6453a` (PR #26, gỡ nhãn bản thảo Learn). Rollback về FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a` (BR-T047), rồi `10feaa4b-e3a9-46e6-bf9c-452958c9430e`. Automatic production deployments tắt; preview Git tiếp tục. Desktop-only là mặc định. Chỉ đặt `VITE_LAYOUT_MODE=responsive` khi Product Owner yêu cầu.
 - Worker phụ `brainroot-2-0` chỉ phục vụ bản tĩnh trên hostname Worker riêng. Đã ngắt kết nối Git ở chính Worker để dừng build dư thừa, giữ Worker và deployment đã có.
 
 ### 6.1 Quy trình phát hành FULL
