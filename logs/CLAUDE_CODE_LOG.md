@@ -48,3 +48,13 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Trạng thái Git** — `main` `3a884e4`; nhánh hồ sơ đẩy lên và merge qua PR riêng; nhánh hồ sơ merge qua PR #22 (`d99d472`). Đã xóa local `claude/br-t047-green-play` và `claude/br-t047-release-record` (`git branch -d`, đều là ancestor của `origin/main`), `git fetch --prune`, `git worktree prune`, `main` đồng bộ `origin/main`. Xóa 2 nhánh remote tương ứng: BLOCKED (proxy phiên từ chối thao tác xóa ref; GitHub trong trình duyệt tích hợp chưa đăng nhập). 2 nhánh lịch sử `codex/*` giữ nguyên.
 - **Triển khai** — `NOT RUN` (BLOCKED). Production: FULL `10feaa4b-e3a9-46e6-bf9c-452958c9430e`; GitHub Pages redirect và auto-production OFF giữ nguyên.
 - **Còn lại và bàn giao** — PO chạy lệnh trong `logs/HANDOFF.md` (BR-T047), xác minh live, rồi đổi BR-T047 sang `RELEASED` với deployment ID.
+
+## Session — 2026-11-30 — Claude Code — BR-T047 (G5 release)
+
+- **Agent và model** — Claude Code (desktop, Windows local), Claude Sonnet 5.5.
+- **Task, mục tiêu và trạng thái** — BR-T047 G5: build FULL, deploy production, QA, closeout → `RELEASED`.
+- **Git baseline** — `main` = `origin/main` = `8fe4c5b692cc91a1e76e5394ffdceec923d67bb3`; DesignKit đã thêm vào `.git/info/exclude`.
+- **Thay đổi và lý do** — Chỉ hồ sơ (TASKS, PROJECT_STATE, HANDOFF, RELEASE_PLAYBOOK §6.0, logs). Không đổi mã.
+- **Kiểm thử thực tế** — `npm ci` PASS; typecheck PASS; lint PASS; `npm test` 106/106 PASS; `npm run build:full` (approval `BR-RC1-PUBLICATION-20261124`) PASS; `check-oqv2-isolation dist-full --full` PASS (107 tệp, 100 thẻ); `wrangler pages deploy dist-full --project-name brainroot --branch main` PASS → `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`. Production QA: route 200 ×11, `/games` Green Play, asset mascot 200, EN, focus, reduced-motion, 0 lỗi, autoplay trọn ván V2 PASS. Keyboard script: tới ô chọn PASS; bước "Rải" của script cũ không khớp UI mới (NOT VERIFIED riêng bước này, ván chơi bằng chuột PASS). Thiết bị thật, nghe âm thanh: NOT RUN.
+- **Rủi ro và giới hạn** — Hai deployment Production nguồn Git trước đó còn trong danh sách; cần PO xác nhận auto production deploy đang tắt.
+- **Triển khai** — Cloudflare production `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`; rollback `10feaa4b-e3a9-46e6-bf9c-452958c9430e`.

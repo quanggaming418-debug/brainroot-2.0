@@ -1,6 +1,13 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục BR-T047. Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-11-30 — BR-T047 G5 closeout · Claude Code → Product Owner / phiên kế tiếp
+
+- **Trạng thái:** `BR-T047` → `RELEASED`, G5 PASS. Production FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a` (Wrangler, `main` `8fe4c5b`). Rollback: `10feaa4b-e3a9-46e6-bf9c-452958c9430e`. Automatic production deployments và GitHub Pages Redirect Gateway không đổi (chuyển hướng vẫn đúng).
+- **Kiểm thử:** `npm ci`, typecheck, lint, unit 106 (106 pass, bộ thẻ local có mặt), `build:full` + isolation `--full` (107 tệp, 100 thẻ, không lộ nguồn): PASS. Production: `/games` có Green Play 2 card, asset mascot 200, 11 route 200 + h1 đúng, EN, focus ring 3px, reduced-motion, 0 lỗi console/mạng, tự chơi trọn ván V2 (10 lượt, Environmental Ambassador), bàn phím tới ô chọn: PASS.
+- **Lưu ý:** danh sách deployment production còn hai deployment trước (`eea8afea`, `deec8baf`) có nguồn Git `8fe4c5b`/`d99d472`; PO kiểm tra xem automatic production deployments có thực sự đang tắt (playbook §6.0). Nếu bật, build Git (OFF) có thể ghi đè FULL ở push kế tiếp lên `main`.
+- **Bước tiếp theo:** PO chọn task sản phẩm kế tiếp (xem báo cáo rà soát cuối phiên).
 
 ## 2026-11-30 — BR-T047 · Claude Code → Product Owner / phiên kế tiếp
 
