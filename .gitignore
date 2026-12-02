@@ -16,3 +16,15 @@ playwright-report/
 # npm + package-lock.json là nguồn dependency duy nhất. Cloudflare tự chọn Bun nếu thấy bun.lock (BR-T042, PR #16).
 bun.lock
 bun.lockb
+
+# P-1 (TD-02): tài nguyên thiết kế/tham chiếu cục bộ — chỉ để người dùng tham khảo, không phải mã/asset sản phẩm; không bao giờ vào Git hay bản phát hành.
+# Asset runtime thật nằm ở public/ và src/assets/ (đã được kiểm chứng SHA-256 bằng test).
+/*-DesignKit/
+/*-FinalDesignKit/
+/*-PolishKit/
+/brainroot-assets/
+/brainroot-assets-v1/
+/evidence-baseline/
+
+# File sinh tự động
+*.tsbuildinfo
