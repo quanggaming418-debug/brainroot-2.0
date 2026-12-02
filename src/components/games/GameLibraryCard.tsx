@@ -57,7 +57,7 @@ export function GameLibraryCard({ card }: GameLibraryCardProps) {
     <article className="gpl-card" aria-labelledby={headingId}>
       <span className="gpl-card__mascot" aria-hidden="true">
         <img className="gpl-card__mascot-img gpl-card__mascot-img--peeking" src={mascot.peeking} alt="" width={384} height={384} decoding="async" />
-        <img className="gpl-card__mascot-img gpl-card__mascot-img--winking" src={mascot.winking} alt="" width={384} height={384} decoding="async" loading="lazy" />
+        <img className="gpl-card__mascot-img gpl-card__mascot-img--standing" src={mascot.standing} alt="" width={384} height={384} decoding="async" loading="lazy" />
       </span>
 
       <CardArtwork card={card} />
@@ -66,7 +66,6 @@ export function GameLibraryCard({ card }: GameLibraryCardProps) {
         <h2 className="gpl-card__title" id={headingId}>
           {card.title}
         </h2>
-        {card.edition ? <p className="gpl-card__edition">{card.edition}</p> : null}
         <p className="gpl-card__description">{card.description}</p>
         <Link className="gpl-card__cta" to={card.cta.to} aria-label={card.cta.accessibleName}>
           <span>{card.cta.label}</span>

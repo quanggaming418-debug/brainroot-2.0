@@ -2,6 +2,7 @@ import { publicUrl } from '../../utils/publicUrl';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { getFooterCopy } from '../../i18n/siteCopy';
+import { OQV2_ENABLED } from '../../utils/featureFlags';
 import { BotanicalDivider } from '../garden/GardenPrimitives';
 
 export function SiteFooter() {
@@ -70,12 +71,12 @@ export function SiteFooter() {
             <h2 className="site-footer__heading">{copy.productsHeading}</h2>
             <ul className="site-footer__list">
               <li>
-                <Link className="site-footer__link" to="/games/fact-act">
+                <Link className="site-footer__link" to="/games/fact-act/play">
                   Brainroot - Truth or Dare
                 </Link>
               </li>
               <li>
-                <Link className="site-footer__link" to="/games/o-an-quan-xanh">
+                <Link className="site-footer__link" to={OQV2_ENABLED ? '/games/o-an-quan-xanh/play' : '/games'}>
                   Brainroot - Ô ăn quan xanh
                 </Link>
               </li>

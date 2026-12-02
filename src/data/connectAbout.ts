@@ -21,20 +21,20 @@ export const GREEN_CONNECT_CONTENT = {
   eyebrow: 'GREEN CONNECT · KẾT NỐI CỘNG ĐỒNG GIÁO DỤC',
   heading: 'Cùng đưa kỹ năng xanh vào lớp học, câu lạc bộ và đời sống thường ngày',
   summary:
-    'Brainroot là sản phẩm giáo dục tương tác mở công khai cho mọi người. Trong giai đoạn thử nghiệm ban đầu, dự án ưu tiên đồng hành cùng học sinh, sinh viên, giáo viên và các câu lạc bộ tại ULIS và Hà Nội.',
+    'Brainroot là sản phẩm giáo dục tương tác mở công khai cho mọi người. Dự án ưu tiên đồng hành cùng học sinh, sinh viên, giáo viên và các câu lạc bộ tại ULIS và Hà Nội.',
   pathways: [
     {
       id: 'students',
       audience: 'Học sinh & Sinh viên',
-      title: 'Khám phá, trải nghiệm thử và thực hành thói quen xanh',
+      title: 'Khám phá, chơi và thực hành thói quen xanh',
       description:
-        'Tự do trải nghiệm bản chơi thử tình huống xanh, thực hành thử thách nhỏ mỗi ngày và đọc 5 chủ đề kỹ năng xanh mà không cần đăng ký tài khoản.',
+        'Tự do chơi các tình huống xanh, thực hành thử thách nhỏ mỗi ngày và đọc 5 chủ đề kỹ năng xanh mà không cần đăng ký tài khoản.',
       howToStart: [
-        'Mở bản trải nghiệm thử Brainroot - Truth or Dare để làm quen cách nối kiến thức với hành động đời thường.',
+        'Chơi Brainroot - Truth or Dare để làm quen cách nối kiến thức với hành động đời thường.',
         'Thực hiện thử thách 1 ngày trong Green Quest và tự ghi nhận dòng phản tư cá nhân.',
         'Rủ nhóm bạn trong lớp cùng thảo luận một tình huống từ 5 chủ đề của Green Learn.',
       ],
-      suggestedRouteLabel: 'Trải nghiệm thử Brainroot - Truth or Dare',
+      suggestedRouteLabel: 'Chơi Brainroot - Truth or Dare',
       suggestedRouteTo: '/games/fact-act/play',
     },
     {
@@ -54,13 +54,13 @@ export const GREEN_CONNECT_CONTENT = {
     {
       id: 'clubs',
       audience: 'Câu lạc bộ & Cộng đồng ULIS / Hà Nội',
-      title: 'Phối hợp thử nghiệm sản phẩm giáo dục trực tiếp',
+      title: 'Cùng trải nghiệm sản phẩm giáo dục trực tiếp',
       description:
-        'Dự án hướng tới các buổi trải nghiệm trực tiếp bộ thẻ vật lý Brainroot - Truth or Dare và góp ý hoàn thiện luật chơi bản số Brainroot - Ô ăn quan xanh cùng sinh viên và câu lạc bộ.',
+        'Dự án hướng tới các buổi trải nghiệm trực tiếp bộ thẻ vật lý Brainroot - Truth or Dare và chơi Brainroot - Ô ăn quan xanh cùng sinh viên và câu lạc bộ.',
       howToStart: [
-        'Khám phá thư viện Green Play và trải nghiệm bàn gỗ 3D Brainroot - Ô ăn quan xanh ở chế độ thử nghiệm.',
+        'Khám phá thư viện Green Play và chơi Brainroot - Ô ăn quan xanh cùng bạn bè.',
         'Ghi chú lại góp ý về độ rõ ràng, trải nghiệm trên di động và tình huống học đường phù hợp.',
-        'Theo dõi thông báo khi nhóm Brainroot công bố kênh liên hệ và lịch thử nghiệm chính thức.',
+        'Rủ bạn bè cùng chơi và trao đổi về những gì mình học được.',
       ],
       suggestedRouteLabel: 'Khám phá thư viện Green Play',
       suggestedRouteTo: '/games',

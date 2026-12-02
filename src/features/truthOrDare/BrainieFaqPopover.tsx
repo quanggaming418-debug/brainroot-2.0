@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Locale } from '../../i18n/I18nContext';
+import { publicUrl } from '../../utils/publicUrl';
 import {
   OFFLINE_FAQ_ENTRIES,
   TOD_ASSETS,
@@ -114,18 +115,11 @@ export function BrainieFaqPopover({
           aria-label={copy.botTitle}
           data-testid="tod-bot-popover"
         >
-          <img
-            className="tod-bot-popover__border"
-            src={TOD_ASSETS.chatPanelBorder}
-            alt=""
-            aria-hidden="true"
-          />
-
           <div className="tod-bot-popover__inner">
             <header className="tod-bot-header">
               <div className="tod-bot-header__id">
                 <img
-                  src={TOD_ASSETS.brainieMascot}
+                  src={TOD_ASSETS.brainieAdvisor}
                   alt="Brainie"
                   width={38}
                   height={38}
@@ -222,10 +216,19 @@ export function BrainieFaqPopover({
         onClick={() => setOpen((prev) => !prev)}
       >
         <img
-          src={TOD_ASSETS.brainieMascot}
+          src={TOD_ASSETS.brainieAdvisor}
           alt="Brainie"
           width={58}
           height={58}
+          draggable={false}
+        />
+        <img
+          className="tod-bot-fab__prop"
+          src={publicUrl('/assets/truth-or-dare/v1/experience/chat/study-books.webp')}
+          alt=""
+          aria-hidden="true"
+          width={34}
+          height={26}
           draggable={false}
         />
       </button>

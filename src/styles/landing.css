@@ -284,6 +284,7 @@
   letter-spacing: -0.087em;
   color: var(--color-headline-on-hero);
   position: relative;
+  isolation: isolate; /* keeps the sprout (z-index -1) behind the title letters, not behind the hero */
   text-shadow:
     0 2px 0 rgba(255, 248, 226, 0.8),
     0 5px 20px rgba(255, 232, 198, 0.28);
@@ -292,6 +293,7 @@
 
 .h1-sprout {
   position: absolute;
+  z-index: -1; /* behind the final "t" */
   right: -25px;
   top: -22px;
   width: 48px;

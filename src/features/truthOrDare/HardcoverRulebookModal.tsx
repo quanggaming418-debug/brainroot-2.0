@@ -94,7 +94,7 @@ export function HardcoverRulebookModal({
         turnTimerRef.current = window.setTimeout(() => {
           turnTimerRef.current = null;
           setTurnDirection(null);
-        }, 380);
+        }, 620);
       }
       if (isMobileView) {
         setMobilePageIndex((prev) =>
@@ -188,7 +188,10 @@ export function HardcoverRulebookModal({
         alt=""
         aria-hidden="true"
       />
-      <div className="tod-book-page__content">
+      <div
+        className="tod-book-page__content"
+        key={`${isMobileView ? mobilePageIndex : spreadIndex}`}
+      >
         <p className="tod-book-kicker">{spread.left.kicker[locale]}</p>
         <h3 className="tod-book-heading">{spread.left.title[locale]}</h3>
         {renderIllustration(spread.left.mascot)}
@@ -214,7 +217,10 @@ export function HardcoverRulebookModal({
         alt=""
         aria-hidden="true"
       />
-      <div className="tod-book-page__content">
+      <div
+        className="tod-book-page__content"
+        key={`${isMobileView ? mobilePageIndex : spreadIndex}`}
+      >
         <p className="tod-book-kicker">{spread.right.kicker[locale]}</p>
         <h3 className="tod-book-heading">{spread.right.title[locale]}</h3>
         <ul className="tod-book-list">
@@ -222,7 +228,6 @@ export function HardcoverRulebookModal({
             <li key={pt.en}>{pt[locale]}</li>
           ))}
         </ul>
-        <p className="tod-book-footnote">{spread.right.footnote[locale]}</p>
         <span className="tod-book-pagenum">
           {copy.rulebookPageLabel(spread.rightPageNumber)}
         </span>
@@ -257,9 +262,6 @@ export function HardcoverRulebookModal({
             ✕
           </button>
         </div>
-        <p className="tod-rulebook-draft" data-testid="tod-rulebook-draft">
-          {copy.rulebookDraftNotice}
-        </p>
 
         {!isBookOpened ? (
           <button
@@ -295,6 +297,7 @@ export function HardcoverRulebookModal({
                 isMobileView ? ' is-single' : ' is-double'
               }${turnDirection ? ` is-turning-${turnDirection}` : ''}`}
               data-testid="tod-rulebook-spread"
+              data-turn={turnDirection ?? undefined}
             >
               {isMobileView ? (
                 activeMobile.kind === 'left' ? (

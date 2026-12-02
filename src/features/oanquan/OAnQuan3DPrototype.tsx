@@ -38,9 +38,6 @@ export default function OAnQuan3DPrototype() {
               EN
             </button>
           </div>
-          <a className="gp-button gp-button--secondary" href={publicUrl('/games/o-an-quan-xanh')}>
-            {copy.standaloneBack}
-          </a>
           <a className="gp-text-link" href={publicUrl('/games')}>
             {copy.standaloneLibrary}
           </a>

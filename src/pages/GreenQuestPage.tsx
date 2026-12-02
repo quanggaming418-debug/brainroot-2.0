@@ -1,279 +1,414 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
-import { DestinationIllustration } from '../components/garden/GardenPrimitives';
+import { QUEST_BADGES, QUEST_CHALLENGES, type QuestTheme } from '../data/quests';
+import { QUEST_ASSETS, QUEST_PRESENTATION } from '../data/questPresentation';
+import { QuestDetailDialog, type QuestCelebration } from '../features/quest/QuestDetailDialog';
+import { CERT_COPY } from '../features/quest/certificate/certificateCopy';
+import { getCertificateEligibility } from '../features/quest/certificate/certificatePolicy';
+import { GreenExplorerReward } from '../features/quest/certificate/GreenExplorerReward';
 import {
-  QUEST_BADGES,
-  QUEST_CHALLENGES,
-  QUEST_HASHTAG,
-  type QuestTheme,
-} from '../data/quests';
-import {
-  QUEST_NOTE_MAX,
   countDone,
   earnedBadges,
+  QUEST_BOARD_STORAGE_KEY,
   loadBoard,
   nextBadge,
+  questStatus,
   saveBoard,
   setChallengeDone,
   setChallengeNote,
+  setChallengeStarted,
   type QuestBoardProgress,
 } from '../features/quest/questBoard';
+import { QUEST_COPY } from '../features/quest/questCopy';
 import { useI18n } from '../i18n/I18nContext';
 import { getBreadcrumbsUiCopy } from '../i18n/siteCopy';
+import '../styles/green-quest.css';
+
+const CertificateDialog = lazy(() => import('../features/quest/certificate/GreenExplorerCertificateDialog'));
+
+const QUEST_IDS = QUEST_CHALLENGES.map((c) => c.id);
 
 const THEMES: readonly ('all' | QuestTheme)[] = ['all', 'Play', 'Quest', 'Learn', 'Connect'];
 
-const COPY = {
-  vi: {
-    eyebrow: 'GREEN QUEST · 12 THỬ THÁCH XANH',
-    title: 'Chọn một thử thách xanh và bắt đầu hôm nay',
-    summary: `Làm một mình hoặc cùng bạn bè. Tự đánh dấu khi hoàn thành, kèm ghi chú nếu muốn. Chia sẻ (tùy chọn) với ${QUEST_HASHTAG}.`,
-    themeAll: 'Tất cả',
-    themeNames: { Play: 'Chơi', Quest: 'Thử thách', Learn: 'Học', Connect: 'Kết nối' },
-    filterAria: 'Lọc theo nhóm thử thách',
-    progress: (n: number, t: number) => `Đã hoàn thành ${n} / ${t} thử thách`,
-    nextBadge: (name: string, left: number) => `Còn ${left} thử thách nữa để nhận huy hiệu “${name}”.`,
-    allBadges: 'Bạn đã nhận đủ các huy hiệu — cảm ơn bạn đã sống xanh cùng Brainroot!',
-    badgesHeading: 'Huy hiệu',
-    badgeAt: (n: number) => `Hoàn thành ${n}`,
-    badgeEarned: 'Đã nhận',
-    badgeNote: 'Tên huy hiệu là gợi ý, nhóm sẽ chốt tên và hình.',
-    time: 'Thời gian',
-    markDone: 'Đánh dấu hoàn thành',
-    undo: 'Bỏ đánh dấu',
-    done: 'Đã hoàn thành',
-    noteLabel: 'Ghi chú của bạn (tùy chọn, chỉ lưu trên trình duyệt này)',
-    safety:
-      'Thử thách nào cũng không yêu cầu mua hàng, đến nơi nguy hiểm hay chụp người khác khi chưa xin phép. Ảnh hoặc ghi chú chỉ là tùy chọn.',
-    honesty:
-      'Tiến độ chỉ lưu cục bộ trên trình duyệt này, do bạn tự ghi nhận — không cần đăng nhập, ảnh hay vị trí.',
-    reset: 'Xóa tiến độ trên trình duyệt này',
-    nextPrompt: 'Muốn kết hợp với trò chơi hoặc đọc sâu hơn?',
-    nextPlay: 'Chơi Brainroot - Truth or Dare →',
-    nextLearn: 'Đọc Green Learn',
-    announceDone: (id: string) => `Đã đánh dấu hoàn thành ${id}.`,
-    announceUndo: (id: string) => `Đã bỏ đánh dấu ${id}.`,
-  },
-  en: {
-    eyebrow: 'GREEN QUEST · 12 GREEN CHALLENGES',
-    title: 'Pick a green challenge and start today',
-    summary: `Do it alone or with friends. Mark it done yourself, with a note if you like. Sharing is optional with ${QUEST_HASHTAG}.`,
-    themeAll: 'All',
-    themeNames: { Play: 'Play', Quest: 'Quest', Learn: 'Learn', Connect: 'Connect' },
-    filterAria: 'Filter challenges by group',
-    progress: (n: number, t: number) => `${n} of ${t} challenges completed`,
-    nextBadge: (name: string, left: number) => `${left} more to earn the “${name}” badge.`,
-    allBadges: 'You earned every badge — thank you for living green with Brainroot!',
-    badgesHeading: 'Badges',
-    badgeAt: (n: number) => `Complete ${n}`,
-    badgeEarned: 'Earned',
-    badgeNote: 'Badge names are suggestions; the team will finalize names and artwork.',
-    time: 'Time',
-    markDone: 'Mark as done',
-    undo: 'Undo',
-    done: 'Completed',
-    noteLabel: 'Your note (optional, stored only in this browser)',
-    safety:
-      'No challenge asks you to buy anything, go somewhere unsafe, or photograph others without permission. Photos and notes are optional.',
-    honesty:
-      'Progress is stored only in this browser and self-reported — no sign-in, photos or location needed.',
-    reset: 'Clear progress in this browser',
-    nextPrompt: 'Want to combine it with a game or read more?',
-    nextPlay: 'Play Brainroot - Truth or Dare →',
-    nextLearn: 'Read Green Learn',
-    announceDone: (id: string) => `${id} marked as done.`,
-    announceUndo: (id: string) => `${id} unmarked.`,
-  },
-} as const;
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" className="gq-badge__lock">
+      <path
+        d="M7 10V8a5 5 0 0110 0v2M6 10h12a1 1 0 011 1v8a1 1 0 01-1 1H6a1 1 0 01-1-1v-8a1 1 0 011-1z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
 
 export function GreenQuestPage() {
   const { locale } = useI18n();
-  const copy = COPY[locale];
+  const copy = QUEST_COPY[locale];
   const crumbs = getBreadcrumbsUiCopy(locale);
 
   const [board, setBoard] = useState<QuestBoardProgress>(() =>
     loadBoard(typeof window !== 'undefined' ? window.localStorage : undefined),
   );
   const [theme, setTheme] = useState<'all' | QuestTheme>('all');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [celebration, setCelebration] = useState<QuestCelebration | null>(null);
   const [announce, setAnnounce] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [certOpen, setCertOpen] = useState(false);
+  const [certStale, setCertStale] = useState(false);
+
+  // Latest board, updated synchronously with every change so async work never reads a stale closure.
+  const boardRef = useRef(board);
+  const commit = useCallback((update: (prev: QuestBoardProgress) => QuestBoardProgress) => {
+    const next = update(boardRef.current);
+    boardRef.current = next;
+    setBoard(next);
+    return next;
+  }, []);
 
   useEffect(() => {
     saveBoard(board, typeof window !== 'undefined' ? window.localStorage : undefined);
   }, [board]);
+
+  // Another tab (e.g. the Green Learn quiz recording Q-05) changed the board: adopt it so this page
+  // never writes its older copy back over that change.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== QUEST_BOARD_STORAGE_KEY) return;
+      commit(() => loadBoard(window.localStorage));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [commit]);
+
+  const eligibility = getCertificateEligibility(board, QUEST_IDS);
+  const getEligible = useCallback(() => getCertificateEligibility(boardRef.current, QUEST_IDS).eligible, []);
+  const certCopy = CERT_COPY[locale];
 
   const doneCount = countDone(board);
   const total = QUEST_CHALLENGES.length;
   const earned = earnedBadges(board);
   const upcoming = nextBadge(board);
   const visible = QUEST_CHALLENGES.filter((c) => theme === 'all' || c.theme === theme);
+  const openChallenge = QUEST_CHALLENGES.find((c) => c.id === openId) ?? null;
+  const hasProgress = Object.keys(board).length > 0;
 
-  const toggle = (id: string, done: boolean) => {
-    setBoard((prev) => setChallengeDone(prev, id, done, new Date().toISOString()));
-    setAnnounce(done ? copy.announceDone(id) : copy.announceUndo(id));
+  const nowIso = () => new Date().toISOString();
+
+  const closeDialog = useCallback(() => {
+    setOpenId(null);
+    setCelebration(null);
+  }, []);
+
+  const handleStart = (id: string, started: boolean) => {
+    commit((prev) => setChallengeStarted(prev, id, started, nowIso()));
+    setAnnounce(started ? copy.announceStart(id) : copy.announceStop(id));
+  };
+
+  const handleDone = (id: string, done: boolean) => {
+    const current = boardRef.current;
+    if (done === (current[id]?.done === true)) return; // never count a click twice
+    const before = earnedBadges(current);
+    const next = commit((prev) => setChallengeDone(prev, id, done, nowIso()));
+    const count = countDone(next);
+    if (done) {
+      const gained = earnedBadges(next).filter((b) => !before.some((e) => e.id === b.id));
+      const unlocked = gained.length > 0 ? gained[gained.length - 1] : null;
+      setCelebration({ id, count, unlocked });
+      setAnnounce(
+        copy.announceDone(id, count, total) + (unlocked ? copy.announceBadge(unlocked.name[locale]) : ''),
+      );
+    } else {
+      setCelebration(null);
+      setAnnounce(copy.announceUndo(id, count, total));
+    }
+  };
+
+  const openCertificate = () => {
+    if (!getEligible()) return;
+    setCertStale(false);
+    setOpenId(null); // never two dialogs at once: close the challenge dialog / celebration first
+    setCelebration(null);
+    setCertOpen(true);
+  };
+  const closeCertificate = useCallback(() => setCertOpen(false), []);
+
+  // Undo / reset (or any change) that drops below 12/12 locks the certificate immediately.
+  useEffect(() => {
+    if (certOpen && !eligibility.eligible) {
+      setCertOpen(false);
+      setAnnounce(certCopy.announceLocked);
+    }
+  }, [certOpen, eligibility.eligible, certCopy.announceLocked]);
+
+  // Another tab changed the Quest board while the certificate dialog is open: lock export, ask for a reload.
+  useEffect(() => {
+    if (!certOpen) return;
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === QUEST_BOARD_STORAGE_KEY) setCertStale(true);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [certOpen]);
+
+  const handleReset = () => {
+    commit(() => ({}));
+    setConfirmReset(false);
+    closeDialog();
+    setAnnounce(copy.announceReset);
   };
 
   return (
-    <div className="gp-page world-page world-page--quest">
-      <div className="gp-breadcrumb-bar">
-        <Breadcrumbs
-          items={[
-            { label: crumbs.homeLabel, to: '/' },
-            { label: 'Green Quest' },
-          ]}
+    <div className="gq-page">
+      <section className="gq-hero" aria-labelledby="quest-page-title">
+        <img
+          className="gq-hero__bg"
+          src={QUEST_ASSETS.hero}
+          alt=""
+          aria-hidden="true"
+          width={1672}
+          height={941}
+          fetchPriority="high"
         />
-      </div>
+        <span className="gq-hero__scrim" aria-hidden="true" />
+        <div className="gq-hero__crumbs">
+          <Breadcrumbs items={[{ label: crumbs.homeLabel, to: '/' }, { label: 'Green Quest' }]} />
+        </div>
 
-      <section className="world-hero" aria-labelledby="quest-page-title">
-        <div className="gp-container world-hero__grid">
-          <div className="world-hero__copy">
-            <p className="gp-eyebrow">{copy.eyebrow}</p>
-            <h1 className="gp-detail-hero__title" id="quest-page-title">
-              {copy.title}
-            </h1>
-            <p className="gp-detail-hero__overview">{copy.summary}</p>
-          </div>
-          <div className="world-hero__vignette">
-            <DestinationIllustration variant="quest" />
-          </div>
+        <div className="gq-hero__decor" aria-hidden="true">
+          <img className="gq-hero__leaf gq-hero__leaf--large" src={QUEST_ASSETS.leafLarge} alt="" width={61} height={48} />
+          <img className="gq-hero__leaf gq-hero__leaf--small" src={QUEST_ASSETS.leafSmall} alt="" width={48} height={25} />
+          <img className="gq-hero__mascot gq-hero__mascot--brainie" src={QUEST_ASSETS.mascots.brainieGreeting} alt="" />
+          <img className="gq-hero__mascot gq-hero__mascot--rootie" src={QUEST_ASSETS.mascots.rootiePointing} alt="" />
+        </div>
+
+        <div className="gq-hero__copy">
+          <h1 className="gq-hero__title" id="quest-page-title">
+            {copy.title}
+          </h1>
+          <p className="gq-hero__subtitle">{copy.subtitle}</p>
         </div>
       </section>
 
-      <section className="gp-section gp-section--tinted" aria-labelledby="quest-board-heading">
-        <div className="gp-container quest-container">
-          <div className="quest-summary" data-testid="quest-summary">
-            <h2 className="quest-summary__heading" id="quest-board-heading">
-              {copy.progress(doneCount, total)}
-            </h2>
-            <progress className="quest-summary__bar" max={total} value={doneCount} aria-label={copy.progress(doneCount, total)} />
-            <p className="quest-summary__next">
+      <div className="gq-body">
+        <section className="gq-journey" aria-label={copy.journeyAria} data-testid="quest-summary">
+          <div className="gq-journey__progress">
+            <p className="gq-journey__eyebrow" id="gq-journey-heading" tabIndex={-1}>
+              {copy.journeyEyebrow}
+            </p>
+            <p className="gq-journey__count" aria-hidden="true">
+              <strong>{doneCount}</strong> / {total}
+            </p>
+            <div
+              className="gq-journey__bar"
+              role="progressbar"
+              aria-label={copy.progressAria(doneCount, total)}
+              aria-valuemin={0}
+              aria-valuemax={total}
+              aria-valuenow={doneCount}
+              aria-valuetext={copy.progressAria(doneCount, total)}
+            >
+              <span className="gq-journey__fill" style={{ width: `${(doneCount / total) * 100}%` }} />
+            </div>
+            <p className="gq-journey__next">
               {upcoming
                 ? copy.nextBadge(upcoming.name[locale], upcoming.threshold - doneCount)
                 : copy.allBadges}
             </p>
-
-            <h3 className="quest-badges__heading">{copy.badgesHeading}</h3>
-            <ul className="quest-badges">
-              {QUEST_BADGES.map((badge) => {
-                const got = earned.some((b) => b.id === badge.id);
-                return (
-                  <li
-                    key={badge.id}
-                    className={`quest-badge${got ? ' is-earned' : ''}`}
-                    data-testid={`quest-badge-${badge.id}`}
-                  >
-                    <strong>{badge.name[locale]}</strong>
-                    <span>{got ? copy.badgeEarned : copy.badgeAt(badge.threshold)}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="quest-summary__note">{copy.badgeNote}</p>
           </div>
 
-          <div className="quest-filter" role="group" aria-label={copy.filterAria}>
-            {THEMES.map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={`oq-pill-tab${theme === t ? ' is-active' : ''}`}
-                aria-pressed={theme === t}
-                onClick={() => setTheme(t)}
-              >
-                {t === 'all' ? copy.themeAll : copy.themeNames[t]}
-              </button>
-            ))}
-          </div>
-
-          <ul className="quest-list">
-            {visible.map((c) => {
-              const entry = board[c.id];
-              const isDone = entry?.done === true;
+          <ul className="gq-badges" aria-label={copy.badgesAria}>
+            {QUEST_BADGES.map((badge) => {
+              const got = earned.some((b) => b.id === badge.id);
               return (
                 <li
-                  key={c.id}
-                  className={`quest-item${isDone ? ' is-done' : ''}`}
-                  data-testid={`quest-item-${c.id}`}
+                  key={badge.id}
+                  className={`gq-badge${got ? ' is-earned' : ' is-locked'}`}
+                  data-testid={`quest-badge-${badge.id}`}
                 >
-                  <div className="quest-item__top">
-                    <span className="trial-topic-pill">{copy.themeNames[c.theme]}</span>
-                    <span className="quest-item__id">{c.id}</span>
-                  </div>
-                  <h3 className="quest-item__title" lang={locale}>
-                    {c.title[locale]}
-                  </h3>
-                  <p className="quest-item__time">
-                    {copy.time}: {c.time[locale]}
-                  </p>
-                  {c.cta ? (
-                    <Link className="gp-text-link" to={c.cta.to}>
-                      {c.cta.label[locale]}
-                    </Link>
-                  ) : null}
-
-                  <label className="trial-textarea-label" htmlFor={`quest-note-${c.id}`}>
-                    {copy.noteLabel}
-                  </label>
-                  <textarea
-                    id={`quest-note-${c.id}`}
-                    className="trial-textarea"
-                    rows={2}
-                    maxLength={QUEST_NOTE_MAX}
-                    value={entry?.note ?? ''}
-                    onChange={(e) =>
-                      setBoard((prev) =>
-                        setChallengeNote(prev, c.id, e.target.value, new Date().toISOString()),
-                      )
-                    }
+                  <img
+                    className="gq-badge__img"
+                    src={QUEST_ASSETS.badges[badge.id]}
+                    alt=""
+                    width={118}
+                    height={118}
                   />
-
-                  <button
-                    type="button"
-                    className={`gp-button ${isDone ? 'gp-button--secondary' : 'gp-button--forest'}`}
-                    data-testid={`quest-toggle-${c.id}`}
-                    aria-pressed={isDone}
-                    onClick={() => toggle(c.id, !isDone)}
-                  >
-                    {isDone ? `✓ ${copy.done} · ${copy.undo}` : copy.markDone}
-                  </button>
+                  <strong className="gq-badge__name">{badge.name[locale]}</strong>
+                  <span className="gq-badge__state">
+                    {got ? (
+                      <>
+                        <CheckIcon /> {copy.badgeEarned}
+                      </>
+                    ) : (
+                      <>
+                        <LockIcon /> {copy.badgeLocked(badge.threshold)}
+                      </>
+                    )}
+                  </span>
                 </li>
               );
             })}
           </ul>
 
-          <p className="quest-live-msg" role="status" aria-live="polite">
-            {announce}
-          </p>
+          <GreenExplorerReward
+            locale={locale}
+            eligible={eligibility.eligible}
+            remaining={eligibility.remaining}
+            onOpen={openCertificate}
+          />
+        </section>
 
-          <aside className="quest-honesty-note" aria-label="Safety and storage">
-            <p>
-              <strong>{copy.safety}</strong>
-            </p>
-            <p>{copy.honesty}</p>
-            {doneCount > 0 || Object.keys(board).length > 0 ? (
-              <button
-                type="button"
-                className="gp-button gp-button--secondary"
-                onClick={() => setBoard({})}
-              >
-                {copy.reset}
-              </button>
-            ) : null}
-          </aside>
-
-          <div className="world-next-strip">
-            <p>{copy.nextPrompt}</p>
-            <div className="world-next-strip__links">
-              <Link className="gp-button gp-button--secondary" to="/games/fact-act/play">
-                {copy.nextPlay}
-              </Link>
-              <Link className="gp-text-link" to="/learn">
-                {copy.nextLearn}
-              </Link>
-            </div>
+        <div className="gq-toolbar">
+          <div>
+            <h2 className="gq-toolbar__title">{copy.sectionTitle}</h2>
+            <p className="gq-toolbar__sub">{copy.sectionSub}</p>
+          </div>
+          <div className="gq-filter" role="group" aria-label={copy.filterAria}>
+            {THEMES.map((t) => {
+              const n = t === 'all' ? total : QUEST_CHALLENGES.filter((c) => c.theme === t).length;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  className={`gq-chip${theme === t ? ' is-active' : ''}`}
+                  aria-pressed={theme === t}
+                  data-testid={`quest-filter-${t}`}
+                  onClick={() => setTheme(t)}
+                >
+                  {t === 'all' ? copy.themeAll : copy.themeNames[t]}
+                  <span className="gq-chip__n" aria-hidden="true">
+                    {n}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </section>
+
+        <ul className="gq-grid">
+          {visible.map((c) => {
+            const status = questStatus(board[c.id]);
+            const presentation = QUEST_PRESENTATION[c.id];
+            const ctaLabel =
+              status === 'completed' ? copy.ctaDone : status === 'in_progress' ? copy.ctaContinue : copy.ctaView;
+            return (
+              <li
+                key={c.id}
+                className={`gq-card${status === 'completed' ? ' is-done' : ''}${status === 'in_progress' ? ' is-started' : ''}`}
+                data-testid={`quest-item-${c.id}`}
+                data-status={status}
+              >
+                <div className="gq-card__art">
+                  <img src={presentation.art} alt="" loading="lazy" width={724} height={543} />
+                  {status !== 'not_started' ? (
+                    <span className="gq-card__status">
+                      {status === 'completed' ? <CheckIcon /> : <span className="gq-card__dot" aria-hidden="true" />}
+                      {status === 'completed' ? copy.statusDone : copy.statusStarted}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="gq-card__body">
+                  <p className="gq-card__meta">
+                    <span>
+                      {copy.themeNames[c.theme]} · {c.id}
+                    </span>
+                    <span>{c.time[locale]}</span>
+                  </p>
+                  <h3 className="gq-card__title" lang={locale}>
+                    {presentation.shortTitle[locale]}
+                  </h3>
+                  <p className="gq-card__desc" lang={locale}>
+                    {c.title[locale]}
+                  </p>
+                  <button
+                    type="button"
+                    className="gq-card__cta"
+                    aria-haspopup="dialog"
+                    aria-label={copy.cardOpenAria(c.id, presentation.shortTitle[locale])}
+                    onClick={() => setOpenId(c.id)}
+                  >
+                    {status === 'completed' ? <CheckIcon /> : null}
+                    {ctaLabel}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="gq-showing" role="status" aria-live="polite">
+          {copy.showing(visible.length)}
+        </p>
+        <p className="gq-live" role="status" aria-live="polite">
+          {announce}
+        </p>
+
+        <div className="gq-notes">
+          {hasProgress ? (
+            confirmReset ? (
+              <div className="gq-notes__confirm" role="alert">
+                <p>{copy.resetAsk}</p>
+                <div>
+                  <button type="button" className="gq-btn gq-btn--danger" onClick={handleReset}>
+                    {copy.resetYes}
+                  </button>
+                  <button type="button" className="gq-btn gq-btn--ghost" onClick={() => setConfirmReset(false)}>
+                    {copy.resetNo}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button type="button" className="gq-btn gq-btn--ghost" onClick={() => setConfirmReset(true)}>
+                {copy.reset}
+              </button>
+            )
+          ) : null}
+        </div>
+
+      </div>
+
+      {openChallenge ? (
+        <QuestDetailDialog
+          challenge={openChallenge}
+          entry={board[openChallenge.id]}
+          locale={locale}
+          copy={copy}
+          total={total}
+          doneCount={doneCount}
+          celebration={celebration}
+          onClose={closeDialog}
+          onStart={(started) => handleStart(openChallenge.id, started)}
+          onDone={(done) => handleDone(openChallenge.id, done)}
+          certificateReady={eligibility.eligible}
+          onOpenCertificate={openCertificate}
+          onNote={(note) => commit((prev) => setChallengeNote(prev, openChallenge.id, note, nowIso()))}
+        />
+      ) : null}
+
+      {certOpen ? (
+        <Suspense fallback={null}>
+          <CertificateDialog
+            locale={locale}
+            eligible={eligibility.eligible}
+            getEligible={getEligible}
+            stale={certStale}
+            onClose={closeCertificate}
+            restoreFocusId="gq-cert-cta"
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

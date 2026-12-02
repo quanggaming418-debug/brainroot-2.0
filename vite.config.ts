@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig, loadEnv, type Plugin, type UserConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { DESKTOP_LAYOUT_WIDTH } from './src/utils/layoutViewport.ts';
@@ -38,6 +40,29 @@ function oqv2Gate(mode: Oqv2Mode, root: string, env: Oqv2Env): Plugin {
         return `export default ${JSON.stringify({ mode, deck })};`;
       }
       return null;
+    },
+  };
+}
+
+/**
+ * Green Connect review photos: user-supplied, rights NOT yet verified. Served ONLY by the dev server (apply: 'serve')
+ * from the git-ignored kit folder, so they are never copied into public/ or dist/. A missing folder or file simply 404s
+ * and the page falls back to its neutral illustration.
+ */
+function connectReviewPhotos(root: string): Plugin {
+  const dir = join(root, 'GreenConnect-FinalDesignKit', 'review', 'photos');
+  return {
+    name: 'brainroot-connect-review-photos',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const match = /\/__connect-review\/([a-z0-9-]+\.webp)(?:\?.*)?$/.exec(req.url ?? '');
+        const file = match ? join(dir, match[1]) : null;
+        if (!file || !existsSync(file)) return next();
+        res.setHeader('Content-Type', 'image/webp');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(readFileSync(file));
+      });
     },
   };
 }
@@ -91,6 +116,6 @@ export default defineConfig(({ command, mode }): UserConfig => {
         }],
       },
     } : undefined,
-    plugins: [oqv2Gate(oqMode, process.cwd(), env), react(), desktopOnly && desktopViewport()],
+    plugins: [oqv2Gate(oqMode, process.cwd(), env), connectReviewPhotos(process.cwd()), react(), desktopOnly && desktopViewport()],
   };
 });

@@ -58,16 +58,6 @@ export function deckText(t: Tr) {
   };
 }
 
-export function StatusChips() {
-  const t = useTr();
-  return (
-    <span className="oq2-chips">
-      <span className="oq2-status oq2-status--rules">{t('chip.rules')}</span>
-      <span className="oq2-status">{deckText(t).chip}</span>
-    </span>
-  );
-}
-
 /** Hiển thị <b>…</b> trong chuỗi i18n tĩnh (không dùng innerHTML). */
 export function Rich({ text }: { text: string }) {
   return <>{text.split(/(<b>.*?<\/b>)/g).map((part, i) => (part.startsWith('<b>') ? <strong key={i}>{part.slice(3, -4)}</strong> : part))}</>;

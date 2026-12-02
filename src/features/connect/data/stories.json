@@ -1,0 +1,56 @@
+[
+  {
+    "id": "phuc-tan-cleanup",
+    "communityId": "kvc",
+    "featured": true,
+    "eventDate": "2026-07-24",
+    "publishedDate": "2026-08-02",
+    "title": {
+      "vi": "Khi những bàn tay cùng làm sạch Phúc Tân",
+      "en": "Many hands, a cleaner Phuc Tan"
+    },
+    "summary": {
+      "vi": "Keep Vietnam Clean và Projects Abroad For Vietnam cùng thực hiện hoạt động dọn rác tại Công viên rừng Phúc Tân, Hà Nội. Một ví dụ về việc chăm sóc không gian chung từ những hành động thiết thực.",
+      "en": "Keep Vietnam Clean and Projects Abroad For Vietnam held a clean-up at Phuc Tan Forest Park in Hanoi, an example of caring for shared spaces through practical action."
+    },
+    "sourceUrl": "https://keepvietnamclean.org/",
+    "articleUrl": "https://keepvietnamclean.org/keep-vietnam-clean-and-projects-abroad-for-vietnam-join-forces-to-clean-up-at-phuc-tan-park-hong-ha-ward.html",
+    "imageId": "photo-story-kvc"
+  },
+  {
+    "id": "youth-climate-2024",
+    "communityId": "ynet",
+    "featured": false,
+    "eventDate": "2024-08-18",
+    "publishedDate": "2024-08-20",
+    "title": {
+      "vi": "Tiếng nói trẻ vì khí hậu",
+      "en": "Young voices for the climate"
+    },
+    "summary": {
+      "vi": "LCOY Việt Nam 2024 mở ra không gian để người trẻ trao đổi cùng chuyên gia về giáo dục khí hậu và những giải pháp chuyển dịch xanh.",
+      "en": "LCOY Vietnam 2024 created a space for young people and experts to discuss climate education and green transition solutions."
+    },
+    "sourceUrl": "https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html",
+    "articleUrl": "https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html",
+    "imageId": "photo-story-ynet"
+  },
+  {
+    "id": "usth-green-campus",
+    "communityId": "usth-eco",
+    "featured": false,
+    "eventDate": "2023",
+    "publishedDate": null,
+    "title": {
+      "vi": "Từ khuôn viên trường, gieo thói quen xanh",
+      "en": "Green habits start on campus"
+    },
+    "summary": {
+      "vi": "Chiến dịch Green Campus – Clean Up VAST 2023 của EcoClub hướng tới làm sạch khuôn viên USTH và Viện Hàn lâm, đồng thời nâng cao ý thức môi trường trong trường học.",
+      "en": "EcoClub’s Green Campus – Clean Up VAST 2023 campaign aimed to clean the USTH and VAST campus and build environmental awareness."
+    },
+    "sourceUrl": "https://usth.edu.vn/green-campus-clean-up-vast-2023-15256/",
+    "articleUrl": "https://usth.edu.vn/green-campus-clean-up-vast-2023-15256/",
+    "imageId": "photo-story-usth"
+  }
+]

@@ -69,7 +69,7 @@ export const QUEST_CHALLENGES: readonly QuestChallenge[] = [
       en: 'Take the Quiz and get at least 4 out of 5 right',
     },
     time: { vi: '5 phút', en: '5 minutes' },
-    cta: { to: '/learn', label: { vi: 'Mở Quiz ở Green Learn', en: 'Open the Quiz in Green Learn' } },
+    cta: { to: '/learn#quiz', label: { vi: 'Mở Quiz ở Green Learn', en: 'Open the Quiz in Green Learn' } },
   },
   {
     id: 'Q-06',

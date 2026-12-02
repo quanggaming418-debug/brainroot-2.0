@@ -1,4 +1,3 @@
-import { mobileMedia } from '../../utils/layoutViewport';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
 import { useI18n } from '../../i18n/I18nContext';
@@ -134,55 +133,83 @@ export default function TruthOrDareExperience() {
 
   return (
     <div className="tod-page">
-      <div className="gp-breadcrumb-bar">
-        <Breadcrumbs
-          items={[
-            { label: copy.breadcrumbHome, to: '/' },
-            { label: 'Green Play', to: '/games' },
-            { label: 'Brainroot - Truth or Dare', to: '/games/fact-act' },
-            { label: labels.play },
-          ]}
-        />
-      </div>
-
       <section
         className="tod-tabletop"
         aria-label={copy.experienceAria}
         data-phase={state.phase}
       >
-        {/* Layered Storybook 2.5D Meadow Backdrop */}
-        <picture className="tod-tabletop__bg" aria-hidden="true">
-          <source media={mobileMedia('(max-width: 720px)')} srcSet={TOD_ASSETS.tabletopMobile} />
-          <img src={TOD_ASSETS.tabletopDesktop} alt="" decoding="async" />
-        </picture>
+        {/* Breadcrumb pill + overlay header: same chrome as Green Quest / Learn / Connect */}
+        <div className="gpl-breadcrumbs">
+          <Breadcrumbs
+            items={[
+              { label: copy.breadcrumbHome, to: '/' },
+              { label: 'Green Play', to: '/games' },
+              { label: labels.play },
+            ]}
+          />
+        </div>
 
+        {/* Garden table backdrop (original artwork; decorative) */}
         <img
-          className="tod-tabletop__vine"
-          src={TOD_ASSETS.upperVine}
+          className="tod-tabletop__table"
+          src={TOD_ASSETS.gardenTable}
           alt=""
           aria-hidden="true"
-        />
-        <img
-          className="tod-tabletop__grass"
-          src={TOD_ASSETS.bottomGrass}
-          alt=""
-          aria-hidden="true"
+          decoding="async"
+          width={1672}
+          height={941}
         />
 
-        {/* Minimal Tabletop HUD Bar */}
-        <header className="tod-hud">
-          <div className="tod-hud__left">
-            {isInSession ? (
-              <>
-                <span className="tod-hud__counter" data-testid="tod-deck-counter">
-                  {copy.remainingCardsLabel(
-                    state.remainingIds.length,
-                    state.deck.length,
-                  )}
-                </span>
+        {/* After the arrival screen (which has the visible h1) every scene keeps one page-level heading. */}
+        {isInSession ? <h1 className="sr-only">{copy.arrivalHeading}</h1> : null}
+
+        {/* Rules trigger — the only floating control; everything else lives in the three panels */}
+        <div className="tod-hud">
+          <button
+            type="button"
+            className="tod-hud__pill tod-hud__rules"
+            data-testid="tod-btn-rules"
+            aria-label={`${labels.rules}: ${copy.rulesIconTitle}`}
+            title={copy.rulesIconTitle}
+            onClick={() => setRulebookOpen(true)}
+          >
+            {labels.rules}
+          </button>
+        </div>
+
+        {/* Three-column table: Session HUD | Card Stage | Action HUD */}
+        <div className="tod-table">
+          {isInSession ? (
+            <section
+              className="tod-slot tod-slot--left tod-panel tod-session-panel"
+              aria-label={copy.sessionPanelTitle}
+            >
+              <div className="tod-session-panel__head">
+                <h2 className="tod-panel__title">{copy.sessionPanelTitle}</h2>
+                <strong className="tod-session-panel__count" data-testid="tod-deck-counter">
+                  {state.remainingIds.length}
+                  <small>/{state.deck.length}</small>
+                </strong>
+              </div>
+              <p className="tod-panel__text tod-panel__text--soft">{copy.sessionCardsLeft}</p>
+              <div
+                className="tod-session-panel__bar"
+                role="progressbar"
+                aria-label={copy.remainingCardsLabel(state.remainingIds.length, state.deck.length)}
+                aria-valuemin={0}
+                aria-valuemax={state.deck.length}
+                aria-valuenow={state.remainingIds.length}
+              >
+                <span
+                  style={{
+                    width: `${state.deck.length ? (state.remainingIds.length / state.deck.length) * 100 : 0}%`,
+                  }}
+                />
+              </div>
+              <div className="tod-session-panel__buttons">
                 <button
                   type="button"
-                  className="tod-hud__pill"
+                  className="tod-btn tod-btn--ghost"
                   data-testid="tod-hud-shuffle"
                   disabled={
                     state.phase === 'shuffling' ||
@@ -195,69 +222,17 @@ export default function TruthOrDareExperience() {
                 </button>
                 <button
                   type="button"
-                  className="tod-hud__pill tod-hud__pill--quiet"
+                  className="tod-btn tod-btn--ghost"
                   data-testid="tod-hud-stop"
                   onClick={handleStop}
                 >
                   {labels.stop}
                 </button>
-              </>
-            ) : (
-              <span className="tod-hud__brand-pill">
-                Brainroot · Truth or Dare
-              </span>
-            )}
-          </div>
+              </div>
+              <p className="tod-panel__text tod-panel__text--soft">{copy.sessionNoRepeat}</p>
+            </section>
+          ) : null}
 
-          <div className="tod-hud__right">
-            {/* Hardcover Rulebook Trigger Icon */}
-            <button
-              type="button"
-              className="tod-round-icon-btn"
-              data-testid="tod-btn-rules"
-              aria-label={`${labels.rules}: ${copy.rulesIconTitle}`}
-              title={copy.rulesIconTitle}
-              onClick={() => setRulebookOpen(true)}
-            >
-              <img
-                className="tod-round-icon-btn__bg"
-                src={TOD_ASSETS.roundIconBg}
-                alt=""
-                aria-hidden="true"
-              />
-              <span className="tod-round-icon-btn__content">
-                <svg
-                  className="tod-book-svg-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 5.5C4 4.4 4.9 3.5 6 3.5H19V18.5H6C4.9 18.5 4 19.4 4 20.5V5.5Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M4 18.5C4 17.4 4.9 16.5 6 16.5H19"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M8.5 8H15M8.5 11.5H13.5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span className="tod-round-icon-btn__label">{labels.rules}</span>
-              </span>
-            </button>
-          </div>
-        </header>
-
-        {/* Central Interactive Card Tabletop */}
-        <div className="tod-stage-shell">
           <TruthOrDareCardStage
             state={state}
             locale={locale}

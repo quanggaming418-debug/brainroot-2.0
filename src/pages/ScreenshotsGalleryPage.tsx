@@ -5,9 +5,7 @@ import { Link } from 'react-router-dom';
 const SCREENSHOTS = [
   { name: '01. Trang chủ Brainroot', filename: '01-home-16-9.png', route: '/' },
   { name: '02. Thư viện Green Play', filename: '02-green-play-catalog-16-9.png', route: '/games' },
-  { name: '03. Giới thiệu Brainroot - Truth or Dare', filename: '03-fact-act-detail-16-9.png', route: '/games/fact-act' },
   { name: '04. Trải nghiệm thử Brainroot - Truth or Dare', filename: '04-fact-act-trial-16-9.png', route: '/games/fact-act/play' },
-  { name: '05. Brainroot - Ô ăn quan xanh 3D & 5 chủ đề × 3 cấp độ', filename: '05-o-an-quan-detail-16-9.png', route: '/games/o-an-quan-xanh' },
   { name: '06. Bàn gỗ 3D toàn màn hình Brainroot - Ô ăn quan xanh', filename: '06-o-an-quan-3d-sandbox-16-9.png', route: '/?preview=oanquan3d' },
   { name: '07. Thử thách Green Quest', filename: '07-green-quest-16-9.png', route: '/quest' },
   { name: '08. Học tập Green Learn', filename: '08-green-learn-16-9.png', route: '/learn' },

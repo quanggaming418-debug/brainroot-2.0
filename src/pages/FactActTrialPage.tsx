@@ -84,7 +84,6 @@ function LegacyFactActTrialView() {
           items={[
             { label: 'Trang chủ', to: '/' },
             { label: 'Green Play', to: '/games' },
-            { label: 'Brainroot - Truth or Dare', to: '/games/fact-act' },
             { label: 'Trải nghiệm thử' },
           ]}
         />
@@ -178,8 +177,8 @@ function LegacyFactActTrialView() {
                         →
                       </span>
                     </button>
-                    <Link className="gp-button gp-button--secondary" to="/games/fact-act">
-                      ← Về trang Brainroot - Truth or Dare
+                    <Link className="gp-button gp-button--secondary" to="/games">
+                      ← Về thư viện Green Play
                     </Link>
                   </div>
                 </div>

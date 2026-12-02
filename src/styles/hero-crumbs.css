@@ -1,0 +1,38 @@
+/* ==========================================================================
+   One breadcrumb pill for every full-bleed hero page (Green Play, Green Quest, Green Learn, Green Connect, About):
+   same size, same distance under the header, same left edge (the 1200px container). This file wins over the
+   per-page copies of these rules by specificity (.app-shell prefix), whatever order the page styles load in.
+   ========================================================================== */
+.app-shell :is(.gpl-breadcrumbs, .gq-hero__crumbs, .gl-hero__crumbs, .gc-hero__crumbs, .about-world .aw-opening__crumbs) {
+  position: absolute;
+  z-index: 3;
+  top: 92px;
+  left: max(32px, calc(50% - 600px));
+  width: max-content;
+  max-width: calc(100% - 64px);
+  margin: 0;
+  padding: 0;
+}
+.app-shell :is(.gpl-breadcrumbs, .gq-hero__crumbs, .gl-hero__crumbs, .gc-hero__crumbs, .about-world .aw-opening__crumbs) .breadcrumbs {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 244, 0.88);
+  box-shadow: 0 2px 10px rgba(38, 59, 49, 0.1);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.app-shell :is(.gpl-breadcrumbs, .gq-hero__crumbs, .gl-hero__crumbs, .gc-hero__crumbs, .about-world .aw-opening__crumbs) .breadcrumbs__list {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.app-shell :is(.gpl-breadcrumbs, .gq-hero__crumbs, .gl-hero__crumbs, .gc-hero__crumbs, .about-world .aw-opening__crumbs) .breadcrumbs__link {
+  min-height: 0;
+  padding: 2px 0;
+}

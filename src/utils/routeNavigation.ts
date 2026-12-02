@@ -3,12 +3,8 @@ export const SITE_BASE_TITLE = 'Brainroot | From Brainrot to Brainroot';
 export const ROUTE_TITLES: Readonly<Record<string, string>> = {
   '/': SITE_BASE_TITLE,
   '/games': 'Green Play — Thư viện trò chơi giáo dục | Brainroot',
-  '/games/fact-act':
-    'Brainroot - Truth or Dare — Trò chơi thẻ bài kỹ năng xanh | Brainroot',
   '/games/fact-act/play':
     'Trải nghiệm thử Brainroot - Truth or Dare — Green Play | Brainroot',
-  '/games/o-an-quan-xanh':
-    'Brainroot - Ô ăn quan xanh — Trò chơi dân gian & kỹ năng xanh | Brainroot',
   '/quest': 'Green Quest — 12 thử thách xanh | Brainroot',
   '/learn': 'Green Learn — 5 chủ đề kỹ năng xanh | Brainroot',
   '/connect': 'Green Connect — Kết nối cộng đồng giáo dục | Brainroot',
@@ -19,12 +15,8 @@ export const ROUTE_TITLES: Readonly<Record<string, string>> = {
 export const ROUTE_TITLES_EN: Readonly<Record<string, string>> = {
   '/': SITE_BASE_TITLE,
   '/games': 'Green Play — Educational Game Library | Brainroot',
-  '/games/fact-act':
-    'Brainroot - Truth or Dare — Green Skills Card Game | Brainroot',
   '/games/fact-act/play':
     'Brainroot - Truth or Dare — Interactive Experience | Brainroot',
-  '/games/o-an-quan-xanh':
-    'Brainroot - Ô ăn quan xanh — Folk Game & Green Skills | Brainroot',
   '/quest': 'Green Quest — 12 Green Challenges | Brainroot',
   '/learn': 'Green Learn — 5 Green Skills Topics | Brainroot',
   '/connect': 'Green Connect — Learning Community | Brainroot',

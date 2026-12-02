@@ -834,3 +834,19 @@ body:has(.oqv2) { margin: 0; background: #f8f3e9; }
 .oqv2 .oq2-start__themes .oq2-theme--waste { color: #22685f; }
 .oqv2 .oq2-start__themes .oq2-theme--water { color: #2b6f99; }
 .oqv2 .oq2-start__themes .oq2-theme--consume { color: #a3482c; }
+
+/* Site chrome sync: the site header floats over the scene (like Quest / Learn / Connect); the game keeps its height. */
+.oqv2--embedded { padding-top: var(--oqv2-host-h, 0px); min-height: 100dvh; }
+.oqv2--embedded .oq2-start {
+  margin-top: calc(-1 * var(--oq-devbar-h));
+  min-height: 100dvh;
+  padding-top: calc(40px + var(--oq-devbar-h));
+}
+.oqv2--embedded .oq2-start__snd { top: calc(var(--oq-devbar-h) + 12px); }
+.app-shell:has(.oqv2-host) .brand {
+  padding: 2px 14px 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 244, 0.86);
+  box-shadow: 0 2px 12px rgba(38, 59, 49, 0.14);
+  text-shadow: none;
+}

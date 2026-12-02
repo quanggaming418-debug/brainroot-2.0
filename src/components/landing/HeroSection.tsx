@@ -69,13 +69,6 @@ export function HeroSection() {
       </div>
 
       <MascotLayer />
-
-      <a className="scroll-hint" href={copy.primaryCtaHref}>
-        <span className="scroll-hint__icon" aria-hidden="true">
-          ↓
-        </span>
-        <span>{copy.scrollHintLabel}</span>
-      </a>
     </section>
   );
 }

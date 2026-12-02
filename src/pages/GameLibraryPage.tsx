@@ -25,18 +25,17 @@ export function GameLibraryPage() {
       <div className="gpl-stage">
         <GreenPlayEnvironment />
 
-        <div className="gpl-content">
-          <div className="gpl-breadcrumbs">
-            <Breadcrumbs
-              items={[
-                { label: crumbs.homeLabel, to: '/' },
-                { label: 'Green Play' },
-              ]}
-            />
-          </div>
+        <div className="gpl-breadcrumbs">
+          <Breadcrumbs
+            items={[
+              { label: crumbs.homeLabel, to: '/' },
+              { label: 'Green Play' },
+            ]}
+          />
+        </div>
 
+        <div className="gpl-content">
           <header className="gpl-intro">
-            <p className="gpl-intro__eyebrow">{intro.eyebrow}</p>
             <h1 className="gpl-intro__title">{intro.title}</h1>
             <p className="gpl-intro__text">{intro.intro}</p>
           </header>

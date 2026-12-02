@@ -6,7 +6,7 @@ import type { TimerMode } from './Challenge';
 import { GameScreen } from './GameScreen';
 import { Mascot, ThemeIcon } from './Icons';
 import { BASKET, FX } from './assets';
-import { RulesDialog, SoundToggle, StatusChips, deckText, type Setup } from './shared';
+import { RulesDialog, SoundToggle, deckText, type Setup } from './shared';
 import { GARDEN_DESKTOP, GARDEN_MOBILE } from './assets';
 
 // ------------------------------------------------------------------ S1, S2
@@ -38,7 +38,6 @@ function StartScreen({ onPlay, onRules }: { onPlay: () => void; onRules: () => v
         <p className="oq2-eyebrow">{t('start.eyebrow')}</p>
         <h1 tabIndex={-1} ref={h}>{t('start.titleA')} <span>{t('start.titleB')}</span></h1>
         <p className="oq2-lead">{t('start.lead')}</p>
-        <StatusChips />
         <div className="oq2-start__actions">
           <button type="button" className="oq2-btn oq2-btn--primary oq2-btn--lg" onClick={onPlay}>{t('start.play')}</button>
           <button type="button" className="oq2-btn oq2-btn--ghost" onClick={onRules}>{t('start.rules')}</button>
@@ -88,7 +87,6 @@ function SetupScreen({ initial, onStart, onBack }: { initial: Setup; onStart: (s
       >
         <div className="oq2-setup__scroll">
           <h1 tabIndex={-1} ref={h}>{t('setup.title')}</h1>
-          <StatusChips />
           <fieldset>
             <legend>{t('setup.players')}</legend>
             <label className="oq2-field">{t('setup.p1')}
@@ -145,7 +143,6 @@ function EndScreen({ game, names, lessons, log, onReplay, onNew }: {
   return (
     <Main className="oq2-end" id="main-content" style={{ '--oq2-garden-end': `url(${GARDEN_DESKTOP})` } as React.CSSProperties}>
       <div className="oq2-end__box">
-        <StatusChips />
         <div className="oq2-victory" aria-hidden="true">
           <img className="oq2-victory__wreath" src={FX.victoryWreath} alt="" />
           <span className="oq2-victory__mascots">

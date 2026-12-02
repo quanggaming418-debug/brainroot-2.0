@@ -20,8 +20,8 @@ import {
   PHYGITAL_TRANSPARENCY,
   type GameProductSummary,
 } from '../data/games';
-import { GREEN_LEARN_INTRO, GREEN_LEARN_TOPICS, type LearnTopicCard } from '../data/learn';
-import { ABOUT_PAGE_CONTENT, GREEN_CONNECT_CONTENT } from '../data/connectAbout';
+import { GREEN_LEARN_TOPICS, type LearnTopicCard } from '../data/learn';
+import { GREEN_CONNECT_CONTENT } from '../data/connectAbout';
 import { GREEN_QUEST_LITE_CHALLENGE, type GreenQuestChallenge } from '../features/quest/greenQuestModel';
 import { publicUrl } from '../utils/publicUrl';
 import { OQV2_MODE } from '../utils/featureFlags';
@@ -101,8 +101,8 @@ export function getEcosystemAreas(locale: Locale): readonly EcosystemArea[] {
       statusLabel: 'Interactive Games',
       subtitle: 'Learn green, play smart',
       description:
-        'Explore Brainroot - Truth or Dare and the 3D wooden tabletop for Brainroot - Ô ăn quan xanh.',
-      note: 'Open web experience · No sign-in required',
+        'Play Brainroot - Truth or Dare and Ô ăn quan xanh to explore green skills, one game at a time.',
+      note: 'Play right in your browser, no sign-in required.',
       ctaLabel: 'Explore Green Play',
       imageAlt:
         'Illustrated Green Play garden window featuring Brainie and Rootie with educational cards and wooden tabletop pebbles',
@@ -144,14 +144,12 @@ export function getEcosystemAreas(locale: Locale): readonly EcosystemArea[] {
 }
 
 export function getOAnQuanFullCopy(locale: Locale) {
-  if (OQV2_MODE !== 'full') return null;
+  if (OQV2_MODE !== 'full' && OQV2_MODE !== 'dev') return null; // dev mirrors the FULL page so local review matches production
   return {
     playTo: '/games/o-an-quan-xanh/play',
-    detailTo: '/games/o-an-quan-xanh',
     ...(locale === 'vi' ? {
       playLabel: 'Chơi Ô ăn quan xanh',
-      detailLabel: 'Tìm hiểu trò chơi',
-      statusLabel: 'Bản Hackathon · Bộ 100 thẻ',
+      statusLabel: 'Bộ 100 thẻ',
       description: 'Chơi Ô ăn quan xanh cùng một người bạn và giải thử thách từ 100 thẻ giáo dục tiếng Việt về 5 chủ đề môi trường.',
       illustration: 'Minh họa ý tưởng bàn chơi.',
       explorerNote: 'Chọn một chủ đề và cấp độ để xem trọng tâm học tập.',
@@ -159,8 +157,7 @@ export function getOAnQuanFullCopy(locale: Locale) {
       guestDescription: 'Bạn có thể chơi Brainroot - Truth or Dare và Ô ăn quan xanh ngay trên trình duyệt, không cần tài khoản.',
     } : {
       playLabel: 'Play Green Ô Ăn Quan',
-      detailLabel: 'About the game',
-      statusLabel: 'Hackathon edition · 100-card deck',
+      statusLabel: '100-card deck',
       description: 'Play Green Ô Ăn Quan with a friend and take on challenges from 100 Vietnamese-language cards across five environmental topics.',
       illustration: 'Early concept illustration of the board.',
       explorerNote: 'Select a topic and a level to see their learning focus.',
@@ -184,8 +181,6 @@ export function getFeaturedGreenPlayCopy(locale: Locale) {
       description: full.description,
       primaryActionLabel: full.playLabel,
       primaryActionTo: full.playTo,
-      secondaryActionLabel: full.detailLabel,
-      secondaryActionTo: full.detailTo,
       disclosure: full.illustration,
     } : item),
   };
@@ -361,8 +356,6 @@ export function getGreenPlayLibraryCopy(locale: Locale) {
       description: full.description,
       ctaLabel: full.playLabel,
       ctaTo: full.playTo,
-      secondaryCtaLabel: full.detailLabel,
-      secondaryCtaTo: full.detailTo,
       media: { ...product.media, disclosureCaption: full.illustration },
       specs: product.specs.slice(0, 2),
     } : product),
@@ -399,7 +392,6 @@ function getGreenPlayLibraryPreviewCopy(locale: Locale) {
       description:
         'Brainroot - Truth or Dare brings our physical card deck to the web with a 2-face digital flip, Brainie (Truth) & Rootie (Dare) turn mechanics, hardcover rulebook, and 15-slot mystery Green Penalty wheel.',
       ctaLabel: 'Play Interactive Experience',
-      secondaryCtaLabel: 'View Product Overview',
       media: {
         ...GREEN_PLAY_PRODUCTS[0].media,
         alt: 'Physical Brainroot - Truth or Dare educational card deck with warm green illustrations',
@@ -416,7 +408,7 @@ function getGreenPlayLibraryPreviewCopy(locale: Locale) {
         {
           label: 'Status',
           value:
-            'Open interactive shell · Approved VI/EN PDF card deck pending owner release',
+            'Play free in your browser · 20 of 63 cards online, full deck as a physical set',
         },
       ],
     },
@@ -591,11 +583,11 @@ export function getFactActDetailCopy(locale: Locale) {
       },
       {
         heading: 'Digital Brainroot - Truth or Dare Experience',
-        badge: 'Interactive Web Build',
+        badge: 'Web edition',
         points: [
           'Faithful 2-face card flip, consecutive-Truth lock, hardcover storybook rulebook, and 15-? mystery wheel.',
           '20 of the 63 cards (verbatim VI/EN) with countdowns for timed Dares; the full deck is the physical set.',
-          'Full VI/EN support, offline Brainie rules FAQ, keyboard access, and reduced-motion support.',
+          'Full VI/EN support, Brainie rules guide, keyboard access, and reduced-motion support.',
         ],
       },
     ],
@@ -939,7 +931,7 @@ export function getGreenQuestCopy(locale: Locale): {
       honestyLabel: 'Minh bạch:',
       honestyAria: 'Lưu ý về lưu trữ cục bộ',
       nextPrompt: 'Muốn kết hợp hành động với trò chơi hoặc đọc sâu hơn?',
-      nextPlayLink: 'Trải nghiệm thử Brainroot - Truth or Dare →',
+      nextPlayLink: 'Chơi Brainroot - Truth or Dare →',
       nextLearnLink: 'Đọc 5 chủ đề trong Green Learn',
     };
   }
@@ -1003,48 +995,25 @@ export function getGreenQuestCopy(locale: Locale): {
 }
 
 export function getGreenLearnCopy(locale: Locale): {
-  readonly intro: { readonly [K in keyof typeof GREEN_LEARN_INTRO]: string };
   readonly topics: readonly LearnTopicCard[];
-  readonly viewingPrefix: string;
-  readonly tabsAria: string;
-  readonly draftPill: string;
   readonly objectiveLabel: string;
   readonly keyConceptHeading: string;
   readonly campusContextHeading: string;
   readonly starterHabitHeading: string;
   readonly reflectionHeading: string;
-  readonly editorialLabel: string;
   readonly prevBtn: string;
   readonly nextBtn: string;
-  readonly nextStripPrompt: string;
-  readonly nextPlayBtn: string;
-  readonly nextOAnQuanLink: string;
 } {
   if (locale === 'vi') {
     return {
-      intro: {
-        eyebrow: String(GREEN_LEARN_INTRO.eyebrow),
-        heading: String(GREEN_LEARN_INTRO.heading),
-        summary: String(GREEN_LEARN_INTRO.summary),
-        provenanceBannerTitle: String(GREEN_LEARN_INTRO.provenanceBannerTitle),
-        provenanceBannerBody: String(GREEN_LEARN_INTRO.provenanceBannerBody),
-      },
       topics: GREEN_LEARN_TOPICS,
-      viewingPrefix: 'Đang xem',
-      tabsAria: '5 chủ đề kỹ năng xanh',
-      draftPill: 'Bản thảo khung · Chờ duyệt nguồn',
       objectiveLabel: 'Mục tiêu học tập',
       keyConceptHeading: 'Ý chính cần hiểu',
       campusContextHeading: 'Gần gũi trong học đường',
       starterHabitHeading: 'Thói quen nhỏ dễ bắt đầu',
       reflectionHeading: 'Câu hỏi gợi mở phản tư',
-      editorialLabel: 'Trạng thái biên tập:',
       prevBtn: '← Chủ đề trước',
       nextBtn: 'Chủ đề tiếp theo →',
-      nextStripPrompt:
-        'Áp dụng ngay kiến thức vừa đọc vào trò chơi hoặc hành động nhỏ:',
-      nextPlayBtn: 'Trải nghiệm thử Brainroot - Truth or Dare →',
-      nextOAnQuanLink: 'Xem 5 chủ đề trong Brainroot - Ô ăn quan xanh',
     };
   }
 
@@ -1142,31 +1111,14 @@ export function getGreenLearnCopy(locale: Locale): {
   ];
 
   return {
-    intro: {
-      eyebrow: 'GREEN LEARN · STARTER KNOWLEDGE HUB',
-      heading: 'Five green-skills topics woven into everyday life',
-      summary:
-        'Read each topic cleanly with clear learning goals, familiar campus contexts, and small starter habits — open for everyone without sign-in.',
-      provenanceBannerTitle: 'Editorial content in review',
-      provenanceBannerBody:
-        'The starter knowledge cards below are initial educational drafts. The Brainroot editorial team will attach reviewed citations and expanded readings in upcoming releases.',
-    },
     topics,
-    viewingPrefix: 'Viewing',
-    tabsAria: '5 green skills topics',
-    draftPill: 'Draft Framework · Citations Pending',
     objectiveLabel: 'Learning objective',
     keyConceptHeading: 'Core idea',
     campusContextHeading: 'Everyday campus context',
     starterHabitHeading: 'Small habit to start',
     reflectionHeading: 'Reflection prompt',
-    editorialLabel: 'Editorial status:',
     prevBtn: '← Previous topic',
     nextBtn: 'Next topic →',
-    nextStripPrompt:
-      'Put what you just read into play or a small daily action:',
-    nextPlayBtn: 'Play Brainroot - Truth or Dare →',
-    nextOAnQuanLink: 'View 5 topics in Brainroot - Ô ăn quan xanh',
   };
 }
 
@@ -1227,7 +1179,7 @@ export function getGreenConnectCopy(locale: Locale) {
         howToStart: [
           'Pick one topic from Green Learn as your monthly club focus.',
           'Invite members to share honest reflections on what makes green habits easy or hard.',
-          'Combine physical tabletop sessions with open web previews for new members.',
+          'Combine physical tabletop sessions with the free web edition for new members.',
         ],
         suggestedRouteLabel: 'Read 5 Green Topics',
         suggestedRouteTo: '/learn',
@@ -1241,47 +1193,6 @@ export function getGreenConnectCopy(locale: Locale) {
     },
     aboutBtn: 'Explore the Brainroot Story →',
     gamesLink: 'Back to Green Play Library',
-  };
-}
-
-export function getAboutPageCopy(locale: Locale) {
-  if (locale === 'vi') return ABOUT_PAGE_CONTENT;
-  return {
-    eyebrow: 'ABOUT BRAINROOT',
-    heading: 'Bringing green skills into everyday life through playful education',
-    missionLabel: 'OUR MISSION',
-    missionText:
-      'RAISING AWARENESS AND CONNECTING YOUNG PEOPLE WITH GREEN SKILLS THROUGH INTERACTIVE EDUCATIONAL PRODUCTS.',
-    introBody:
-      'From Brainrot to Brainroot starts from a simple belief: environmental education feels most meaningful when learners can play, talk openly, and act together. Brainroot weaves interactive games, accessible knowledge, and bite-sized challenges into one welcoming space.',
-    audienceEyebrow: 'WHO IT IS FOR',
-    audienceHeading: 'Who is Brainroot for?',
-    audienceCards: [
-      {
-        title: 'Curious Explorers',
-        description:
-          'Young people who want to learn about sustainability in an approachable, lively way—starting from small choices in daily life.',
-      },
-      {
-        title: 'Classrooms That Learn & Play',
-        description:
-          'Teachers and students looking for visual, interactive activities that turn green topics into genuine dialogue and shared practice.',
-      },
-      {
-        title: 'Communities Growing Together',
-        description:
-          'Student clubs, youth groups, and neighbors building lasting green habits through collaboration and shared stories.',
-      },
-    ],
-    startEyebrow: 'GET STARTED',
-    startHeading: 'Begin your green journey with Brainroot',
-    startDescription:
-      'Choose the doorway that fits your mood today: jump into interactive play, try a small daily action, or read through five core green topics.',
-    startActions: [
-      { label: 'Explore Games', to: '/games', variant: 'primary' as const },
-      { label: 'Green Challenge', to: '/quest', variant: 'secondary' as const },
-      { label: 'Explore Green Skills', to: '/learn', variant: 'secondary' as const },
-    ],
   };
 }
 

@@ -1,0 +1,305 @@
+[
+  {
+    "id": "guc",
+    "category": "club",
+    "name": {
+      "vi": "Green ULIS Club (GUC)",
+      "en": "Green ULIS Club (GUC)"
+    },
+    "location": {
+      "vi": "Đại học Ngoại ngữ – ĐHQGHN, Hà Nội",
+      "en": "ULIS – VNU, Hanoi"
+    },
+    "description": {
+      "vi": "Từ ý tưởng tái chế đến những thói quen nhỏ, GUC cùng sinh viên ULIS gieo màu xanh trong đời sống học đường.",
+      "en": "From recycling ideas to everyday habits, GUC brings greener living to the ULIS campus."
+    },
+    "detail": {
+      "vi": "GUC là câu lạc bộ của sinh viên ULIS, chia sẻ kinh nghiệm sống xanh, sản phẩm tái chế và kiến thức về môi trường. CLB góp mặt tại Ngày hội câu lạc bộ ULIS Club Day ngày 26/09/2026.",
+      "en": "GUC is a student club at ULIS that shares tips for sustainable living, recycled crafts and environmental knowledge. It took part in ULIS Club Day on 26 September 2026."
+    },
+    "tags": {
+      "vi": [
+        "Sinh viên",
+        "Tái chế",
+        "Sống xanh"
+      ],
+      "en": [
+        "Students",
+        "Recycling",
+        "Green living"
+      ]
+    },
+    "officialUrl": "https://ulis.vnu.edu.vn/gioi-thieu-clb-ngoai-ngu-xanh-guc/",
+    "sourceUrls": [
+      "https://ulis.vnu.edu.vn/gioi-thieu-clb-ngoai-ngu-xanh-guc/",
+      "https://ulis.vnu.edu.vn/soi-noi-ngay-hoi-cau-lac-bo-ulis-club-day-2026/"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": "2026-09-26",
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-guc",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "usth-eco",
+    "category": "club",
+    "name": {
+      "vi": "USTH EcoClub",
+      "en": "USTH EcoClub"
+    },
+    "location": {
+      "vi": "Đại học Khoa học và Công nghệ Hà Nội",
+      "en": "University of Science and Technology of Hanoi"
+    },
+    "description": {
+      "vi": "Một mái nhà cho sinh viên yêu thiên nhiên, nơi các hoạt động môi trường góp phần tạo nên khuôn viên đại học xanh hơn.",
+      "en": "A home for nature-loving students whose environmental activities help build a greener campus."
+    },
+    "detail": {
+      "vi": "EcoClub là câu lạc bộ sinh viên của USTH, hướng đến nâng cao nhận thức môi trường và lối sống bền vững trong sinh viên. Chiến dịch Green Campus – Clean Up VAST 2023 là một trong những hoạt động của CLB.",
+      "en": "EcoClub is a student club at USTH that promotes environmental awareness and sustainable lifestyles among students. Its Green Campus – Clean Up VAST 2023 campaign is one of its activities."
+    },
+    "tags": {
+      "vi": [
+        "Sinh viên",
+        "Khuôn viên xanh"
+      ],
+      "en": [
+        "Students",
+        "Green campus"
+      ]
+    },
+    "officialUrl": "https://usth.edu.vn/usth-eco-club-cau-lac-bo-cua-nhung-nha-hoat-dong-vi-moi-truong-8607/",
+    "sourceUrls": [
+      "https://usth.edu.vn/usth-eco-club-cau-lac-bo-cua-nhung-nha-hoat-dong-vi-moi-truong-8607/",
+      "https://usth.edu.vn/green-campus-clean-up-vast-2023-15256/",
+      "https://usth.edu.vn/usth-ecoclub-mau-xanh-duoc-tiep-noi-qua-nhieu-the-he-33671/"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": null,
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-usth",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "neu-ngc",
+    "category": "club",
+    "name": {
+      "vi": "NEU Green Generation Club (NGC)",
+      "en": "NEU Green Generation Club (NGC)"
+    },
+    "location": {
+      "vi": "Đại học Kinh tế Quốc dân, Hà Nội",
+      "en": "National Economics University, Hanoi"
+    },
+    "description": {
+      "vi": "Kết nối sức trẻ và sáng tạo để nhìn lại rác thải, tiêu dùng và trách nhiệm với môi trường.",
+      "en": "Bringing youth and creativity together to rethink waste, consumption and environmental responsibility."
+    },
+    "detail": {
+      "vi": "NGC là câu lạc bộ sinh viên của Đại học Kinh tế Quốc dân, thuộc các nhóm tình nguyện của trường. CLB từng cùng tổ chức triển lãm “Khi nhựa lên tiếng” tại NEU năm 2022, nói về rác thải nhựa.",
+      "en": "NGC is a student club at the National Economics University and one of its volunteer groups. It co-organized the “Plastic Talk” exhibition at NEU in 2022, which looked at plastic waste."
+    },
+    "tags": {
+      "vi": [
+        "Sinh viên",
+        "Truyền thông",
+        "Rác nhựa"
+      ],
+      "en": [
+        "Students",
+        "Communication",
+        "Plastic waste"
+      ]
+    },
+    "officialUrl": "https://fbm.neu.edu.vn/nhom-cau-lac-bo-to-doi-sinh-vien-tinh-nguyen-truong-dai-hoc-kinh-te-quoc-dan/",
+    "sourceUrls": [
+      "https://fbm.neu.edu.vn/nhom-cau-lac-bo-to-doi-sinh-vien-tinh-nguyen-truong-dai-hoc-kinh-te-quoc-dan/",
+      "https://baomoi.com/trien-lam-khi-nhua-len-tieng-hinh-thuc-tuyen-truyen-bao-ve-moi-truong-sang-tao-c43455974.epi",
+      "https://vitamvocviet.vn/vi/trien-lam-plastic-talk-khi-nhua-len-tieng-khi-nghe-thuat-duoc-lay-cam-hung-tu-rac-thai-nhua-pj748.html"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": "2022-08",
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-neu",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "kvc",
+    "category": "organization",
+    "name": {
+      "vi": "Keep Vietnam Clean",
+      "en": "Keep Vietnam Clean"
+    },
+    "location": {
+      "vi": "Hà Nội và Việt Nam",
+      "en": "Hanoi and Vietnam"
+    },
+    "description": {
+      "vi": "Từ những buổi dọn rác đến những không gian công cộng xanh hơn, KVC giúp hành động vì môi trường trở thành việc có thể làm cùng nhau.",
+      "en": "From clean-up days to greener public spaces, KVC makes environmental action something people can do together."
+    },
+    "detail": {
+      "vi": "Keep Vietnam Clean là doanh nghiệp xã hội hoạt động vì sức khỏe môi trường và lối sống bền vững. Tổ chức đã cùng Projects Abroad For Vietnam dọn rác tại Công viên rừng Phúc Tân, Hà Nội, ngày 24/07/2026.",
+      "en": "Keep Vietnam Clean is a social enterprise working for environmental health and sustainable living. Together with Projects Abroad For Vietnam, it held a clean-up at Phuc Tan Forest Park in Hanoi on 24 July 2026."
+    },
+    "tags": {
+      "vi": [
+        "Tình nguyện",
+        "Rác thải",
+        "Không gian xanh"
+      ],
+      "en": [
+        "Volunteering",
+        "Waste",
+        "Green spaces"
+      ]
+    },
+    "officialUrl": "https://keepvietnamclean.org/",
+    "sourceUrls": [
+      "https://keepvietnamclean.org/",
+      "https://keepvietnamclean.org/keep-vietnam-clean-and-projects-abroad-for-vietnam-join-forces-to-clean-up-at-phuc-tan-park-hong-ha-ward.html"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": "2026-07-24",
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-kvc",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "greenhub",
+    "category": "organization",
+    "name": {
+      "vi": "GreenHub",
+      "en": "GreenHub"
+    },
+    "location": {
+      "vi": "Việt Nam",
+      "en": "Vietnam"
+    },
+    "description": {
+      "vi": "Đưa lối sống ít rác đến gần trường học và cộng đồng bằng những mô hình thực hành, học hỏi và tiêu dùng có trách nhiệm.",
+      "en": "Bringing low-waste living closer to schools and communities through practical learning and responsible consumption."
+    },
+    "detail": {
+      "vi": "Trung tâm Hỗ trợ Phát triển Xanh phát triển chương trình ZHub từ năm 2021, gắn giáo dục môi trường với thực hành giảm rác thải trong trường học và cộng đồng.",
+      "en": "The Center for Supporting Green Development has run the ZHub programme since 2021, connecting environmental education with practical waste reduction in schools and communities."
+    },
+    "tags": {
+      "vi": [
+        "Không rác thải",
+        "Giáo dục",
+        "Tiêu dùng"
+      ],
+      "en": [
+        "Zero waste",
+        "Education",
+        "Consumption"
+      ]
+    },
+    "officialUrl": "https://greenhub.org.vn/",
+    "sourceUrls": [
+      "https://greenhub.org.vn/zhub-truong-hoc-khong-rac-va-hon-the-nua-hm",
+      "https://greenhub.org.vn/chung-tay-xay-dung-truong-hoc-khong-rac-thai-cung-hoc-vien-chinh-sach-va-phat-trien"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": null,
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-greenhub",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "live-learn",
+    "category": "organization",
+    "name": {
+      "vi": "Live & Learn — Mạng lưới Thế Hệ Xanh",
+      "en": "Live & Learn — Green Generation Network"
+    },
+    "location": {
+      "vi": "Việt Nam",
+      "en": "Vietnam"
+    },
+    "description": {
+      "vi": "Nuôi dưỡng một thế hệ yêu môi trường qua giáo dục trải nghiệm, kết nối thanh niên và hỗ trợ những sáng kiến xanh cho cộng đồng.",
+      "en": "Nurturing a generation of environmental changemakers through experiential education, youth networks and community initiatives."
+    },
+    "detail": {
+      "vi": "Trung tâm Sống và Học tập vì Môi trường và Cộng đồng (Live & Learn) hoạt động về giáo dục, phát triển bền vững, khí hậu và thanh niên, đồng thời vận hành Mạng lưới Thế Hệ Xanh, khởi đầu từ năm 2008.",
+      "en": "The Center for Living and Learning for Environment and Community (Live & Learn) works on education, sustainability, climate and youth development, and operates the Vietnam Green Generation Network, which began in 2008."
+    },
+    "tags": {
+      "vi": [
+        "Giáo dục",
+        "Thanh niên",
+        "Sáng kiến"
+      ],
+      "en": [
+        "Education",
+        "Youth",
+        "Initiatives"
+      ]
+    },
+    "officialUrl": "https://thehexanh.net/",
+    "sourceUrls": [
+      "https://thehexanh.net/gioi-thieu-live-learn/",
+      "https://thehexanh.net/dien-dan-tham-van-thanh-nien-hanh-dong-vi-khi-hau-2/",
+      "https://thehexanh.net/bo-the-tro-choi-trai-dat-dang-sot/",
+      "https://thehexanh.net/gioi-thieu-mang-luoi-the-he-xanh/"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": null,
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-thx",
+    "relatedCommunityIds": []
+  },
+  {
+    "id": "ynet",
+    "category": "network",
+    "name": {
+      "vi": "YNet Việt Nam",
+      "en": "YNet Vietnam"
+    },
+    "location": {
+      "vi": "Việt Nam",
+      "en": "Vietnam"
+    },
+    "description": {
+      "vi": "Kết nối tiếng nói, ý tưởng và sức trẻ để thanh niên cùng học hỏi, đối thoại và hành động trước biến đổi khí hậu.",
+      "en": "Connecting young voices, ideas and energy so youth can learn, exchange perspectives and act on climate change."
+    },
+    "detail": {
+      "vi": "Mạng lưới Thanh niên Hành động vì Khí hậu (YNet) cùng các tổ chức thanh niên tổ chức LCOY Việt Nam từ năm 2022, một diễn đàn để người trẻ trao đổi về các ưu tiên khí hậu.",
+      "en": "The Youth Climate Action Network (YNet) has organized LCOY Vietnam with youth organizations since 2022, a forum for young people to discuss their climate priorities."
+    },
+    "tags": {
+      "vi": [
+        "Khí hậu",
+        "Thanh niên",
+        "Đối thoại"
+      ],
+      "en": [
+        "Climate",
+        "Youth",
+        "Dialogue"
+      ]
+    },
+    "officialUrl": "https://ynetvietnam.org/",
+    "sourceUrls": [
+      "https://ynetvietnam.org/lcoy",
+      "https://en.mae.gov.vn/Pages/chi-tiet-tin-Eng.aspx?ItemID=9893"
+    ],
+    "relationship": "independent",
+    "lastReviewedAt": "2026-12-01",
+    "activityEvidenceDate": null,
+    "recruitmentStatus": "unknown",
+    "imageId": "photo-ynet",
+    "relatedCommunityIds": []
+  }
+]

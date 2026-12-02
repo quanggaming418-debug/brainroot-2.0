@@ -68,14 +68,14 @@ const COPY: Record<Locale, LocaleCopy> = {
     truthOrDare: {
       title: 'Brainroot – Truth or Dare',
       description:
-        'Rút thẻ, trả lời câu hỏi và thực hiện những thử thách nhỏ để khám phá kỹ năng sống xanh.',
+        'Chọn Truth để mở ra những cuộc trò chuyện, hay Dare để thử thách bản thân. Cùng bạn bè biến hiểu biết xanh thành hành động.',
       edition: 'Bản chơi thử · 20/63 thẻ',
       alt: 'Bộ thẻ Truth or Dare giữa hai linh vật Brainie và Rootie',
     },
     oanQuan: {
       title: 'Brainroot – Ô ăn quan xanh',
       description:
-        'Rải hạt, ăn quân và khám phá kiến thức môi trường qua phiên bản sáng tạo của trò chơi dân gian Việt Nam.',
+        'Tính toán từng nước đi, rải hạt, ăn quân và vượt qua thử thách môi trường trong phiên bản mới của trò chơi dân gian Việt Nam.',
       edition: 'Bản chơi thử · 100 thẻ',
       demoEdition: 'Bản chơi thử · Thẻ mẫu',
       offLabel: 'Khám phá trò chơi',
@@ -92,14 +92,14 @@ const COPY: Record<Locale, LocaleCopy> = {
     truthOrDare: {
       title: 'Brainroot – Truth or Dare',
       description:
-        'Draw cards, answer questions and take on small challenges to explore sustainable living skills.',
+        'Choose Truth to spark a conversation, or Dare to challenge yourself. Turn green knowledge into action with your friends.',
       edition: 'Playtest · 20/63 cards',
       alt: 'The Truth or Dare card deck between the Brainie and Rootie mascots',
     },
     oanQuan: {
       title: 'Brainroot – Green Ô ăn quan',
       description:
-        'Sow and capture seeds while exploring environmental knowledge in this creative version of a traditional Vietnamese game.',
+        'Plan your moves, sow and capture seeds, and take on environmental challenges in a fresh take on a traditional Vietnamese game.',
       edition: 'Playtest · 100 cards',
       demoEdition: 'Playtest · Sample cards',
       offLabel: 'Explore game',
@@ -111,7 +111,8 @@ const COPY: Record<Locale, LocaleCopy> = {
 
 export const TRUTH_OR_DARE_PLAY_ROUTE = '/games/fact-act/play';
 export const OAN_QUAN_PLAY_ROUTE = '/games/o-an-quan-xanh/play';
-export const OAN_QUAN_DETAIL_ROUTE = '/games/o-an-quan-xanh';
+/** Without the playable build there is no Ô ăn quan page; the card falls back to the library itself. */
+export const OAN_QUAN_FALLBACK_ROUTE = '/games';
 
 export function getGreenPlayLibraryIntro(locale: Locale): GreenPlayLibraryIntro {
   const c = COPY[locale];
@@ -152,7 +153,7 @@ export function getGreenPlayLibraryCards(
       mascot: 'rootie',
       cta: {
         label: oqCtaLabel,
-        to: oqPlayable ? OAN_QUAN_PLAY_ROUTE : OAN_QUAN_DETAIL_ROUTE,
+        to: oqPlayable ? OAN_QUAN_PLAY_ROUTE : OAN_QUAN_FALLBACK_ROUTE,
         accessibleName: `${oqCtaLabel} – ${c.oanQuan.title}`,
       },
     },

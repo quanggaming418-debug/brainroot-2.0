@@ -1,0 +1,172 @@
+[
+  {
+    "id": "photo-story-usth",
+    "reviewFile": "usth-cleanup-2023.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": {
+      "vi": "Ảnh tập thể trước tòa nhà USTH",
+      "en": "Group photo outside the USTH building"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-greenhub",
+    "reviewFile": "greenhub.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": {
+      "vi": "Ảnh tập thể ngoài trời với các bao rác",
+      "en": "Outdoor group photo with collected waste bags"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-guc",
+    "reviewFile": "guc.webp",
+    "width": 1024,
+    "height": 768,
+    "alt": {
+      "vi": "Ảnh tập thể trong rừng cây",
+      "en": "Group photo among trees"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-story-kvc",
+    "reviewFile": "phuc-tan-cleanup.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": {
+      "vi": "Ảnh tập thể tình nguyện viên tại khu vực ngoài trời",
+      "en": "Outdoor volunteer group photo"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-story-ynet",
+    "reviewFile": "lcoy-2024.webp",
+    "width": 1200,
+    "height": 776,
+    "alt": {
+      "vi": "Phiên tọa đàm trên sân khấu",
+      "en": "Panel discussion on a stage"
+    },
+    "fit": "cover",
+    "objectPosition": "center",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-kvc",
+    "reviewFile": "keep-vietnam-clean.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": {
+      "vi": "Ảnh tập thể tình nguyện viên áo xanh tại quảng trường",
+      "en": "Group of volunteers in green shirts in a public square"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-thx",
+    "reviewFile": "live-learn-the-he-xanh.webp",
+    "width": 1024,
+    "height": 575,
+    "alt": {
+      "vi": "Ảnh tập thể tại khu vực có cây xanh",
+      "en": "Group photo in a leafy outdoor area"
+    },
+    "fit": "contain",
+    "objectPosition": "center",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-neu",
+    "reviewFile": "neu-ngc.webp",
+    "width": 1200,
+    "height": 674,
+    "alt": {
+      "vi": "Ảnh tập thể trong hội trường",
+      "en": "Group photo in a hall"
+    },
+    "fit": "contain",
+    "objectPosition": "center",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-usth",
+    "reviewFile": "usth-ecoclub.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": {
+      "vi": "Ảnh nhóm ngoài trời bên sườn đồi",
+      "en": "Group photo outdoors on a hillside"
+    },
+    "fit": "cover",
+    "objectPosition": "center 62%",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  },
+  {
+    "id": "photo-ynet",
+    "reviewFile": "ynet.webp",
+    "width": 1200,
+    "height": 716,
+    "alt": {
+      "vi": "Ảnh tập thể trước bảng Youth for Climate Network Mock COP26",
+      "en": "Group photo in front of a Youth for Climate Network Mock COP26 banner"
+    },
+    "fit": "contain",
+    "objectPosition": "center",
+    "rightsStatus": "unverified",
+    "allowRuntime": false,
+    "runtimePath": null,
+    "exactPhotoSourceUrl": null,
+    "credit": null
+  }
+]

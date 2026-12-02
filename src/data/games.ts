@@ -6,7 +6,7 @@ export interface GameSpecItem {
 
 export interface GameProductSummary {
   readonly id: 'fact-act' | 'o-an-quan-xanh';
-  readonly slug: '/games/fact-act' | '/games/o-an-quan-xanh';
+  readonly slug: '/games/fact-act/play' | '/games/o-an-quan-xanh/play';
   readonly title: string;
   readonly subtitle: string;
   readonly statusLabel: string;
@@ -69,16 +69,14 @@ export const GREEN_PLAY_LIBRARY_INTRO = {
 export const GREEN_PLAY_PRODUCTS: readonly GameProductSummary[] = [
   {
     id: 'fact-act',
-    slug: '/games/fact-act',
+    slug: '/games/fact-act/play',
     title: 'Brainroot - Truth or Dare',
     subtitle: 'Bộ thẻ giáo dục kỹ năng xanh khơi gợi đối thoại cởi mở và hành động thực tế',
-    statusLabel: 'Bộ thẻ vật lý · Đã mở bản trải nghiệm thử trên web',
+    statusLabel: 'Bộ thẻ vật lý · Có bản chơi trên web',
     statusTone: 'peach',
     description:
-      'Brainroot - Truth or Dare là bộ thẻ bài giáo dục của Brainroot giúp học sinh, sinh viên và nhóm bạn trẻ khám phá kỹ năng xanh qua các cuộc trò chuyện gần gũi. Bản chơi thử trên web gồm 20 trong 63 thẻ hai mặt (Truth – Brainie, Dare – Rootie); bộ đầy đủ có ở bản thẻ vật lý.',
-    ctaLabel: 'Trải nghiệm thử trên web',
-    secondaryCtaLabel: 'Xem giới thiệu sản phẩm',
-    secondaryCtaTo: '/games/fact-act',
+      'Brainroot - Truth or Dare là bộ thẻ bài giáo dục của Brainroot giúp học sinh, sinh viên và nhóm bạn trẻ khám phá kỹ năng xanh qua các cuộc trò chuyện gần gũi. Bản web gồm 20 trong 63 thẻ hai mặt (Truth – Brainie, Dare – Rootie); bộ đầy đủ có ở bản thẻ vật lý.',
+    ctaLabel: 'Chơi trên web',
     mediaLayout: 'media-left',
     media: {
       desktopSrc: publicUrl('/assets/hero-v4/fact-act-deck.webp'),
@@ -88,17 +86,17 @@ export const GREEN_PLAY_PRODUCTS: readonly GameProductSummary[] = [
       variant: 'product-cutout',
     },
     specs: [
-      { label: 'Hình thức', value: 'Bộ thẻ bài vật lý & bản trải nghiệm thử trên web' },
+      { label: 'Hình thức', value: 'Bộ thẻ bài vật lý & bản chơi trên web' },
       { label: 'Đối tượng', value: 'Học sinh, sinh viên, giáo viên và nhóm câu lạc bộ' },
       {
         label: 'Hiện trạng',
-        value: 'Mở chơi thử tự do không cần đăng nhập · Bản web có 20/63 thẻ, bộ đầy đủ ở bản vật lý',
+        value: 'Chơi tự do không cần đăng nhập · Bản web có 20/63 thẻ, bộ đầy đủ ở bản vật lý',
       },
     ],
   },
   {
     id: 'o-an-quan-xanh',
-    slug: '/games/o-an-quan-xanh',
+    slug: '/games/o-an-quan-xanh/play',
     title: 'Brainroot - Ô ăn quan xanh',
     subtitle: 'Trò chơi dân gian Việt Nam kết hợp 5 chủ đề môi trường và 3 cấp độ học tập',
     statusLabel: 'Bàn gỗ 3D thử nghiệm · Luật bản số đang chuẩn hóa',
@@ -136,17 +134,17 @@ export const PHYGITAL_TRANSPARENCY = {
     {
       title: 'Khám phá công khai không rào cản',
       description:
-        'Khách truy cập có thể xem giới thiệu sản phẩm, trải nghiệm thử Brainroot - Truth or Dare và thử bàn gỗ 3D Brainroot - Ô ăn quan xanh mà không phải tạo tài khoản.',
+        'Khách truy cập có thể xem giới thiệu sản phẩm, chơi Brainroot - Truth or Dare và Ô ăn quan xanh mà không phải tạo tài khoản.',
     },
     {
       title: 'Tôn trọng giá trị bộ thẻ vật lý',
       description:
-        'Bản chơi thử trên web chỉ công khai 20 trong 63 thẻ; phần còn lại dành cho bộ thẻ vật lý và bản đầy đủ.',
+        'Bản web chỉ công khai 20 trong 63 thẻ; phần còn lại dành cho bộ thẻ vật lý và bản đầy đủ.',
     },
     {
-      title: 'Minh bạch tiến độ hoàn thiện',
+      title: 'Nội dung minh bạch',
       description:
-        'Mọi phần đang được đội ngũ biên tập nội dung kiểm duyệt hoặc chuẩn hóa luật chơi đều được ghi rõ trạng thái ngay tại nơi trải nghiệm.',
+        'Phạm vi từng sản phẩm được ghi rõ ngay tại nơi bạn chơi.',
     },
   ],
 } as const;
@@ -154,14 +152,14 @@ export const PHYGITAL_TRANSPARENCY = {
 export const FACT_ACT_DETAIL = {
   title: 'Brainroot - Truth or Dare',
   eyebrow: 'GREEN PLAY · BỘ THẺ GIÁO DỤC',
-  statusLabel: 'Bộ thẻ vật lý · Bản trải nghiệm thử trên web đang mở',
+  statusLabel: 'Bộ thẻ vật lý · Có bản chơi trên web',
   tagline: 'Khơi gợi cuộc trò chuyện cởi mở về lối sống xanh và thói quen bền vững hằng ngày.',
   overview:
-    'Brainroot - Truth or Dare là bộ thẻ giáo dục tương tác giúp người trẻ tiếp cận kỹ năng xanh một cách nhẹ nhàng và chủ động cùng lớp học, câu lạc bộ hoặc nhóm bạn. Bạn có thể chơi thử ngay trên trình duyệt với 20 trong 63 thẻ hai mặt (Truth – Brainie, Dare – Rootie); bộ đầy đủ có ở bản thẻ vật lý.',
-  trialCtaLabel: 'Mở bản trải nghiệm thử trên web',
+    'Brainroot - Truth or Dare là bộ thẻ giáo dục tương tác giúp người trẻ tiếp cận kỹ năng xanh một cách nhẹ nhàng và chủ động cùng lớp học, câu lạc bộ hoặc nhóm bạn. Bạn có thể chơi ngay trên trình duyệt với 20 trong 63 thẻ hai mặt (Truth – Brainie, Dare – Rootie); bộ đầy đủ có ở bản thẻ vật lý.',
+  trialCtaLabel: 'Chơi trên web',
   trialCtaTo: '/games/fact-act/play',
   specs: [
-    { label: 'Định dạng', value: 'Bộ thẻ bài vật lý gốc & trải nghiệm thử trên web' },
+    { label: 'Định dạng', value: 'Bộ thẻ bài vật lý gốc & bản chơi trên web' },
     { label: 'Đối tượng phù hợp', value: 'Học sinh, sinh viên, giáo viên và câu lạc bộ' },
     {
       label: 'Thể lệ & bộ thẻ số',
@@ -169,7 +167,7 @@ export const FACT_ACT_DETAIL = {
     },
     {
       label: 'Trải nghiệm hiện tại',
-      value: 'Bản chơi thử mở tự do, không cần đăng nhập; 43 thẻ còn lại chỉ có ở bản vật lý',
+      value: 'Chơi tự do, không cần đăng nhập; 43 thẻ còn lại chỉ có ở bản vật lý',
     },
   ] as readonly GameSpecItem[],
   learningLoopHeading: 'Luật chơi 5 bước',
@@ -210,7 +208,7 @@ export const FACT_ACT_DETAIL = {
       summary: 'Chơi đến hết bài hoặc khi cả nhóm muốn dừng.',
     },
   ] as readonly LearningLoopStep[],
-  comparisonHeading: 'Bộ thẻ vật lý và bản chơi thử trên web',
+  comparisonHeading: 'Bộ thẻ vật lý và bản chơi trên web',
   comparisonSummary:
     'Hai hình thức bổ trợ cho nhau trong hoạt động giáo dục, đồng thời giữ ranh giới minh bạch về phạm vi nội dung.',
   comparisonColumns: [
@@ -224,8 +222,8 @@ export const FACT_ACT_DETAIL = {
       ],
     },
     {
-      heading: 'Bản trải nghiệm thử trên web hiện tại',
-      badge: 'Bản chơi thử 20/63 thẻ',
+      heading: 'Bản chơi trên web',
+      badge: '20/63 thẻ',
       points: [
         'Mở tự do trên trình duyệt, không cần đăng nhập: 20 trong 63 thẻ hai mặt, có đồng hồ cho thử thách có giờ và Green Penalty khi bỏ qua.',
         'Bộ thẻ đầy đủ (63 thẻ) có ở bản vật lý; bản web chỉ công khai 20 thẻ đã được nhóm duyệt.',
@@ -236,8 +234,8 @@ export const FACT_ACT_DETAIL = {
   unavailableNotice: {
     heading: 'Về bộ thẻ trên web',
     description:
-      'Bản chơi thử trên web gồm 20 trong 63 thẻ của bộ gốc. Các thẻ còn lại dành cho bộ thẻ vật lý và bản đầy đủ.',
-    primaryActionLabel: 'Mở bản trải nghiệm thử',
+      'Bản web gồm 20 trong 63 thẻ của bộ gốc. Các thẻ còn lại dành cho bộ thẻ vật lý và bản đầy đủ.',
+    primaryActionLabel: 'Chơi trên web',
     primaryActionTo: '/games/fact-act/play',
     secondaryActionLabel: 'Quay lại thư viện Green Play',
     secondaryActionTo: '/games',
@@ -260,7 +258,7 @@ export const O_AN_QUAN_DETAIL = {
   ] as readonly GameSpecItem[],
   topicsHeading: '5 chủ đề môi trường trọng tâm',
   topicsSummary:
-    'Các tình huống học tập của Brainroot - Ô ăn quan xanh xoay quanh 5 nhóm chủ đề môi trường gần gũi với đời sống học sinh, sinh viên và cộng đồng đô thị. Lưu ý: các ô trên bàn 3D hiện chưa gán cố định từng chủ đề trong khi luật chơi chính thức đang được chuẩn hóa.',
+    'Các tình huống học tập của Brainroot - Ô ăn quan xanh xoay quanh 5 nhóm chủ đề môi trường gần gũi với đời sống học sinh, sinh viên và cộng đồng đô thị.',
   topics: [
     {
       id: 'sustainable-consumption',
@@ -350,7 +348,7 @@ export const O_AN_QUAN_DETAIL = {
       'Luật chơi bản số chính thức đang được chuẩn hóa để bảo đảm tính giáo dục và sự công bằng trước khi phát hành. Hiện bạn có thể thử thao tác chọn ô, di chuyển hạt trên bàn gỗ 3D ở phía trên và đọc 5 chủ đề × 3 cấp độ.',
     primaryActionLabel: 'Quay lại thư viện Green Play',
     primaryActionTo: '/games',
-    secondaryActionLabel: 'Trải nghiệm thử Brainroot - Truth or Dare',
+    secondaryActionLabel: 'Chơi Brainroot - Truth or Dare',
     secondaryActionTo: '/games/fact-act/play',
   },
   sandboxNotice: {
