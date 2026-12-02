@@ -45,3 +45,5 @@
 | 2026-11-30 20:00+07:00 | Claude Code | learn labels | IN_REVIEW | typecheck, lint, unit 106/106: PASS | logs/CLAUDE_CODE_LOG.md |
 | 2026-11-30 21:00+07:00 | Claude Code | learn release | RELEASED | build:full, isolation, wrangler deploy 702ff636, production QA: PASS | logs/CLAUDE_CODE_LOG.md |
 | 2026-11-30 22:00+07:00 | Claude Code | baseline update | IN_REVIEW | docs only, tests NOT RUN | logs/CLAUDE_CODE_LOG.md |
+| 2026-12-02 18:07+07:00 | Claude Code | BR-T048 | IN_REVIEW | tsc, eslint src/tests/scripts, unit 134/134, E2E 134/134 + 86/86, build OFF/DEMO + isolation, smoke: PASS; npm run lint FAIL (kit local), FULL NOT RUN, NOT COMMITTED | logs/CLAUDE_CODE_LOG.md |
+| 2026-12-02 19:30+07:00 | Claude Code | BR-T048 P-0 | ACCEPTED_LOCAL | checkpoint local: nhánh checkpoint/desktop-ui-baseline, tag desktop-ui-baseline-20261202, backup + bundle verified; tsc, eslint src/tests/scripts, unit 134/134, build OFF/DEMO + isolation: PASS; npm run lint FAIL (kit, TD-01); E2E/FULL NOT RUN; NO PUSH | logs/CLAUDE_CODE_LOG.md |

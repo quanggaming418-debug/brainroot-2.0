@@ -1,6 +1,22 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục Checkpoint P-0 (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-12-02 — Checkpoint P-0 (Safe Checkpoint) · Claude Code → Product Owner (nghiệm thu trước P-1)
+
+- **Task/branch:** `BR-T048` → `ACCEPTED_LOCAL`. Nhánh local `checkpoint/desktop-ui-baseline` (từ `793fce3`), tag local `desktop-ui-baseline-20261202` đặt ở đầu nhánh (commit docs). 3 commit cục bộ: `4fe5b0a` (mã nguồn + asset runtime, 194 tệp), `e7bdb5f` (tests/scripts/`test:e2e`, 17 tệp), commit docs (đầu nhánh). **Chưa push/PR/merge/deploy.** Production **không đổi** (FULL `702ff636-905f-4248-8259-92764ebf186a`).
+- **Bảo vệ 3 lớp:** (1) bản sao filesystem `C:\BrainrootBackups\p0-desktop-ui-baseline-20261202\repo-copy` (gồm `.git`, kit, `internal-data/`, `dist-full/`, `brainroot-assets*/`, `tools/`; loại `node_modules/`, `dist/`; 1896 tệp, manifest SHA-256 khớp 100%); (2) nhánh + tag Git; (3) Git bundle `C:\BrainrootBackups\p0-desktop-ui-baseline-20261202\brainroot-desktop-ui-baseline-20261202.bundle` (đã `verify` và khôi phục thử). Chi tiết, SHA-256 và hướng dẫn khôi phục: `planning/SAFE_CHECKPOINT_REPORT.md`. Chỉ có một ổ vật lý (NVMe, C:) — chưa có bản sao ở ổ độc lập/ổ ngoài.
+- **Không đưa vào Git (giữ trong bản sao filesystem):** `brainroot-assets/`, `brainroot-assets-v1/`, `tools/`, `tsconfig.tsbuildinfo` (vẫn `??` trong working tree), mọi `*DesignKit*`/`*PolishKit*`, `internal-data/`, `dist-full/`, `evidence-baseline/` (ignored). `docs/HACKATHON_BASELINE.md` bản local **cũ hơn** HEAD nên không commit (OQ-24).
+- **Kiểm thử tại checkpoint:** tsc PASS; eslint `src tests scripts vite.config.ts` PASS; `npm test` 134/134; build OFF + DEMO vào thư mục tạm + `check-oqv2-isolation` PASS; `npm run lint` vẫn FAIL 51 lỗi do kit cục bộ (TD-01, chưa sửa); E2E đầy đủ NOT RUN (kết quả 134/134 + 86/86 trước đó giữ nguyên phạm vi); FULL NOT RUN, `dist-full/` không đụng.
+- **Bước tiếp theo:** PO nghiệm thu checkpoint rồi quyết định P-1 (hạ tầng kiểm chứng) theo `planning/TECHNICAL_AUDIT_REPORT.md` mục 10; quyết định OQ-24; trước phát hành: PR/merge, build FULL, QA production, OQ-22/OQ-23.
+
+## 2026-12-02 — BR-T048 Desktop UI/UX Closeout · Claude Code → Product Owner / phiên kế tiếp
+
+- **Task/branch:** `BR-T048` (`IN_REVIEW`; PO đã nghiệm thu thiết kế). Nhánh `claude/baseline-no-user-testing`, HEAD `793fce3`, **NOT COMMITTED**, chưa push/PR/merge/deploy. Production **không đổi**: FULL `702ff636-905f-4248-8259-92764ebf186a` (build từ `main` `64d750e`), rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`.
+- **Đã triển khai local (chưa phát hành):** thiết kế desktop của Homepage, Green Play, Truth or Dare, Ô ăn quan xanh (chrome), Green Quest, Green Explorer Certificate, Green Learn, Green Connect, About, Navigation. Hai trang giới thiệu game đã gỡ; redirect: `/games/fact-act` → `/games/fact-act/play`; `/games/o-an-quan-xanh` → `/play` (V2 bật) hoặc `/games` (V2 tắt).
+- **Kiểm thử:** Full E2E 134/134 (trước redirect); sau redirect: tsc, eslint (src/tests/scripts) PASS, `npm test` 134/134, E2E bị ảnh hưởng 86/86, smoke 11 route (dev/OFF/DEMO) PASS, build OFF + DEMO (scratch) + isolation PASS. `npm run lint` FAIL do thư mục kit cục bộ (TD-01). FULL NOT RUN; `dist-full/` không đụng.
+- **Git:** staged chỉ 2 mục có sẵn (xóa `truth-or-dare.webp` br-t047, xóa `FeaturedGreenPlaySection.tsx`); còn lại unstaged/untracked (xem báo cáo). `docs/HACKATHON_BASELINE.md` và `logs/WORK_LOG.md` có thay đổi cục bộ của phiên khác, giữ nguyên.
+- **Còn lại:** (1) PO quyết định commit/PR; (2) `OQ-22` (quyền artwork, ảnh Connect), `OQ-23` (nội dung ToD); (3) nợ kỹ thuật ở `planning/TECHNICAL_DEBT_REGISTER.md` (chưa audit/polish); (4) trước phát hành: build FULL + QA production theo `docs/RELEASE_PLAYBOOK.md`; (5) điền `[PO ĐIỀN]` trong `docs/HACKATHON_BASELINE.md`.
 
 ## 2026-11-30 — Phát hành gỡ nhãn Learn · Claude Code → Product Owner
 

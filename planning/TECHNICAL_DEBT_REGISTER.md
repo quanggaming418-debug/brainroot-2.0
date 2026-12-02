@@ -1,0 +1,45 @@
+# TECHNICAL_DEBT_REGISTER — tổng hợp sau Desktop UI/UX Closeout (02/12/2026)
+
+> **Chỉ ghi nhận và phân loại.** Chưa thực hiện Technical Audit hoặc Technical Polish. Nguồn: các lượt triển khai UI/UX 30/11–02/12/2026 (Homepage, Green Play, Truth or Dare, Ô ăn quan xanh, Quest + Certificate, Learn, Connect, About, điều hướng). Mức độ: **H** cao (nên xử lý trước phát hành), **M** trung bình, **L** thấp. Mỗi mục là đề xuất cho task Technical Polish sau, không phải cam kết.
+
+## A. Quy trình, công cụ, kiểm thử
+| ID | Mức | Vấn đề | Ghi chú |
+|---|---|---|---|
+| TD-01 | M | `npm run lint` (`eslint .`) FAIL (51 lỗi `no-undef`, thuần từ các thư mục `*-FinalDesignKit/` cục bộ chưa vào Git). `npx eslint src tests scripts vite.config.ts` PASS. | Cần `ignores` cho thư mục kit trong `eslint.config.*`, hoặc di chuyển kit ra ngoài repo. Không chạm khi chưa có task. |
+| TD-02 | M | Thư mục kit nằm trong working tree (7–8 thư mục), một số chỉ được loại bằng `.git/info/exclude` cục bộ (không đi theo repo); `tools/`, `brainroot-assets*/` hiện `??` untracked; `tsconfig.tsbuildinfo` untracked. | Có nguy cơ vô tình `git add`. Cân nhắc `.gitignore` thống nhất cho kit/artifact build, và bỏ `tsconfig.tsbuildinfo`. |
+| TD-03 | M | E2E tuần tự dài (full ≈ 35–40 phút, mỗi file một Vite dev server, cổng cố định). Hai lần chạy ToD E2E gặp timeout 20 giây ở nhóm 320 tổ hợp / phiên 20 thẻ khi máy tải nặng, chạy lại thì PASS. | Chưa có bằng chứng flaky do mã; cần tăng/chuẩn hóa timeout hoặc chia nhỏ. Home E2E từng có race cuộn mượt (đã sửa trong test). |
+| TD-04 | L | Không có CI cho E2E (chỉ typecheck, lint, unit, build trong workflow); E2E chỉ chạy cục bộ. | `docs/QUALITY_AND_TESTING.md`. |
+| TD-05 | L | Không có kiểm thử trên thiết bị thật (Safari iOS/Android, âm thanh) và không kiểm thử người dùng thật (đã ghi trong `docs/HACKATHON_BASELINE.md`). | Ngoài phạm vi desktop-only hiện hành. |
+
+## B. Mã chết và trùng lặp sau gỡ/thay thế
+| ID | Mức | Vấn đề | Ghi chú |
+|---|---|---|---|
+| TD-06 | M | Sau khi gỡ hai trang giới thiệu game (02/12): còn nội dung mồ côi trong `src/i18n/siteCopy.ts` (`getFactActDetailCopy`, nội dung trang chi tiết Ô ăn quan), `GREEN_PLAY_PRODUCTS` (`src/data/games.ts`), CSS `.gp-detail-*` / `.oq-hero*`, `OAnQuanTabletopExperience` + nhãn `standaloneBack` ở prototype 3D. | `tests/truth-or-dare-v1.test.ts` còn đọc `getFactActDetailCopy`; cần task dọn dẹp có test thay thế. |
+| TD-07 | M | `src/styles/truth-or-dare-v1.css` (≈2200 dòng) giữ làm nền, `truth-or-dare-final.css` ghi đè bằng độ ưu tiên/thứ tự nạp (trùng selector giữa hai tệp). Tương tự `green-play.css`/`unified-world.css`/`about-v43.css` (đã xóa một phần). | Khó bảo trì; nên gộp khi Technical Polish. |
+| TD-08 | L | Chuỗi sao chép/copy không còn dùng: `arrivalNote`, `wheelSafeExitLabel`, `rulebookDraftNotice` (vẫn có test yêu cầu độ dài), `SPREAD_FOOTNOTE`, `brandSubtitle` Truth or Dare; `FEATURED_GREEN_PLAY` (`landing.ts`) vì `FeaturedGreenPlaySection` đã xóa. | Giữ để không phá test; dọn cùng TD-06. |
+| TD-09 | L | Mã responsive/mobile (bố cục `is-single` của Rulebook, breakpoint ≤820/≤560/≤350px) còn trong source theo quyết định Desktop-only; chưa được kiểm thử bố cục. | Khi khôi phục responsive phải kiểm thử toàn bộ lại. |
+| TD-10 | L | `src/features/oanquan-v2/ui/OAnQuanV2Page.tsx` đo chiều cao header bằng `ResizeObserver` để tính `--oqv2-host-h`; từ 02/12 header là overlay nên biến này dùng làm khoảng đệm trên (`padding-top`). Phụ thuộc selector `header`. | Cần test hồi quy nếu đổi header. |
+
+## C. Hiệu năng và tài sản
+| ID | Mức | Vấn đề | Ghi chú |
+|---|---|---|---|
+| TD-11 | M | Số lượng ảnh webp lớn trong `public/assets/` (Home, About v5, Connect, Learn, Quest, Green Play br-t048, ToD 20 mặt thẻ + nền bàn); chưa đo ngân sách tải (LCP/bytes) sau các redesign. | Cần Technical Audit hiệu năng. |
+| TD-12 | M | Ảnh mặt thẻ Truth or Dare gốc 630×1080 (độ nét thấp, render tối đa ≈600px cao, phóng ở màn 2560×1440). Bố cục thẻ 7:12 giữ nhưng có thể mờ ở màn hình lớn. | Cần nguồn ảnh độ phân giải cao hơn từ đội thiết kế. |
+| TD-13 | L | Bảng quay Green Penalty mới (SVG tự vẽ) dùng font hệ thống (`Georgia`/serif) cho dấu "?" nên hình dạng khác nhau giữa hệ điều hành. | Có thể chuyển "?" thành path. |
+| TD-14 | L | Chatbot Brainie và Rulebook: hiệu ứng chuyển trang mới (02/12) đã chạy trong test nhưng chưa quay video kiểm tra mượt mà thực tế; chưa đo hiệu năng animation. | |
+| TD-15 | L | Bundle: cảnh báo chunk lớn khi build (OFF/DEMO), do Three.js prototype 3D (`/?preview=oanquan3d`) và dữ liệu thẻ. | Có thể tách động. |
+
+## D. Nội dung, pháp lý, quyền sử dụng (liên quan kỹ thuật)
+| ID | Mức | Vấn đề | Ghi chú |
+|---|---|---|---|
+| TD-16 | H | Quyền sử dụng artwork của các redesign (nền cảnh, mascot pose, ảnh Home/About/Learn/Quest/Connect, mặt thẻ ToD ghép từ PDF) cần PO/đội xác nhận trước phát hành mới. | Xem `OQ-22`. |
+| TD-17 | H | Ảnh người dùng của Green Connect (10 ảnh) chỉ chạy ở dev server (`allowRuntime=false`, plugin dev-only trong `vite.config.ts`); bản build dùng minh họa trung tính. Chưa có credit/nguồn ảnh. | `OQ-22`. |
+| TD-18 | M | PDF gốc Truth or Dare có lớp chữ ẩn "SOPHIA" và cách gọi hai mặt trong luật khác bố trí vật lý; luật "không chọn Truth hai lượt liên tiếp" chưa có phê duyệt chính thức của đội. | `OQ-23`. |
+| TD-19 | M | Kênh liên hệ chính thức (Connect/About) chưa có; nội dung Learn/Connect/About cần rà nguồn trước mỗi lần phát hành mới. | PO đã chốt giữ nguyên (30/11). |
+| TD-20 | M | Tài liệu kiến trúc cũ còn nhắc `/games/fact-act`, `/games/o-an-quan-xanh` (IA/Blueprint đã thêm ghi chú thay thế; `docs/RELEASE_PLAYBOOK.md`, `planning/TASKS.md` BR-T004, `ScreenshotsGalleryPage` đã bỏ 03/05) — các nhật ký lịch sử giữ nguyên có chủ đích. | Không sửa tài liệu lịch sử. |
+| TD-21 | L | `docs/HACKATHON_BASELINE.md` đang có thay đổi cục bộ chưa commit của phiên khác (giữ nguyên, không đụng). | |
+
+## E. Rủi ro trong lúc triển khai (đã ghi nhận, chưa xử lý)
+- Hiệu ứng `GardenTransitionBand` và Home giữ nguyên; chưa audit khả năng truy cập toàn site sau redesign (axe chỉ chạy trên trang/trạng thái có trong E2E).
+- Các test E2E của ToD đo bằng harness chỉ dành cho test (`tests/e2e/harness/`), không phản ánh 100% trình duyệt thật; một tổ hợp (TD-02 Truth EN ở 1280×720) dùng reader thay vì chữ trên thẻ.
+- `OQV2` OFF: thẻ Ô ăn quan trong thư viện trỏ về `/games` (không còn trang đích riêng); URL cũ redirect về `/games`.
