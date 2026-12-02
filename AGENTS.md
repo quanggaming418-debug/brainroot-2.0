@@ -8,10 +8,13 @@ Nguồn quy tắc chung duy nhất tại root cho Claude Code, Codex, Google Ant
 - Pilot ưu tiên ULIS/Hà Nội, nhưng website công khai phục vụ mọi người; phát triển Desktop-only, bảo đảm tiếp cận, không ép đăng nhập mới xem/được chơi thử.
 - **Website cũ chỉ là tài liệu tham chiếu**, không sao chép repository cũ vào repo mới nếu không được chủ dự án duyệt.
 
-## Chế độ phát triển Desktop-only — quyết định Product Owner 24/11/2026
+## Chế độ bố cục — Responsive là mặc định từ R1 (Product Owner 02/12/2026)
+- **Cập nhật 02/12/2026 (R1 Release Polish):** Product Owner yêu cầu hoàn thiện Mobile/Tablet trước phát hành; bản build và dev mặc định là **Responsive** (`VITE_LAYOUT_MODE=desktop` mới bật lại Desktop-only 1280 px). Ưu tiên kiểm tra 390×844 và 768×1024; giữ nguyên giao diện desktop đã nghiệm thu. Các mục dưới đây là quyết định lịch sử 24/11/2026, chỉ áp dụng khi bật `VITE_LAYOUT_MODE=desktop`.
+
+## Chế độ phát triển Desktop-only — quyết định Product Owner 24/11/2026 (lịch sử)
 - Áp dụng toàn website và các trò chơi. Ưu tiên desktop UI/UX, art direction, animation, gameplay, trải nghiệm giáo dục và hiệu năng desktop. Tạm dừng phát triển, sửa lỗi bố cục riêng và tối ưu Mobile/Tablet đến khi Product Owner yêu cầu khôi phục.
 - Dùng bố cục desktop tối thiểu 1280 CSS px; màn hình nhỏ vẫn truy cập được bằng zoom hoặc cuộn. Giữ mã responsive và asset mobile, giữ chức năng zoom. Tránh chặn truy cập hoặc hiện thông báo về chế độ này.
-- Chỉ đổi cấu hình Responsive theo yêu cầu của Product Owner. `VITE_LAYOUT_MODE=responsive` khôi phục viewport và breakpoint gốc, xem [QUALITY_AND_TESTING.md](docs/QUALITY_AND_TESTING.md).
+- Chỉ đổi cấu hình Responsive theo yêu cầu của Product Owner. `VITE_LAYOUT_MODE=desktop` bật lại Desktop-only; mặc định (từ R1) là Responsive, xem [QUALITY_AND_TESTING.md](docs/QUALITY_AND_TESTING.md).
 - Test desktop ở 1280×720, 1366×768, 1440×900, 1920×1080. Màn hình nhỏ chỉ smoke test truy cập và lỗi chạy, không dùng làm tiêu chí tối ưu giao diện.
 
 ## Start-of-task protocol — ALWAYS
