@@ -168,3 +168,12 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — lint, typecheck:all, unit 147/147, build OFF/DEMO (CF_PAGES=1) + isolation + check-p2-build + audit-dist-contents (OFF 185 / DEMO 205 tệp), smoke 11 route × VI/EN (0 lỗi console/CSP/origin ngoài/yêu cầu lỗi), Full E2E 138/138 (một lần, cuối), ảnh chụp 28 cặp trùng 100 %: PASS. INP thật, Cloudflare thật, FULL: NOT RUN.
 - **Trạng thái Git** — NOT COMMITTED; NO PUSH/PR/MERGE/DEPLOY. Triển khai: không.
 - **Bàn giao** — PO nghiệm thu P-3; xem `planning/P3_PERFORMANCE_OPTIMIZATION_REPORT.md` (mục 9 ngân sách, mục 12 chưa giải quyết, mục 15 commit đề xuất) và OQ-28.
+
+## Session — 2026-12-02 — Claude Code — R1 Release Polish (BR-T052)
+- **Phạm vi** — Closeout P-3 (4 commit cục bộ, BR-T051 `ACCEPTED_LOCAL`, OQ-28a duyệt) rồi R1: gộp P-4/P-5/Responsive, ưu tiên 390×844 và 768×1024 (+360/430).
+- **Git** — nhánh `polish/r1-release-polish` từ `22efc8c`. R1 đã được PO nghiệm thu (03/12) và commit cục bộ. Giữ nguyên `docs/HACKATHON_BASELINE.md`, Phụ lục A SAFE_CHECKPOINT_REPORT, `tools/`.
+- **Thay đổi và lý do** — `vite.config.ts` mặc định Responsive; `truth-or-dare-final.css` bàn 1 cột ≤900 px; `green-connect.css` sửa tràn 48 px; `responsive-r1.css` hero Learn/Quest/About + vùng chạm; cập nhật AGENTS/QUALITY_AND_TESTING.
+- **Sai sót và sửa** — đường dẫn Git Bash bị đổi (dùng `MSYS_NO_PATHCONV=1`); dev server cần base `/brainroot-2.0/`; giả lập mobile giữ viewport cũ (mỗi route một context); lần đầu sửa About cuối chồng linh vật lên chữ → sửa ở khối ≤767 px.
+- **Kiểm thử thực tế** — lint, typecheck:all, unit 147/147, E2E mục tiêu 134/134, tràn ngang 32/32 + 16/16 (build DEMO + CSP), chứng nhận PNG/PDF (dev và build), build OFF/DEMO + isolation + check-p2-build + audit: PASS. NOT RUN: Full E2E, FULL, thiết bị thật, hiệu năng mobile, ván Ô ăn quan trọn vẹn trên mobile.
+- **Trạng thái Git** — đã commit cục bộ (PO nghiệm thu 03/12); NO PUSH/PR/MERGE/DEPLOY.
+- **Bàn giao** — `planning/R1_RELEASE_POLISH_REPORT.md` (checklist PO cho R2).

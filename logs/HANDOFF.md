@@ -2,6 +2,13 @@
 
 > Trạng thái bàn giao mới nhất ở mục P-3 Performance Optimization (02/12/2026, chưa commit). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-12-02 — R1 Release Polish · Claude Code → Product Owner (PO đã nghiệm thu 03/12/2026; đã commit cục bộ)
+
+- **Task/branch:** `BR-T052` (`ACCEPTED_LOCAL`). Nhánh `polish/r1-release-polish` từ `22efc8c` (P-3 đã commit cục bộ, BR-T051 `ACCEPTED_LOCAL`). Không push/PR/merge/deploy/FULL.
+- **Thay đổi local (chưa commit):** `vite.config.ts`, `src/styles.css`, `src/styles/{responsive-r1,truth-or-dare-final,green-connect}.css`, `AGENTS.md`, `docs/QUALITY_AND_TESTING.md`, `planning/{TASKS,PROJECT_STATE,TECHNICAL_DEBT_REGISTER,OPEN_QUESTIONS,R1_RELEASE_POLISH_REPORT}.md`, `logs/*`. Còn nguyên không thuộc R1: `docs/HACKATHON_BASELINE.md`, Phụ lục A của `planning/SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, E2E mục tiêu 134/134, 0 tràn ngang 32/32 (dev) + 16/16 (build DEMO + CSP), chứng nhận PNG/PDF OK, build OFF/DEMO + isolation PASS. NOT RUN: Full E2E (làm ở R2), FULL, thiết bị thật, hiệu năng mobile.
+- **Bước tiếp theo:** PO nghiệm thu responsive và trả lời checklist ở `planning/R1_RELEASE_POLISH_REPORT.md` mục 5; sau đó commit R1 cục bộ, rồi R2 (Full E2E trên release candidate, kiểm Cloudflare Preview).
+
 ## 2026-12-02 — P-3 Performance Optimization · Claude Code → Product Owner (đã nghiệm thu; đã commit cục bộ 4 commit)
 
 - **Task/branch:** `BR-T051` (`ACCEPTED_LOCAL`). Nhánh local `polish/p3-performance-optimization` từ `50a22ae` (HEAD P-2: `5183743`, `1cab393`, `50a22ae`; `BR-T050` = `ACCEPTED_LOCAL`). **P-3 đã commit cục bộ (4 commit)**; không push/PR/merge/deploy/FULL. Tiếp theo nhánh `polish/r1-release-polish` (R1).
