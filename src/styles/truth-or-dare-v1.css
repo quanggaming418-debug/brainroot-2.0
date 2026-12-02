@@ -9,8 +9,10 @@
   min-height: calc(100svh - 140px);
 }
 
+/* P-3 (BR-T051): cùng chiều cao tối thiểu với .tod-tabletop có hiệu lực (truth-or-dare-final.css: max(560px, 100svh)) để khi
+   Suspense thay fallback bằng bàn chơi thì footer không bị đẩy xuống (CLS đo được 0,058 với 70svh). */
 .tod-loading-shell {
-  min-height: 70svh;
+  min-height: max(560px, 100svh);
   display: grid;
   place-items: center;
   background: #f8f3e9;
