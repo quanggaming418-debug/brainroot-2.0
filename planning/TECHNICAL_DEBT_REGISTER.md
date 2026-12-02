@@ -32,6 +32,24 @@ Chi tiết: `planning/P1_ENGINEERING_FOUNDATION_REPORT.md`. TD-01, TA-04, TA-05,
 
 Chi tiết: `planning/P2_SECURITY_RELEASE_READINESS_REPORT.md`.
 
+## Cập nhật P-3 Performance Optimization (02/12/2026; IMPLEMENTED_LOCAL, chưa commit)
+
+| ID | Trạng thái sau P-3 | Bằng chứng / ghi chú |
+|---|---|---|
+| TA-10 | **RESOLVED (cục bộ)** | Be Vietnam Pro tự host (OFL kèm theo); CSP không còn `fonts.googleapis.com`/`fonts.gstatic.com`; smoke 22/22: 0 origin ngoài, 0 vi phạm CSP. Cần kiểm trên Cloudflare Preview (`_headers` mới) |
+| P2-N3 | **RESOLVED** | Gỡ preload tĩnh hero; smoke 0 cảnh báo console |
+| TD-11 | **MỞ — đã đo** | Ngân sách: About 3,35 MB (2,9 MB ảnh) vượt đề xuất 2,5 MB/route; Quest 2,2 MB. Không nén lại trong P-3 (không công cụ, rủi ro chất lượng artwork) |
+| TD-12 | **MỞ** | Không đổi |
+| TD-14 | **MỞ** | INP/tương tác chưa đo (chỉ TBT-lab = 0) |
+| TD-15 | **GHI NHẬN** | Chunk Three.js đã lười; JS đầu 139 KB gz, TBT 0 → không tách thêm (bằng chứng trong báo cáo §7) |
+| P3-N1 | **MỞ (nit)** | CSS đầu 182 KB (34 KB gz) chưa phân tích độ phủ → P-4 |
+| P3-N2 | **MỞ** | ToD warm desktop LCP +68 ms (+15 %), lặp lại nhưng chưa giải thích; throttled warm không đổi |
+| P3-N3 | **MỞ** | Cache tệp băm `/assets/*` (đề xuất `immutable` chỉ cho URL băm) chưa làm → OQ-28; Cloudflare thật NOT RUN (Brotli/edge cache/`_headers` cache phông) |
+| P3-N4 | **GHI NHẬN** | Harness đo: lần điều hướng cold đầu tiên sau khi mở Chromium chậm bất thường (3460 ms ở P-2) — cần warm-up khi đo lại; giải thích "3,2 s LCP Home" của audit |
+| P3-N5 | **GHI NHẬN** | Phông Patrick Hand bị gỡ (không dùng trong `src/`) |
+
+Chi tiết: `planning/P3_PERFORMANCE_OPTIMIZATION_REPORT.md`.
+
 ## A. Quy trình, công cụ, kiểm thử
 | ID | Mức | Vấn đề | Ghi chú |
 |---|---|---|---|

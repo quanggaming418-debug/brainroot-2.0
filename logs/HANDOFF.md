@@ -1,6 +1,15 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục P-2 Security & Release Readiness (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục P-3 Performance Optimization (02/12/2026, chưa commit). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-12-02 — P-3 Performance Optimization · Claude Code → Product Owner (đã nghiệm thu; đã commit cục bộ 4 commit)
+
+- **Task/branch:** `BR-T051` (`ACCEPTED_LOCAL`). Nhánh local `polish/p3-performance-optimization` từ `50a22ae` (HEAD P-2: `5183743`, `1cab393`, `50a22ae`; `BR-T050` = `ACCEPTED_LOCAL`). **P-3 đã commit cục bộ (4 commit)**; không push/PR/merge/deploy/FULL. Tiếp theo nhánh `polish/r1-release-polish` (R1).
+- **Thay đổi local (chưa commit):** sửa `index.html`, `src/styles.css`, `src/styles/truth-or-dare-v1.css`, `scripts/security-headers.ts`, `scripts/serve-dist-headers.mjs`, `tests/p2-security-seo.test.ts`, `docs/RELEASE_PLAYBOOK.md`, hồ sơ `planning/*`, `logs/*`; mới `src/styles/fonts.css`, `public/assets/fonts/be-vietnam-pro/` (18 WOFF2 + `OFL.txt`), `reference/fonts/be-vietnam-pro/`, `scripts/measure-perf.mjs`, `scripts/capture-routes.mjs`, `tests/p3-performance.test.ts`, `planning/P3_PERFORMANCE_OPTIMIZATION_REPORT.md`. Bằng chứng ngoài Git: `evidence-baseline/p3-performance/` (git-ignored). Còn nguyên chưa commit **không thuộc P-3**: `docs/HACKATHON_BASELINE.md`, Phụ lục A `planning/SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kết quả:** tự host Be Vietnam Pro (OFL, provenance), bỏ Google Fonts/Patrick Hand, CSP không còn nguồn ngoài, cache phông 7 ngày (không `immutable`), gỡ preload hero tĩnh, khung tải ToD khớp bàn chơi. Lab: desktop cold FCP −34…−77 %, bên thứ 3 → 0, byte −270 KB ở 6 route, CLS ToD 0,060→0,002; throttled không xấu đi (nhiễu lớn). JS không đổi, ảnh không đổi (có lý do). Ảnh chụp VI/EN trước/sau trùng 100 %.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, build OFF/DEMO + isolation + check-p2-build + audit-dist-contents, smoke 11 route × VI/EN (0 lỗi/CSP/origin ngoài), Full E2E 138/138: PASS. **NOT RUN:** INP thật, Cloudflare thật (header/Brotli/cache), FULL build.
+- **Chưa xác minh / blocker:** `_headers` mới (CSP thu hẹp + cache phông) phải kiểm trên Cloudflare Preview; About 3,35 MB ảnh (TD-11), TD-12; ToD warm desktop LCP +68 ms chưa giải thích; cache tệp băm (OQ-28); CSS 182 KB chưa phân tích; soft-404.
+- **Bước tiếp theo:** PO nghiệm thu P-3 → (nếu cho phép) commit theo mục 15 báo cáo (stage theo đường dẫn, loại trừ HACKATHON_BASELINE, Phụ lục A, `tools/`, `evidence-baseline/`); sau đó P-4 (dọn dẹp) / Preview Cloudflare. Khi đo lại: bỏ lượt khởi động trình duyệt đầu tiên.
 
 ## 2026-12-02 — P-2 Security & Release Readiness · Claude Code → Product Owner (nghiệm thu có điều kiện; đã commit cục bộ)
 
