@@ -54,7 +54,7 @@ test('P-2: absolute URLs, sitemap and robots.txt respect the base path', () => {
   assert.ok(!/Sitemap:/.test(renderRobotsTxt('', '/')), 'no sitemap line without an origin');
 });
 
-test('P-2: CSP has no wildcard, no unsafe-eval, no unsafe-inline for scripts and only Google Fonts as third party', () => {
+test('P-2: CSP has no wildcard, no unsafe-eval, no unsafe-inline for scripts and (since P-3) no third-party host at all', () => {
   const hash = cspHash('a{}');
   const csp = buildContentSecurityPolicy({ inlineStyleHashes: [hash] });
   assert.ok(!/\*/.test(csp), 'no wildcard');
@@ -64,8 +64,10 @@ test('P-2: CSP has no wildcard, no unsafe-eval, no unsafe-inline for scripts and
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.ok(csp.includes(hash));
-  const hosts = [...csp.matchAll(/https:\/\/[a-z.]+/g)].map((m) => m[0]).sort();
-  assert.deepEqual(hosts, ['https://fonts.googleapis.com', 'https://fonts.gstatic.com']);
+  const hosts = [...csp.matchAll(/https:\/\/[a-z.]+/g)].map((m) => m[0]);
+  assert.deepEqual(hosts, [], 'fonts are self-hosted (P-3): no external origin in the CSP');
+  assert.match(csp, /font-src 'self' data:(;|$)/);
+  assert.match(csp, /style-src 'self' 'sha256-[A-Za-z0-9+/=]+'(;|$)/);
 });
 
 test('P-2: _headers file carries the security headers and noindex for the screenshot gallery', () => {

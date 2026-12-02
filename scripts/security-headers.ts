@@ -20,16 +20,16 @@ export interface CspOptions {
 }
 
 /**
- * Nguồn ngoài DUY NHẤT được cho phép: Google Fonts (CSS ở fonts.googleapis.com, tệp phông ở fonts.gstatic.com).
- * Không `unsafe-eval`, không ký tự đại diện, không `unsafe-inline` cho script. `style-src` KHÔNG có `unsafe-inline`
+ * P-3 (BR-T051): phông Be Vietnam Pro được tự host (/assets/fonts/) nên KHÔNG còn nguồn ngoài nào được cho phép
+ * (đã bỏ fonts.googleapis.com và fonts.gstatic.com — thu hẹp, không nới). Không `unsafe-eval`, không ký tự đại diện, không `unsafe-inline` cho script. `style-src` KHÔNG có `unsafe-inline`
  * cho thẻ `<style>`/`<link>`; thuộc tính `style=""` do React gán qua CSSOM nên không bị CSP chặn.
  */
 export function buildContentSecurityPolicy(options: CspOptions): string {
   const directives: readonly (readonly [string, readonly string[]])[] = [
     ['default-src', ["'self'"]],
     ['script-src', ["'self'"]],
-    ['style-src', ["'self'", 'https://fonts.googleapis.com', ...options.inlineStyleHashes]],
-    ['font-src', ["'self'", 'https://fonts.gstatic.com', 'data:']],
+    ['style-src', ["'self'", ...options.inlineStyleHashes]],
+    ['font-src', ["'self'", 'data:']],
     // `data:` + `blob:`: ảnh nhúng trong CSS/canvas (chứng nhận Green Quest xuất ảnh qua canvas).
     ['img-src', ["'self'", 'data:', 'blob:']],
     ['connect-src', ["'self'"]],
@@ -45,6 +45,9 @@ export function buildContentSecurityPolicy(options: CspOptions): string {
   return directives.map(([name, values]) => [name, ...values].join(' ')).join('; ');
 }
 
+/** 7 ngày, không `immutable`: URL phông cố định nên vẫn có thể thay bằng cách đổi tên tệp/đợi hết hạn. */
+export const FONT_CACHE_CONTROL = 'public, max-age=604800';
+
 export const PERMISSIONS_POLICY =
   'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()';
 
@@ -59,6 +62,10 @@ export function buildHeadersFile(options: CspOptions): string {
     `  Permissions-Policy: ${PERMISSIONS_POLICY}`,
     '  X-Frame-Options: DENY',
     '  Cross-Origin-Opener-Policy: same-origin',
+    '',
+    '# P-3 (BR-T051): phông tự host có URL cố định (không băm) → cache 7 ngày, không đặt cờ bất biến; thay phông = đổi tên tệp.',
+    '/assets/fonts/*',
+    `  Cache-Control: ${FONT_CACHE_CONTROL}`,
     '',
     '# Thư viện ảnh nội bộ: không lập chỉ mục (khớp robots.txt Disallow).',
     '/screenshots-16-9/*',
