@@ -73,5 +73,23 @@ npx wrangler pages deploy dist-full --project-name brainroot --branch main
 4. Nếu cần rollback, chọn deployment trước đó trong Pages → Deployments → Rollback. Giữ automatic production deployments tắt khi rollback thủ công để Git không tự ghi đè production.
 5. Preview Git tiếp tục theo Branch control của project. Chỉ upload FULL lên các URL thuộc phạm vi được duyệt.
 
+### 6.2 Header bảo mật, CSP và SEO kỹ thuật (P-2 / BR-T050)
+
+Mọi bản build (`vite build`, kể cả `npm run build:full`) tự phát thêm vào thư mục output các tệp sau, nên `wrangler pages deploy dist-full` và build Git của Cloudflare đều mang theo chúng:
+
+- `_headers` (sinh bởi `scripts/security-headers.ts`): CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, `Cross-Origin-Opener-Policy`; `X-Robots-Tag: noindex` cho `/screenshots-16-9/*`. CSP không có `unsafe-eval`, không `unsafe-inline`, không ký tự đại diện; khối `<style>` nội tuyến của chế độ desktop-only được cho phép bằng **băm sha256** tính từ chính nội dung được chèn. Nguồn ngoài duy nhất: Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`).
+- `robots.txt` (luôn có; chặn `/screenshots*`) và `sitemap.xml` (chỉ khi biết origin: `CF_PAGES=1` dùng `https://brainroot-55i.pages.dev`, hoặc `VITE_SITE_URL=https://…`). Sitemap theo chế độ build: OFF = 7 route; DEMO/FULL thêm `/games/o-an-quan-xanh/play`.
+- `og:image`/`twitter:*` tuyệt đối trong `index.html` (cùng điều kiện origin). Canonical, `og:url`, `og:title` và `robots` theo route được đặt **ở trình duyệt sau khi JS chạy** (không có SSR).
+
+Kiểm tra sau build (chỉ đọc):
+
+```powershell
+node scripts/check-p2-build.mjs dist --mode off --expect-origin https://brainroot-55i.pages.dev
+node scripts/audit-dist-contents.mjs dist
+node scripts/serve-dist-headers.mjs dist 4180   # máy chủ cục bộ mô phỏng _headers + SPA fallback (KHÔNG thay thế kiểm tra trên Cloudflare)
+```
+
+**Chưa kiểm chứng trên hosting thật.** Trước khi gộp vào `main`, mở URL Cloudflare Preview của nhánh và xác nhận bằng DevTools/`curl -I`: header có mặt trên `/` và trên một đường dẫn sâu (ví dụ `/quest`), không có vi phạm CSP ở console trên mọi route, phông Google Fonts vẫn tải, chứng nhận Quest tải PNG/PDF được. Sau khi đổi origin hoặc thêm dịch vụ ngoài phải cập nhật `scripts/security-headers.ts` rồi build lại.
+
 ## 7. Trước khi push (rà soát PR đơn nhất)
 Xem `planning/PROJECT_STATE.md` và nội dung PR dự thảo do BR-T042 chuẩn bị. Quyền công bố art V3 trên repo công khai và website cho Hackathon đã được Product Owner xác nhận (24/11/2026, `OQ-20`), nguồn gốc ghi ở `docs/oanquan-v2/ASSET_AUDIT_DRAFT.md` §5; không bao gồm quyền thương mại hay cấp phép lại. Còn lại: khai báo AI nếu BTC yêu cầu (`docs/HACKATHON_COMPLIANCE.md`).

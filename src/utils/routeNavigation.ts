@@ -1,3 +1,6 @@
+import { OQV2_ENABLED } from './featureFlags';
+import { OQV2_PLAY_ROUTE } from './seoRoutes';
+
 export const SITE_BASE_TITLE = 'Brainroot | From Brainrot to Brainroot';
 
 export const ROUTE_TITLES: Readonly<Record<string, string>> = {
@@ -24,6 +27,8 @@ export const ROUTE_TITLES_EN: Readonly<Record<string, string>> = {
   '/screenshots': 'UI Screenshots | Brainroot',
 };
 
+export const OQV2_PLAY_TITLE = 'Ô ăn quan xanh | Brainroot';
+
 export const NOT_FOUND_TITLE = 'Không tìm thấy trang | Brainroot';
 export const NOT_FOUND_TITLE_EN = 'Page Not Found | Brainroot';
 
@@ -40,6 +45,8 @@ export function getRouteDocumentTitle(
   locale: 'vi' | 'en' = 'vi',
 ): string {
   const normalized = normalizePathname(pathname);
+  // Route chơi V2 chỉ có thật khi V2 bật (DEMO/FULL); khi OFF route này là NotFound nên giữ tiêu đề NotFound.
+  if (OQV2_ENABLED && normalized === OQV2_PLAY_ROUTE) return OQV2_PLAY_TITLE;
   if (locale === 'en') {
     return ROUTE_TITLES_EN[normalized] ?? NOT_FOUND_TITLE_EN;
   }

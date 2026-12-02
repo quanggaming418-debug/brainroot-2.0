@@ -1,10 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { applyRouteSeo } from '../../utils/documentSeo';
+import { OQV2_ENABLED } from '../../utils/featureFlags';
 import {
   getRouteDocumentTitle,
   resolveRouteFocusAction,
 } from '../../utils/routeNavigation';
+
+/** Origin tuyệt đối do Vite thay lúc build (vite.config.ts); '' khi không biết (dev, GitHub Pages). */
+declare const __SITE_ORIGIN__: string | undefined;
+const SITE_ORIGIN = typeof __SITE_ORIGIN__ === 'undefined' ? '' : __SITE_ORIGIN__;
 
 export function RouteScrollAndFocus() {
   const location = useLocation();
@@ -13,7 +19,15 @@ export function RouteScrollAndFocus() {
   const isInitialMountRef = useRef(true);
 
   useEffect(() => {
-    document.title = getRouteDocumentTitle(location.pathname, locale);
+    const title = getRouteDocumentTitle(location.pathname, locale);
+    document.title = title;
+    applyRouteSeo(document, {
+      pathname: location.pathname,
+      title,
+      origin: SITE_ORIGIN,
+      base: import.meta.env?.BASE_URL ?? '/',
+      gatedGameEnabled: OQV2_ENABLED,
+    });
   }, [location.pathname, locale]);
 
   useEffect(() => {
