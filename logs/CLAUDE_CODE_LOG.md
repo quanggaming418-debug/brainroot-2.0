@@ -140,3 +140,11 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — tsc PASS; eslint src/tests/scripts/vite.config.ts PASS; `npm test` 134/134; build OFF (166 tệp) + DEMO (186 tệp) vào scratch + isolation PASS; `npm run lint` FAIL 51 `no-undef` do kit (TD-01, giữ nguyên); E2E, FULL: NOT RUN.
 - **Trạng thái Git** — đã commit cục bộ; NO PUSH/PR/MERGE/DEPLOY. Triển khai: không (production FULL `702ff636` không đổi).
 - **Bàn giao** — PO nghiệm thu checkpoint trước P-1.
+
+## Session — 2026-12-02 — Claude Code — P-1 Engineering Foundation (BR-T049)
+- **Phạm vi** — PO nghiệm thu P-0, bắt đầu P-1: dependency/lockfile, ESLint, TypeScript, Git EOL, hygiene. Không đổi sản phẩm; không commit/push/PR/merge/deploy/FULL.
+- **Git** — nhánh `polish/p1-engineering-foundation` từ `62e0f14` (checkpoint + tag giữ nguyên). Thay đổi chưa commit: `.gitattributes`, `.gitignore`, `README.md`, `eslint.config.js`, `package.json`, `package-lock.json`, `tsconfig.node.json` (mới), 4 tệp test (typing). Giữ nguyên chưa commit: `docs/HACKATHON_BASELINE.md`, Phụ lục A của `SAFE_CHECKPOINT_REPORT.md`.
+- **Thay đổi và lý do** — TA-04: `tsx` 4.23.15 cố định (bản `npx --yes` đang tải) + `@types/node` ^24.19.4. TD-01: ignore kit cụ thể, đưa `scripts/capture.ts` vào lint, `--max-warnings=0`. TA-05: `tsconfig.node.json`, `typecheck:tests/all`, sửa 11 lỗi typing. TA-17: audit ghi sai (đã có `* text=auto`); thêm `*.svg`/`*.json` `eol=lf` + nhị phân; không renormalize, không đổi byte. TD-02: `.gitignore` kit/assets/tsbuildinfo; `tools/` không ignore.
+- **Kiểm thử thực tế** — lint PASS; `typecheck:all` PASS; `npm test` 134/134 (đầy đủ); môi trường sạch (`npm ci` + clone Windows mặc định, không `internal-data`): lint/typecheck:all PASS, unit 133 pass + 1 skip đúng thiết kế, build OFF (166) + DEMO (186) + isolation PASS, hash `explorer-seal.svg`/`roots.svg` khớp; **Full E2E 138/138** (≈16 phút); smoke 11 route ×3 (dev/OFF/DEMO) PASS. FULL NOT RUN.
+- **Trạng thái Git** — PO đã nghiệm thu P-1; đã commit cục bộ 3 commit trên `polish/p1-engineering-foundation` (tooling / git attributes+hygiene / docs); chưa push/PR/merge/deploy. Triển khai: không.
+- **Bàn giao** — chuyển sang P-2 (nhánh `polish/p2-security-release-readiness`).

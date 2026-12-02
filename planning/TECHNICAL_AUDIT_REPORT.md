@@ -256,7 +256,7 @@ Quyền sử dụng artwork và pose mascot/logo (OQ-22/TD-16); ảnh Green Conn
 
 **TA-16 — Hygiene phụ thuộc/công cụ (E/O)** — `@types/three` ở `dependencies`; `puppeteer` chỉ cho `capture.ts`; không `engines`/`.nvmrc`; bản lớn có sẵn (vite 8, plugin-react 6, TS 7) — **không nâng tự động**, lập kế hoạch riêng. *S–M.*
 
-**TA-17 — LF/CRLF lẫn lộn, không `.gitattributes` (E)** — 26 tệp cảnh báo khi Git chạm; nguy cơ diff nhiễu khi checkpoint. *Khắc phục:* `.gitattributes` thống nhất (cần PO duyệt, đừng renormalize khi chưa checkpoint). *S.*
+**TA-17 — LF/CRLF lẫn lộn (E)** *(đính chính P-1: repo **đã có** `.gitattributes` = `* text=auto`; ghi "không có" ở bản audit là sai. Nguyên nhân thật: `text=auto` + `core.autocrlf=true` làm checkout Windows ghi SVG bằng CRLF → sai hash. Xử lý ở P-1, xem `P1_ENGINEERING_FOUNDATION_REPORT.md`.)* — 26 tệp cảnh báo khi Git chạm; nguy cơ diff nhiễu khi checkpoint. *Khắc phục:* `.gitattributes` thống nhất (cần PO duyệt, đừng renormalize khi chưa checkpoint). *S.*
 
 **TA-18 — Playwright browsers/E2E ngoài CI (E)** — hợp nhất với TD-04; đề xuất CI nhẹ: smoke + axe 3 route + `check:oqv2-isolation` trên build OFF/DEMO. *M.*
 

@@ -2,6 +2,19 @@
 
 > **Chỉ ghi nhận và phân loại.** Chưa thực hiện Technical Audit hoặc Technical Polish. Nguồn: các lượt triển khai UI/UX 30/11–02/12/2026 (Homepage, Green Play, Truth or Dare, Ô ăn quan xanh, Quest + Certificate, Learn, Connect, About, điều hướng). Mức độ: **H** cao (nên xử lý trước phát hành), **M** trung bình, **L** thấp. Mỗi mục là đề xuất cho task Technical Polish sau, không phải cam kết.
 
+## Cập nhật P-1 Engineering Foundation (02/12/2026, PO đã nghiệm thu; đã commit cục bộ)
+
+| ID | Trạng thái sau P-1 | Bằng chứng |
+|---|---|---|
+| TD-01 | **RESOLVED** | `eslint.config.js` ignore kit; `npm run lint` PASS (149 tệp, 0 lỗi, 0 cảnh báo) ở repo đầy đủ và checkout sạch; không tắt rule |
+| TD-02 | **MỘT PHẦN** | `.gitignore` bảo vệ kit, `brainroot-assets*/`, `evidence-baseline/`, `*.tsbuildinfo`; còn `tools/oanquan-rules-form/` untracked (PO quyết định); thư mục vật lý chưa di chuyển |
+| TA-04 | **RESOLVED** | `tsx` 4.23.15 cố định + lockfile; `npm ci` sạch PASS; script dùng bản local |
+| TA-05 | **RESOLVED** | `tsconfig.node.json`, `typecheck:tests`/`typecheck:all` PASS; strict giữ nguyên |
+| TA-17 | **RESOLVED** | `.gitattributes`: SVG/JSON `eol=lf`, nhị phân tường minh; clone Windows mặc định giữ đúng hash seal/roots. **Đính chính:** audit ghi sai "không có `.gitattributes`" (đã có `* text=auto`) |
+| TD-04, TA-09, TA-03, TA-06, TA-08, TA-12, TA-15, … | **CHƯA XỬ LÝ** | ngoài phạm vi P-1 |
+
+Chi tiết: `planning/P1_ENGINEERING_FOUNDATION_REPORT.md`. TD-01, TA-04, TA-05, TA-17 đã `RESOLVED` (PO nghiệm thu P-1, có bằng chứng kiểm thử). TD-02 vẫn `MỘT PHẦN`.
+
 ## A. Quy trình, công cụ, kiểm thử
 | ID | Mức | Vấn đề | Ghi chú |
 |---|---|---|---|

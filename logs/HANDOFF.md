@@ -1,6 +1,14 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục Checkpoint P-0 (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục P-1 Engineering Foundation (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-12-02 — P-1 Engineering Foundation · Claude Code → Product Owner (đã nghiệm thu, đã commit cục bộ)
+
+- **Task/branch:** `BR-T049` (`ACCEPTED_LOCAL`). Nhánh local `polish/p1-engineering-foundation` từ `62e0f14`; nhánh `checkpoint/desktop-ui-baseline` và tag `desktop-ui-baseline-20261202` giữ nguyên. **đã commit cục bộ (3 commit)**, chưa push/PR/merge/deploy; production không đổi (FULL `702ff636-905f-4248-8259-92764ebf186a`).
+- **Đã làm:** pin `tsx` 4.23.15 + `@types/node` (lockfile chỉ thêm 3 gói dev); script test dùng `tsx` local; ESLint ignore kit + `--max-warnings=0` (`npm run lint` PASS); `tsconfig.node.json` + `typecheck:tests`/`typecheck:all`; 11 lỗi typing ở tests sửa tối thiểu; `.gitattributes` (SVG/JSON `eol=lf`, nhị phân tường minh); `.gitignore` (kit, `brainroot-assets*`, `evidence-baseline`, `*.tsbuildinfo`). Không đổi `src/`, `public/`, UI, engine, routing, isolation.
+- **Kiểm thử:** lint PASS; typecheck:all PASS; unit 134/134 (đầy đủ) và 133 + 1 skip đúng thiết kế (môi trường sạch không có `internal-data`); **Full E2E 138/138**; smoke 11 route (dev/OFF/DEMO) PASS; build OFF/DEMO + isolation PASS; `npm ci` + clone Windows mặc định: hash seal/roots khớp. FULL NOT RUN; `dist-full/` không đụng.
+- **Chưa commit — giữ nguyên:** `docs/HACKATHON_BASELINE.md` (OQ-24), Phụ lục A của `SAFE_CHECKPOINT_REPORT.md`. `tools/` untracked (PO quyết định).
+- **Còn lại:** CI chưa chạy `typecheck:all`/E2E (TD-04), `cross-spawn` dev-only (TA-09), `engines` Node. Đề xuất 3 commit cục bộ ở mục 11 của `planning/P1_ENGINEERING_FOUNDATION_REPORT.md`. Dừng tại P-1; chưa sang P-2.
 
 ## 2026-12-02 — Checkpoint P-0 (Safe Checkpoint) · Claude Code → Product Owner (nghiệm thu trước P-1)
 
