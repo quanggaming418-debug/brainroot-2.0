@@ -1035,3 +1035,114 @@
 .tod-hud {
   top: 104px;
 }
+
+/* ==========================================================================
+   R1 (Responsive, tablet + mobile): the three-column table becomes one column.
+   Order: card stage → action HUD / rule panel → session HUD (arrival: intro → deck → mascots).
+   The card is sized from BOTH height and width, so it never leaves the viewport. Desktop (≥ 901px) is untouched.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .tod-tabletop {
+    --tod-chrome-h: 150px;
+    --tod-card-h: min(clamp(300px, calc(100svh - 400px), 520px), calc((100vw - 56px) * 12 / 7));
+    min-height: 100svh;
+  }
+
+  .tod-hud {
+    top: 112px;
+    right: 14px;
+  }
+
+  .tod-hud__rules {
+    min-height: 44px;
+  }
+
+  .tod-table {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-items: start;
+    justify-items: stretch;
+    row-gap: 16px;
+    padding: 172px 16px 32px;
+  }
+
+  .tod-slot--left,
+  .tod-slot--center,
+  .tod-slot--right {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .tod-slot--center {
+    justify-self: center;
+    order: 2;
+    max-width: 100%;
+  }
+
+  .tod-slot--left.tod-intro {
+    order: 1;
+  }
+
+  .tod-slot--right {
+    order: 3;
+  }
+
+  .tod-session-panel {
+    order: 4;
+  }
+
+  .tod-stage-center.tod-slot--center {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .tod-intro__title {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .tod-mascot-pair {
+    align-self: center;
+    justify-self: center;
+  }
+
+  .tod-mascot-pair img {
+    width: clamp(84px, 24vw, 130px);
+  }
+
+  .tod-choice-grid {
+    max-width: 100%;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tod-choice-card {
+    padding: 14px 8px 12px;
+    min-width: 0;
+  }
+
+  .tod-choice-card__label {
+    font-size: 18px;
+  }
+
+  .tod-choose .tod-stage-heading {
+    padding: 10px 16px;
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .tod-panel .tod-btn,
+  .tod-hud__pill,
+  .tod-btn {
+    min-height: 44px;
+  }
+
+  .tod-reader {
+    max-height: 200px;
+  }
+
+  .tod-done-box {
+    padding: 22px 18px;
+  }
+}

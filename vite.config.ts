@@ -140,7 +140,8 @@ function seoAndHeaders(opts: { origin: string; base: string; oqEnabled: boolean;
 export default defineConfig(({ command, mode }): UserConfig => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env } as Oqv2Env & Record<string, string | undefined>;
   const oqMode = resolveOqv2Mode(env, command);
-  const desktopOnly = env.VITE_LAYOUT_MODE !== 'responsive';
+  // R1 (PO, 02/12/2026): mặc định khôi phục Responsive; `VITE_LAYOUT_MODE=desktop` quay lại chế độ Desktop-only (viewport 1280 + gỡ media query hẹp).
+  const desktopOnly = env.VITE_LAYOUT_MODE === 'desktop';
   // Cloudflare Pages (host chính) phục vụ ở gốc `/` (Cloudflare tự đặt CF_PAGES=1); GitHub Pages (dự phòng) dưới `/brainroot-2.0/`.
   // KHÔNG xóa dist/404.html ở đây: lệnh build của dashboard Cloudflare đã tự xóa nó (`rm dist/404.html`); xóa trước sẽ làm lệnh đó thất bại.
   const base = env.VITE_BASE_PATH ?? (env.CF_PAGES === '1' ? '/' : '/brainroot-2.0/');

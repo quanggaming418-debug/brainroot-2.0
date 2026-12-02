@@ -2,7 +2,7 @@
    Green Connect "The Green Village — Community Magazine" (/connect) — scoped to .gc-*
    Layers: hero panorama · cream scrim · two mascots (right) · directory · stories.
    The site header is the transparent overlay variant on this route only (see App.tsx).
-   Desktop-first (>= 1280px); no responsive rules are added while the Desktop-only mode is in force.
+   Desktop-first; R1 adds tablet (<= 1023px) and mobile (<= 767px) rules at the end of the file.
    ========================================================================== */
 
 .gc-page {
@@ -451,6 +451,49 @@ html.gc-scroll-lock { overflow: hidden; }
 .gc-sources li { margin: 4px 0; }
 .gc-sources a { color: var(--gc-forest); text-underline-offset: 3px; }
 
+/* ── R1 Responsive (tablet + mobile). Desktop (>= 1024px) is untouched. ───────────────────────────────── */
+@media (max-width: 1023px) {
+  .gc-hero__inner,
+  .gc-body { width: calc(100% - 48px); }
+  .gc-hero__copy { width: 78%; }
+  .gc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .gc-stories__grid { grid-template-columns: 1fr; }
+  .gc-stories__side { grid-template-rows: none; }
+  .gc-directory__head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .gc-controls { align-items: stretch; }
+  .gc-search { width: 100%; }
+  .gc-filters { justify-content: flex-start; }
+}
+@media (max-width: 767px) {
+  .gc-hero { height: auto; min-height: 380px; }
+  .gc-hero__inner { width: calc(100% - 32px); padding-top: 150px; padding-bottom: 48px; }
+  .gc-hero__crumbs { top: 100px; }
+  .gc-hero__copy { width: 100%; }
+  .gc-hero__title { font-size: clamp(36px, 11vw, 48px); }
+  .gc-hero__subtitle { font-size: 19px; }
+  .gc-hero__intro { font-size: 15.5px; }
+  .gc-hero__scrim { background: linear-gradient(to bottom, rgba(255, 249, 229, 0.2), rgba(255, 249, 229, 0.78) 45%, var(--gc-cream) 100%); }
+  .gc-hero__decor { display: none; }
+  .gc-body { width: calc(100% - 32px); padding-bottom: 40px; }
+  .gc-h2 { font-size: 24px; }
+  .gc-h3 { font-size: 20px; }
+  .gc-cards { grid-template-columns: minmax(0, 1fr); }
+  .gc-filter { min-height: 40px; padding: 8px 14px; }
+  .gc-search { min-height: 44px; font-size: 16px; }
+  .gc-group--network .gc-card { grid-template-columns: minmax(0, 1fr); }
+  .gc-group--network .gc-card__body { padding: 18px; }
+  .gc-group--network .gc-photo { aspect-ratio: 16 / 9; height: auto; max-height: none; }
+  .gc-stories__side .gc-story { grid-template-columns: minmax(0, 1fr); }
+  .gc-stories__side .gc-photo { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
+  .gc-story--featured .gc-story__body { padding: 16px; }
+  .gc-story--featured .gc-story__title { font-size: 20px; }
+  .gc-story__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .gc-modal { width: calc(100vw - 24px); max-height: 92vh; border-radius: 18px; }
+  .gc-modal__body { padding: 18px 18px 22px; }
+  .gc-modal__title { font-size: 23px; }
+  .gc-photo--modal { height: 200px; }
+  .gc-modal__close { width: 44px; height: 44px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .gc-card, .gc-card__arrow, .gc-filter, .gc-btn { transition: none; }
   .gc-card:hover { transform: none; }
