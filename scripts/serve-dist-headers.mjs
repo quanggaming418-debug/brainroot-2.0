@@ -1,13 +1,28 @@
 // P-2 (BR-T050): máy chủ tĩnh CỤC BỘ mô phỏng Cloudflare Pages để kiểm thử `_headers` + SPA fallback.
 // KHÔNG phải kiểm chứng trên hosting thật. Dùng: node scripts/serve-dist-headers.mjs <dist-dir> [port]
+// P-3: thêm gzip (mặc định; `--no-compress` để tắt), ETag/304 và `Cache-Control: public, max-age=0, must-revalidate` giống phản hồi
+// Cloudflare Pages quan sát được (Cloudflare thật dùng Brotli/gzip) để đo hiệu năng nhất quán. KHÔNG phải hosting thật.
 // Mô phỏng: áp quy tắc `_headers` (tiền tố, `*` ở cuối); URL không có tệp → trả index.html với HTTP 200
 // (đúng hành vi SPA fallback của Cloudflare khi không có 404.html); đường dẫn có đuôi tệp mà thiếu → 404.
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve(process.argv[2] ?? 'dist');
-const port = Number(process.argv[3] ?? 4173);
+const port = Number(process.argv.slice(3).find((a) => /^\d+$/.test(a)) ?? 4173);
+const compress = !process.argv.includes('--no-compress');
+const COMPRESSIBLE = /^(text\/|application\/(json|xml|javascript)|image\/svg)/;
+const cache = new Map();
+function load(file) {
+  const key = file;
+  if (!cache.has(key)) {
+    const raw = readFileSync(file);
+    cache.set(key, { raw, gz: null, etag: `"${createHash('sha1').update(raw).digest('hex').slice(0, 20)}"` });
+  }
+  return cache.get(key);
+}
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -41,6 +56,18 @@ createServer((req, res) => {
   const headers = {};
   for (const rule of rules) if (matches(rule.pattern, path)) for (const [k, v] of rule.headers) headers[k] = v;
   if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain', ...headers }); res.end('Not found'); return; }
-  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', ...headers });
-  res.end(readFileSync(file));
+  const type = TYPES[extname(file)] ?? 'application/octet-stream';
+  const entry = load(file);
+  const out = { 'Content-Type': type, ETag: entry.etag, 'Cache-Control': 'public, max-age=0, must-revalidate', ...headers };
+  if (status === 200 && req.headers['if-none-match'] === entry.etag) { res.writeHead(304, out); res.end(); return; }
+  let body = entry.raw;
+  const acceptsGzip = String(req.headers['accept-encoding'] ?? '').includes('gzip');
+  if (compress && acceptsGzip && COMPRESSIBLE.test(type)) {
+    if (!entry.gz) entry.gz = gzipSync(entry.raw, { level: 6 });
+    body = entry.gz;
+    out['Content-Encoding'] = 'gzip';
+    out.Vary = 'Accept-Encoding';
+  }
+  res.writeHead(status, { ...out, 'Content-Length': body.length });
+  res.end(body);
 }).listen(port, '127.0.0.1', () => console.log(`serving ${root} on http://127.0.0.1:${port} (${rules.length} header rule block(s))`));
