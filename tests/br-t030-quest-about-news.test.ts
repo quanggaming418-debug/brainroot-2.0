@@ -10,10 +10,13 @@ import {
   earnedBadges,
   loadBoard,
   nextBadge,
+  questStatus,
   saveBoard,
   setChallengeDone,
   setChallengeNote,
+  setChallengeStarted,
 } from '../src/features/quest/questBoard';
+import { QUEST_ASSETS, QUEST_PRESENTATION } from '../src/data/questPresentation';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as aboutData from '../src/data/about';
@@ -113,4 +116,69 @@ test('BR-T030 news data: kept as drafts only, never rendered on /about', () => {
     assert.deepEqual(n.images, []);
   }
   assert.doesNotMatch(JSON.stringify(PROJECT_NEWS), /100%|hội đồng chuyên gia|70%|doanh thu|toolkit|22–27/i);
+});
+
+test('Green Quest board: optional `started` state is backward compatible and never double-counts', () => {
+  // Board saved before `started` existed (done + note only) loads unchanged.
+  const old = {
+    'Q-01': { done: true, note: 'ghi chú cũ', updatedAtIso: NOW },
+    'Q-02': { done: false, note: '', updatedAtIso: null },
+  };
+  const mock = { getItem: () => JSON.stringify(old) };
+  const loaded = loadBoard(mock);
+  assert.deepEqual(loaded, old);
+  assert.equal(questStatus(loaded['Q-01']), 'completed');
+  assert.equal(questStatus(loaded['Q-02']), 'not_started');
+  assert.equal(questStatus(undefined), 'not_started');
+
+  // start -> in progress; the field is written only when true; note is kept
+  let board = setChallengeNote(createEmptyBoard(), 'Q-05', 'ghi chú', NOW);
+  board = setChallengeStarted(board, 'Q-05', true, NOW);
+  assert.equal(questStatus(board['Q-05']), 'in_progress');
+  assert.equal(board['Q-05'].note, 'ghi chú');
+  assert.equal(countDone(board), 0);
+
+  // done always wins over started, started survives note edits and done/undo
+  board = setChallengeDone(board, 'Q-05', true, NOW);
+  assert.equal(questStatus(board['Q-05']), 'completed');
+  board = setChallengeNote(board, 'Q-05', 'ghi chú 2', NOW);
+  assert.equal(board['Q-05'].started, true);
+  board = setChallengeDone(board, 'Q-05', false, NOW);
+  assert.equal(questStatus(board['Q-05']), 'in_progress');
+  assert.equal(board['Q-05'].note, 'ghi chú 2');
+
+  // completing directly (no start) is allowed; un-starting a fresh entry drops the flag
+  board = setChallengeDone(board, 'Q-06', true, NOW);
+  assert.equal(questStatus(board['Q-06']), 'completed');
+  board = setChallengeStarted(board, 'Q-05', false, NOW);
+  assert.equal('started' in board['Q-05'], false);
+
+  // unknown ids ignored; started round-trips through storage; invalid flag types are dropped
+  assert.equal(setChallengeStarted(board, 'Q-99', true, NOW), board);
+  const store = new Map<string, string>();
+  const rw = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+    removeItem: (k: string) => void store.delete(k),
+  };
+  const started = setChallengeStarted(createEmptyBoard(), 'Q-03', true, NOW);
+  saveBoard(started, rw);
+  assert.deepEqual(loadBoard(rw), started);
+  store.set(QUEST_BOARD_STORAGE_KEY, JSON.stringify({ 'Q-03': { done: false, note: '', updatedAtIso: null, started: 'yes' } }));
+  assert.equal(questStatus(loadBoard(rw)['Q-03']), 'not_started');
+});
+
+test('Green Quest presentation: every challenge has artwork + short copy and assets exist', () => {
+  for (const c of QUEST_CHALLENGES) {
+    const p = QUEST_PRESENTATION[c.id];
+    assert.ok(p, `presentation for ${c.id}`);
+    assert.ok(p.shortTitle.vi.length > 3 && p.shortTitle.en.length > 3);
+    assert.ok(p.steps.vi.length >= 1 && p.steps.vi.length <= 2 && p.steps.en.length === p.steps.vi.length);
+    assert.doesNotMatch(JSON.stringify(p), /CO₂|CO2|\bkg\b/i);
+    const file = p.art.slice(p.art.indexOf('/assets/'));
+    assert.ok(fs.existsSync(path.join('public', file)), `missing art ${file}`);
+  }
+  for (const f of [QUEST_ASSETS.hero, ...Object.values(QUEST_ASSETS.badges), ...Object.values(QUEST_ASSETS.mascots)]) {
+    assert.ok(fs.existsSync(path.join('public', f.slice(f.indexOf('/assets/')))), `missing asset ${f}`);
+  }
 });
