@@ -1,6 +1,14 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục P-1 Engineering Foundation (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục P-2 Security & Release Readiness (02/12/2026). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-12-02 — P-2 Security & Release Readiness · Claude Code → Product Owner (nghiệm thu có điều kiện; đã commit cục bộ)
+
+- **Task/branch:** `BR-T050` (`ACCEPTED_LOCAL`; PO nghiệm thu có điều kiện, điều kiện manifest đã hoàn thành). Nhánh local `polish/p2-security-release-readiness` từ `9dfde64` (P-1: `0243e0c`, `22260e2`, `9dfde64`, đã commit cục bộ, `BR-T049` = `ACCEPTED_LOCAL`). **P-2 đã commit cục bộ (3 commit, xem `git log`)**, chưa push/PR/merge/deploy; production không đổi (FULL `702ff636-905f-4248-8259-92764ebf186a`, cũ). Nhánh/tag checkpoint P-0 giữ nguyên.
+- **Nội dung commit P-2 (+ closeout: 3 `asset-manifest.json` chuyển `public/` → `reference/`, giữ nguyên byte; test guard):** `package.json`/`package-lock.json` (`engines`, `cross-spawn` 7.1.2), `vite.config.ts` (plugin `seoAndHeaders`), `index.html` (og:type/site_name/locale), `scripts/{security-headers.ts,check-p2-build.mjs,audit-dist-contents.mjs,serve-dist-headers.mjs}`, `src/utils/{seoRoutes,documentSeo}.ts`, `RouteScrollAndFocus.tsx`, `routeNavigation.ts`, `I18nContext.tsx`, `tests/p2-security-seo.test.ts`, `docs/RELEASE_PLAYBOOK.md` §6.2, tài liệu `planning/`/`logs/`. Giữ nguyên chưa commit: `docs/HACKATHON_BASELINE.md` (OQ-24), Phụ lục A của `SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kiểm thử:** lint, typecheck:all, unit 140/140 (bản sao sạch 139 + 1 skip), npm audit 0/0, build OFF/DEMO + isolation + check-p2-build + audit-dist-contents, mô phỏng header + CSP trong Chromium (0 vi phạm), npm ci sạch: PASS; Full E2E 138/138; FULL, Cloudflare thật, crawler/social thật: NOT RUN.
+- **Chưa xác minh / blocker:** CSP/header **chưa** kiểm trên Cloudflare Preview (bắt buộc trước khi vào `main`); soft-404, canonical không có trong HTML ban đầu, redirect HTTP; quyền artwork (OQ-22) gắn với `og:image` + manifest công khai; nội dung quyền riêng tư; Node của Cloudflare (`engines`). Quyết định PO: OQ-25, OQ-26, OQ-27 và D1–D8 ở mục 11 của báo cáo.
+- **Bước tiếp theo:** P-3 Performance Optimization (nhánh `polish/p3-performance-optimization`, xem mục P-3 phía trên nếu có); Preview Cloudflare để kiểm header trước khi vào `main`; P-4/P-5. `og:image` giữ ở local (OQ-22/OQ-25). CI workflow chưa đổi (đề xuất cho P-5 trong báo cáo mục 8).
 
 ## 2026-12-02 — P-1 Engineering Foundation · Claude Code → Product Owner (đã nghiệm thu, đã commit cục bộ)
 

@@ -15,6 +15,23 @@
 
 Chi tiết: `planning/P1_ENGINEERING_FOUNDATION_REPORT.md`. TD-01, TA-04, TA-05, TA-17 đã `RESOLVED` (PO nghiệm thu P-1, có bằng chứng kiểm thử). TD-02 vẫn `MỘT PHẦN`.
 
+## Cập nhật P-2 Security & Release Readiness (02/12/2026, PO nghiệm thu có điều kiện; ACCEPTED_LOCAL, đã commit cục bộ)
+
+| ID | Trạng thái sau P-2 | Bằng chứng / ghi chú |
+|---|---|---|
+| TA-09 | **RESOLVED (cục bộ)** | lockfile `cross-spawn` 7.0.6 → 7.1.2; `npm audit` 0, `--omit=dev` 0; `npm ci` sạch PASS. Dev-only, không đổi dependency khai báo |
+| Node `engines` | **RESOLVED (khai báo)** | `>=22.13.0` = giao các `engines` trong lockfile; CI Node 24, local 24.16. **Node của Cloudflare chưa xác minh** → OQ-27 |
+| TA-08 | **CHUẨN BỊ TRONG REPO, CHƯA XÁC MINH TRÊN HOSTING** | `_headers` sinh lúc build; 0 vi phạm CSP trong Chromium trên OFF/DEMO; phép thử âm bị chặn. Phải kiểm trên Cloudflare Preview |
+| TA-03 | **MỘT PHẦN** (soft-404 = finding chưa resolved, PO chấp nhận kiến trúc SPA) | robots/sitemap/og/twitter/canonical-runtime/noindex-runtime xong; **soft-404 (HTTP 200 cho URL lạ), canonical không có trong HTML ban đầu, redirect HTTP, hreflang: CHƯA** (cần hosting/SSR) |
+| TA-07 | **GIẢM THIỂU** | `Disallow`, `X-Robots-Tag`, `noindex` runtime; tệp và route còn → OQ-26/P-4 |
+| TA-10 | **GHI NHẬN** | Google Fonts là yêu cầu ngoài duy nhất; CSP cho phép tường minh; tự host cần phép → OQ-27 |
+| TA-14 | **RESOLVED (closeout)** | 3 manifest chuyển khỏi `public/` sang `reference/` (giữ nguyên byte, SHA-256 trước = sau); 0 manifest trong dist OFF/DEMO; test + `audit-dist-contents` chặn tái diễn. Thông tin provenance/quyền giữ trong hồ sơ nội bộ |
+| P2-N1 | **RESOLVED** | title route V2 khi bật (OFF vẫn NotFound) |
+| P2-N2 | **MỞ** | `og:image` = artwork Hero (AI-generated, quyền chưa chốt, OQ-22) |
+| P2-N3 | **MỞ (nit)** | `<link rel=preload>` Hero trong `index.html` tĩnh → cảnh báo console ở route khác `/` |
+
+Chi tiết: `planning/P2_SECURITY_RELEASE_READINESS_REPORT.md`.
+
 ## A. Quy trình, công cụ, kiểm thử
 | ID | Mức | Vấn đề | Ghi chú |
 |---|---|---|---|
