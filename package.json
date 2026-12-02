@@ -7,11 +7,13 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "typecheck:tests": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:all": "npm run typecheck && npm run typecheck:tests",
     "preview": "vite preview",
-    "lint": "eslint . --max-warnings=9999",
+    "lint": "eslint . --max-warnings=0",
     "check:oqv2-isolation": "node scripts/check-oqv2-isolation.mjs",
-    "test": "npx --yes tsx --test tests/*.test.ts",
-    "test:e2e": "npx --yes tsx --test --test-concurrency=1 tests/e2e/*.e2e.test.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "tsx --test --test-concurrency=1 tests/e2e/*.e2e.test.ts",
     "build:full": "node scripts/build-full.mjs"
   },
   "dependencies": {
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
@@ -32,6 +35,7 @@
     "globals": "^17.14.0",
     "playwright": "^1.65.1",
     "puppeteer": "^25.18.1",
+    "tsx": "4.23.15",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8.74.0",
     "vite": "^7.2.0"

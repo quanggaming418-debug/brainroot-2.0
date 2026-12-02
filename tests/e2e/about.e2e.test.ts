@@ -552,7 +552,7 @@ describe('motion, keyboard and accessibility', () => {
           await page.waitForTimeout(120);
           const clip = { x: Math.max(0, info.x), y: Math.max(0, info.y), width: Math.max(1, Math.min(info.w, 1400)), height: Math.max(1, info.h) };
           const png = (await page.screenshot({ clip })).toString('base64');
-          await tag.evaluate((t) => t.remove());
+          await tag.evaluate((t) => (t as ChildNode).remove());
           const out = await page.evaluate(
             async ({ png, color }) => {
               const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());

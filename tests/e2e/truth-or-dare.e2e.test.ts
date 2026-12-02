@@ -65,7 +65,9 @@ describe('Truth or Dare play screen', () => {
       test(`40 card×side combinations at ${w}x${h} ${lang}: ratio 7:12, prompt fits at >=14px or the reader takes over`, async () => {
         const { ctx, page, errors } = await openPlay(w, h, lang);
         const rows = await page.evaluate(async (loc) => {
-          const m = await import('/brainroot-2.0/tests/e2e/harness/todFrontHarness.tsx');
+          // Browser-side URL (served by Vite); the cast only restores the module's types for the type-checker.
+          const harnessUrl = '/brainroot-2.0/tests/e2e/harness/todFrontHarness.tsx';
+          const m = (await import(harnessUrl)) as typeof import('./harness/todFrontHarness.tsx');
           const res = [];
           for (const id of m.cardIds) for (const side of ['truth', 'dare'] as const) res.push(await m.measure(id, side, loc));
           return res;
@@ -154,7 +156,8 @@ describe('Truth or Dare play screen', () => {
   test('pixel contrast: dark prompt ink on every printed text slot is >= 4.5:1 (worst pixel, 40 slots)', async () => {
     const { ctx, page } = await openPlay(1440, 900, 'VI');
     const worst = await page.evaluate(async () => {
-      const slots = (await import('/brainroot-2.0/src/features/truthOrDare/truthOrDareCardArt.ts')).CARD_ART_SLOTS;
+      const artUrl = '/brainroot-2.0/src/features/truthOrDare/truthOrDareCardArt.ts';
+      const slots = ((await import(artUrl)) as typeof import('../../src/features/truthOrDare/truthOrDareCardArt.ts')).CARD_ART_SLOTS;
       const lum = (r: number, g: number, b: number) => {
         const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);

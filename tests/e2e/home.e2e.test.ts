@@ -352,7 +352,7 @@ describe('Homepage: Four Gateways and Growth Journey', () => {
               await page.waitForTimeout(120);
               const clip = { x: Math.max(0, info.x), y: Math.max(0, info.y), width: Math.max(1, info.w), height: Math.max(1, info.h) };
               const png = (await page.screenshot({ clip })).toString('base64');
-              await tag.evaluate((t) => t.remove());
+              await tag.evaluate((t) => (t as ChildNode).remove());
               const ratio = await page.evaluate(
                 async ({ png, color }) => {
                   const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
@@ -415,7 +415,7 @@ describe('Homepage: Four Gateways and Growth Journey', () => {
           await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
           await page.waitForTimeout(120);
           const png = (await page.screenshot({ clip: { x: Math.max(0, info.x), y: Math.max(0, info.y), width: Math.max(1, info.w), height: Math.max(1, info.h) } })).toString('base64');
-          await tag.evaluate((t) => t.remove());
+          await tag.evaluate((t) => (t as ChildNode).remove());
           const ratio = await page.evaluate(
             async ({ png, color }) => {
               const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
