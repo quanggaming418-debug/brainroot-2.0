@@ -49,3 +49,8 @@ Repo https://github.com/quanggaming418-debug/brainroot-2.0 (`main`, tag `v2.0.0`
 - PO xác nhận quyền dùng 7 ảnh và cho dùng trang nguồn làm tham chiếu (TD-17/OQ-22 phần ảnh Connect: RESOLVED). Đã bật 7 ảnh thẻ làm asset local `public/assets/green-connect/photos/`; 3 ảnh câu chuyện vẫn là minh họa trung tính (chưa được xác nhận). Fallback khi lỗi tải giữ nguyên.
 - PR #29 merge `83a2482`; tag `v2.0.1`; production FULL deployment `b2df2d16-c252-42f0-b1a2-213734e6778f` (deploy thủ công sau build Git `266942a4` không-FULL, không phục vụ). Rollback: `555438d4-3474-49e2-95b5-161694119464` (v2.0.0).
 - Kiểm thử: 7/7 ảnh trên thẻ và modal, 1440/390, VI/EN, không lỗi console/request, không tràn ngang; build FULL qua CSP; check-p2-build, check-oqv2-isolation --full PASS; E2E chỉ Green Connect 25/25; unit 147/147. Không chạy lại Full E2E.
+
+## Phụ lục — v2.0.2 Green Stories photos (03/12/2026)
+- PO xác nhận quyền dùng 3 ảnh câu chuyện (Phúc Tân/KVC, LCOY 2024/YNet, Green Campus 2023/USTH) và nguồn tham chiếu là bài viết của từng câu chuyện. Bật làm asset local; giờ cả 10 ảnh Green Connect hiển thị thật. Fallback khi lỗi tải giữ nguyên.
+- PR #30 merge `1f09262`; tag `v2.0.2`; production FULL deployment `34697043` (deploy thủ công sau build Git `7ad32ac2` không-FULL, không phục vụ). Rollback: `b2df2d16-c252-42f0-b1a2-213734e6778f` (v2.0.1).
+- Kiểm thử: 10/10 ảnh, 1440/390, VI/EN, không lỗi; build FULL, check-p2-build, isolation FULL PASS; E2E chỉ Green Connect 25/25; production smoke route/headers/Ô ăn quan/chứng nhận PASS. Hai lần chạy Ô ăn quan đầu bị crash trình duyệt do tiến trình Chromium rò rỉ của công cụ kiểm thử; dọn tiến trình rồi chạy lại PASS.

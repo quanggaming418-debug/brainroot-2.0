@@ -505,3 +505,6 @@ PROJECT CLOSED. PR merge `0441323` → `main`; tag `v2.0.0`; production FULL dep
 
 ## v2.0.1 — HOÀN TẤT (03/12/2026)
 Green Connect: 7 ảnh cộng đồng khôi phục (PR #29, `83a2482`, tag `v2.0.1`, production `b2df2d16-c252-42f0-b1a2-213734e6778f`). Merge vào `main` vẫn tự build Git không-FULL: luôn deploy lại FULL ngay sau merge và kiểm bundle.
+
+## v2.0.2 — HOÀN TẤT (03/12/2026)
+3 ảnh Green Stories bật (PR #30, `1f09262`, tag `v2.0.2`, production `34697043`). Cả 10 ảnh Green Connect hiển thị.

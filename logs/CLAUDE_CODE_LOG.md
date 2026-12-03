@@ -196,3 +196,6 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 ## 2026-12-03 — BR-T055 v2.0.1 Green Connect Image Hotfix
 - Bật 7 ảnh cộng đồng (PO xác nhận quyền), asset local, credit/nguồn tham chiếu; sửa 2 test; PR #29 merge `83a2482`; deploy FULL `b2df2d16`; tag `v2.0.1`.
 - Kiểm thử: 7/7 ảnh thẻ+modal, VI/EN, 1440/390, CSP, isolation FULL, E2E Green Connect 25/25, unit 147/147. NOT RUN: Full E2E (theo chỉ đạo).
+
+## 2026-12-03 — BR-T056 v2.0.2 Green Stories photos
+- Bật 3 ảnh câu chuyện (PO xác nhận quyền), sửa test, PR #30 merge `1f09262`, deploy FULL `34697043`, tag `v2.0.2`. Kiểm thử: 10/10 ảnh, VI/EN, 1440/390, isolation FULL, E2E Green Connect 25/25. NOT RUN: Full E2E (theo chỉ đạo).
