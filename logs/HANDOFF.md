@@ -494,3 +494,8 @@
   3. Commit BR-T031 trong worktree lên trên commit BR-T030 và mở PR BR-T031 (xếp chồng sau PR BR-T030, hoặc gộp vào `main` sau khi BR-T030 merge).
   4. Sau merge: smoke test `/about` trên Cloudflare Pages và GitHub Pages thật.
 - **Rủi ro:** sửa thêm About trong checkout gốc trước khi gộp sẽ xung đột với `AboutPage.tsx`/`about.ts` của BR-T031.
+
+## R3 — trạng thái giữa chừng (03/12/2026, Claude Code)
+- PO xác nhận quyền artwork/mascot/logo và công bố FULL 100 thẻ; cho push + Preview. Đã push `release/final-candidate` @ `282f0a7` (không merge/PR/deploy production).
+- Preview FULL (build thủ công từ `282f0a7`, `CF_PAGES=1`, 404.html đã xóa): https://4887d6d1.brainroot-55i.pages.dev (alias `release-final-candidate.brainroot-55i.pages.dev`). Header/CSP/immutable JS+CSS (splat giữa đường dẫn hoạt động)/font 7 ngày, robots/sitemap/canonical, deep-link 200, route desktop+mobile/tablet, ToD, Ô ăn quan trọn ván, chứng nhận PNG/PDF: PASS. Lưu ý: bản đầu deploy nhầm còn `404.html` → deep-link 404; đã sửa và deploy lại (phải luôn xóa `404.html` khi deploy Cloudflare thủ công, hoặc dùng `npm run build:full`).
+- Chờ PO cấp phép PR → merge `main` → build FULL từ commit merge → deploy production. Rollback: `702ff636-905f-4248-8259-92764ebf186a` (còn tồn tại).
