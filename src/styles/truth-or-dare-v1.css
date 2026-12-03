@@ -9,8 +9,10 @@
   min-height: calc(100svh - 140px);
 }
 
+/* P-3 (BR-T051): cùng chiều cao tối thiểu với .tod-tabletop có hiệu lực (truth-or-dare-final.css: max(560px, 100svh)) để khi
+   Suspense thay fallback bằng bàn chơi thì footer không bị đẩy xuống (CLS đo được 0,058 với 70svh). */
 .tod-loading-shell {
-  min-height: 70svh;
+  min-height: max(560px, 100svh);
   display: grid;
   place-items: center;
   background: #f8f3e9;
@@ -1079,7 +1081,7 @@
 .tod-wheel-stage {
   position: relative;
   z-index: 1;
-  width: min(290px, 72vw);
+  width: min(340px, 72vw);
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
@@ -1459,17 +1461,48 @@
 }
 
 .tod-bot-fab {
-  width: 68px;
-  height: 68px;
+  position: relative;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  border: 2.5px solid #fffaf0;
-  background: linear-gradient(155deg, #fff8ec 0%, #f9e2cf 100%);
-  box-shadow: 0 12px 28px rgba(38, 59, 49, 0.22);
-  padding: 5px;
+  /* Sage-green face with a forest ring: the orange mascot pops and it never blends into the beige tabletop. */
+  border: 3px solid #fffdf8;
+  background: radial-gradient(circle at 50% 30%, #a9cdb5 0%, #5c9474 100%);
+  box-shadow: 0 0 0 3px #2f5b43, 0 14px 30px rgba(38, 59, 49, 0.38);
+  padding: 7px;
   cursor: pointer;
   display: grid;
   place-items: center;
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft pulse ring to draw the eye; removed for reduced motion. */
+.tod-bot-fab::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid rgba(74, 132, 96, 0.7);
+  animation: tod-bot-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tod-bot-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Study prop from the About kit: the helper is the one who knows the answers. */
+.tod-bot-fab .tod-bot-fab__prop {
+  position: absolute;
+  right: -16px;
+  bottom: -6px;
+  width: 34px;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 2px 3px rgba(38, 59, 49, 0.35));
+  pointer-events: none;
 }
 
 .tod-bot-fab:hover {
@@ -1480,6 +1513,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: scaleX(-1); /* Brainie faces left, towards the tabletop */
 }
 
 .tod-bot-popover {
@@ -1858,6 +1892,8 @@
 
 /* ── Accessibility: Reduced Motion ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .tod-bot-fab::before { animation: none; display: none; }
+
   .tod-arrival__mascot img,
   .tod-shuffle__card,
   .tod-shuffle__leaf,
@@ -2026,3 +2062,160 @@
     font-size: 20px;
   }
 }
+
+/* ==========================================================================
+   Desktop polish — the game fits one screen, and the card scales as one piece.
+   The card height follows the viewport (440–600px); its text, mascot and padding are sized in container units
+   (cqw) of the card face, so a 1280x720 card and a 1920x1080 card keep the same proportions and the longest
+   verbatim prompt still fits. Earlier rules above stay as the fallback for browsers without container units.
+   ========================================================================== */
+.tod-tabletop {
+  --tod-card-h: clamp(420px, calc(100svh - 380px), 600px);
+  min-height: clamp(640px, calc(100svh - 150px), 900px);
+}
+
+.tod-tabletop:not([data-phase='arrival']) .tod-tabletop__vine {
+  opacity: 0.5;
+}
+
+.tod-card-arena {
+  min-height: calc(var(--tod-card-h) + 12px);
+}
+
+.tod-stage-shell {
+  padding-bottom: 28px;
+}
+
+.tod-flip-perspective {
+  width: calc(var(--tod-card-h) * 420 / 640);
+}
+
+.tod-back-deck-anchor,
+.tod-back-deck-stack {
+  width: calc(var(--tod-card-h) * 420 / 640 - 4px);
+  height: calc(var(--tod-card-h) - 6px);
+}
+
+.tod-card-face {
+  container-type: inline-size;
+}
+
+.tod-card-front__content {
+  padding: 8.6cqw 10.4cqw 7.4cqw;
+  gap: 2.2cqw;
+}
+
+.tod-card-front__badge {
+  font-size: max(11px, 3.5cqw);
+  padding: 1.5cqw 3.4cqw;
+  white-space: nowrap;
+}
+
+.tod-card-front__id {
+  font-size: max(12px, 3.8cqw);
+  white-space: nowrap;
+}
+
+.tod-card-front__mascot img {
+  width: 21cqw;
+  height: 21cqw;
+}
+
+.tod-card-front__prompt-box {
+  padding: 3.6cqw 4cqw;
+  border-radius: 5cqw;
+}
+
+.tod-card-front__prompt {
+  font-size: max(15px, 5.3cqw);
+  line-height: 1.45;
+}
+
+.tod-card-front__prompt--long {
+  font-size: max(13px, 4.3cqw);
+  line-height: 1.4;
+}
+
+.tod-card-front__proof {
+  font-size: max(12px, 3.7cqw);
+}
+
+.tod-card-front__theme {
+  font-size: max(12px, 3.7cqw);
+  padding: 1cqw 3.4cqw;
+}
+
+.tod-card-front__sealed {
+  font-size: max(11.5px, 3.4cqw);
+}
+
+/* Arrival: the Play button no longer touches the deck. */
+.tod-arrival__center .tod-btn--play {
+  margin-top: 14px;
+}
+
+/* Choose a side: larger, calmer targets. */
+.tod-stage-center {
+  gap: 22px;
+}
+
+.tod-choice-grid {
+  max-width: 660px;
+  gap: 24px;
+}
+
+.tod-choice-card {
+  padding: 26px 20px 24px;
+}
+
+.tod-choice-card__art img {
+  width: clamp(130px, 12vw, 168px);
+}
+
+.tod-choice-card__mascot {
+  font-size: 13.5px;
+}
+
+.tod-choice-card__label {
+  font-size: 27px;
+}
+
+.tod-choice-card:focus-visible,
+.tod-btn:focus-visible {
+  outline: 3px solid #174e42;
+  outline-offset: 4px;
+}
+
+.tod-card-front__prompt--short {
+  font-size: max(17px, 6.4cqw);
+  line-height: 1.38;
+}
+
+/* Both mascots sit in the same box, so "Brainie / Truth" and "Rootie / Dare" line up. */
+.tod-choice-card__art {
+  height: clamp(130px, 12vw, 168px);
+  display: grid;
+  place-items: center;
+}
+
+.tod-choice-card__art img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+
+/* Original card back (PDF design source) */
+.tod-card-face--back { padding: 0; background: #cfe3d6; }
+.tod-card-back__art,
+.tod-mini-card__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+.tod-mini-card--top,
+.tod-shuffle__card { overflow: hidden; }

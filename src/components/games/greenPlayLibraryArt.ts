@@ -11,27 +11,21 @@ import { publicUrl } from '../../utils/publicUrl';
 
 const ASSET_ROOT = '/assets/green-play/br-t047' as const;
 
-export const GREEN_PLAY_LAYERS = {
-  sky: publicUrl(`${ASSET_ROOT}/background/sky-distant.svg`),
-  garden: publicUrl(`${ASSET_ROOT}/midground/garden.svg`),
-  foliageLeft: publicUrl(`${ASSET_ROOT}/foreground/foliage-left.svg`),
-  foliageRight: publicUrl(`${ASSET_ROOT}/foreground/foliage-right.svg`),
-  leaf: publicUrl(`${ASSET_ROOT}/decorations/leaf.svg`),
-  sparkle: publicUrl(`${ASSET_ROOT}/decorations/sparkle.svg`),
-} as const;
+/** BR-T048: dedicated Green Play community-garden landscape (1600x900). */
+export const GREEN_PLAY_BACKGROUND = publicUrl('/assets/green-play/br-t048/background/green-play-community-garden.webp');
 
 export const GREEN_PLAY_MASCOTS = {
   brainie: {
     peeking: publicUrl(`${ASSET_ROOT}/mascots/brainie-peeking.webp`),
-    winking: publicUrl(`${ASSET_ROOT}/mascots/brainie-winking.webp`),
+    standing: publicUrl(`${ASSET_ROOT}/mascots/brainie-greeting.webp`),
   },
   rootie: {
     peeking: publicUrl(`${ASSET_ROOT}/mascots/rootie-peeking.webp`),
-    winking: publicUrl(`${ASSET_ROOT}/mascots/rootie-winking.webp`),
+    standing: publicUrl(`${ASSET_ROOT}/mascots/rootie-greeting.webp`),
   },
 } as const;
 
-export const TRUTH_OR_DARE_ART = publicUrl(`${ASSET_ROOT}/game-thumbnails/truth-or-dare.webp`);
+export const TRUTH_OR_DARE_ART = publicUrl('/assets/green-play/br-t048/games/truth-or-dare.webp');
 
 declare const __OQV2_MODE__: 'off' | 'demo' | 'full' | 'dev' | undefined;
 

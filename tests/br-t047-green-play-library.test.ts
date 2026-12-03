@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  OAN_QUAN_DETAIL_ROUTE,
+  OAN_QUAN_FALLBACK_ROUTE,
   OAN_QUAN_PLAY_ROUTE,
   TRUTH_OR_DARE_PLAY_ROUTE,
   getGreenPlayLibraryCards,
@@ -33,7 +33,7 @@ test('BR-T047 Truth or Dare CTA goes straight to the play route in every mode', 
 
 test('BR-T047 Ô ăn quan V2 links to /play only when the V2 flag is on; OFF falls back to the detail route', () => {
   const off = getGreenPlayLibraryCards('vi', 'off')[1];
-  assert.equal(off.cta.to, OAN_QUAN_DETAIL_ROUTE);
+  assert.equal(off.cta.to, OAN_QUAN_FALLBACK_ROUTE);
   assert.equal(off.cta.label, 'Khám phá trò chơi');
   assert.equal(off.edition, null);
   assert.equal(off.artwork, 'neutral');
@@ -79,19 +79,15 @@ test('BR-T047 VI/EN copy is complete and each CTA has its own accessible name', 
 
 test('BR-T047 runtime assets match the approved DesignKit manifest (SHA-256)', () => {
   const expected: Record<string, string> = {
-    'public/assets/green-play/br-t047/background/sky-distant.svg': '08bb2a72a9032ea25f741fd4e14c5b01be3d655159525f5d7f01650f6bb548b6',
-    'public/assets/green-play/br-t047/midground/garden.svg': 'df51bbd7b0617ef06de611254bf4f425d117146c189fd9023b74d9126728a1f5',
-    'public/assets/green-play/br-t047/foreground/foliage-left.svg': '5e543f03a5309e030014fea10080d4d44558c92a3c2af8416346d57f01cde953',
-    'public/assets/green-play/br-t047/foreground/foliage-right.svg': 'fed94935bac48f2974c82377b4cd988dfb961b72b20e8f24e381e430bfe08174',
-    'public/assets/green-play/br-t047/decorations/leaf.svg': 'fb14e92b12e8049c5e4ce8c83e6667189f8b1dce9ce8c784691515395bc694b3',
-    'public/assets/green-play/br-t047/decorations/sparkle.svg': 'ec086efa2d2e407f3faf43e19086130e6b145a653079e1388f98c158762d2f32',
-    'public/assets/green-play/br-t047/game-thumbnails/truth-or-dare.webp': '102c6e4bbf26bcb0cc0f0e112360d5ad4d1f05702aa9221fb92bfef4b1fe4288',
+    // Updated for the Truth or Dare Final redesign: the cream mock card was replaced by the original card back (was f59d0d29…).
+    'public/assets/green-play/br-t048/games/truth-or-dare.webp': 'de73f9ed9529af8179b9fab7faa6f59bc574656311cb24e85bf44e7d8365c80c',
+    'public/assets/green-play/br-t048/background/green-play-community-garden.webp': '895b4c9fcea783bbc5ed3938b72f809d3522c77723c89d689a9a35a5668c65fc',
     'public/assets/green-play/br-t047/mascots/brainie-peeking.webp': '75fbd66bc3a4fff4499941e041f651bb87725c4801ec249b009c9ce6243800ab',
-    'public/assets/green-play/br-t047/mascots/brainie-winking.webp': '7369097ab2e5ea48dc94188bf39ad1d06dd42e5a87489e8c27d08fa4c5bd3c97',
+    'public/assets/green-play/br-t047/mascots/brainie-greeting.webp': '9aa5b4a74ccca8c9ad096e9f7bb4cc6113b640abc00168b07c83c8904bd11b7a',
     'public/assets/green-play/br-t047/mascots/rootie-peeking.webp': '5fd5eea0f4f3c2517491b6c1c43b8f1b1e5c1e32f838aff20f54bb0403c21452',
-    'public/assets/green-play/br-t047/mascots/rootie-winking.webp': 'b9c2669166149553d30fea44d0448726851ea54879da44384190867a90e954d3',
+    'public/assets/green-play/br-t047/mascots/rootie-greeting.webp': 'a3bc17c481e8a16432db86a6b31d62e40efc48bc0f39de2a7a6bd2a2c99882a7',
     // Gated V2 board artwork lives in src/ so OFF builds never emit it.
-    'src/assets/green-play-library/o-an-quan-board.webp': '32474500af97a9d20362a8685c05b35ce574acd17d3486593e5ea4ccfbb4c150',
+    'src/assets/green-play-library/o-an-quan-board.webp': '8f0d02da28803951aefc926a9eeeebb62c7f1071d733c71e9cd334bb174853b6',
   };
   for (const [path, sha] of Object.entries(expected)) {
     assert.ok(existsSync(path), path);

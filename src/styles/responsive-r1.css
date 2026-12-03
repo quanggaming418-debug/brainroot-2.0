@@ -1,0 +1,51 @@
+/* ==========================================================================
+   R1 (Responsive, 02/12/2026) — shared touch-target rules for tablet + mobile (<= 1023px).
+   Visual size is unchanged; the hit area grows to >= 44px with an invisible ::after, so the accepted desktop design
+   and the compact header/breadcrumb pills keep their look. Page-specific responsive rules live in each page's CSS.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .breadcrumbs__link,
+  .lang-switch__btn,
+  .gl-fact__source,
+  .gc-story__link {
+    position: relative;
+  }
+
+  .breadcrumbs__link::after,
+  .lang-switch__btn::after,
+  .gl-fact__source::after,
+  .gc-story__link::after {
+    content: '';
+    position: absolute;
+    inset: -11px -4px;
+  }
+
+  .lang-switch__btn::after {
+    inset: -8px 0;
+  }
+}
+
+/* Hero pages: the breadcrumb pill sits at top: 92px, so on narrow screens the copy starts below it. */
+@media (max-width: 767px) {
+  .gl-hero { padding-top: 152px; padding-bottom: 44px; }
+  .gl-hero__title { font-size: clamp(38px, 11vw, 52px); }
+
+  .gq-hero { height: auto; min-height: 480px; padding-bottom: 36px; }
+  .gq-hero__copy { padding: 152px 20px 0; }
+  .gq-hero__title { font-size: clamp(38px, 11vw, 54px); }
+
+  .about-world .aw-opening { align-items: start; min-height: max(640px, 100svh); }
+  .about-world .aw-opening__inner { padding: 150px 0 260px; }
+  .about-world .aw-opening__copy { max-width: 100%; }
+  .about-world .aw-opening__title { font-size: clamp(38px, 11vw, 52px); }
+  .about-world .aw-opening__subtitle { font-size: 20px; }
+  .about-world .aw-opening__lede { font-size: 16px; }
+  .about-world .aw-opening__veil { background: linear-gradient(180deg, rgba(255, 246, 221, 0.9) 0%, rgba(255, 246, 221, 0.78) 55%, rgba(255, 246, 221, 0.2) 100%); }
+  .about-world .aw-opening__pair { left: 0; right: 0; margin: 0 auto; bottom: 6%; width: min(240px, 64vw); }
+  .about-world .aw-ending { min-height: 0; }
+  .about-world .aw-ending__veil { background: linear-gradient(180deg, rgba(255, 245, 220, 0.95) 0%, rgba(255, 245, 220, 0.92) 70%, rgba(255, 245, 220, 0.6) 100%); }
+  .about-world .aw-ending__copy { padding: 48px 0 230px; }
+  .about-world .aw-ending__pair { left: 0; right: 0; margin: 0 auto; bottom: 24px; width: min(220px, 60vw); }
+  .about-world .aw-prop--pencil { display: none; }
+}
+

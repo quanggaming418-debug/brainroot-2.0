@@ -53,7 +53,7 @@ Cloudflare Preview vẫn build từ các nhánh ngoài `main`, mặc định OFF
 
 - Pages project `brainroot` giữ Git integration và URL [brainroot-55i.pages.dev](https://brainroot-55i.pages.dev/). Production branch `main`, automatic production deployments **tắt**, automatic preview deployments **mọi nhánh ngoài production**. Pages vẫn báo check cho các preview PR.
 - Build command của preview giữ nguyên, output `dist`. `CF_PAGES=1` đặt base `/`; build command xử lý `dist/404.html`. npm và `package-lock.json` là nguồn dependency, không thêm lại `bun.lock`.
-- **Production:** Cloudflare production FULL `702ff636-905f-4248-8259-92764ebf186a`, build từ `main` `64d750ebc7eb95ff2d30be4145217f069ae6453a` (PR #26, gỡ nhãn bản thảo Learn). Rollback về FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a` (BR-T047), rồi `10feaa4b-e3a9-46e6-bf9c-452958c9430e`. Automatic production deployments tắt; preview Git tiếp tục. Desktop-only là mặc định. Chỉ đặt `VITE_LAYOUT_MODE=responsive` khi Product Owner yêu cầu.
+- **Production:** Cloudflare production FULL `702ff636-905f-4248-8259-92764ebf186a`, build từ `main` `64d750ebc7eb95ff2d30be4145217f069ae6453a` (PR #26, gỡ nhãn bản thảo Learn). Rollback về FULL `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a` (BR-T047), rồi `10feaa4b-e3a9-46e6-bf9c-452958c9430e`. Automatic production deployments tắt; preview Git tiếp tục. **Từ R1 (03/12/2026) mặc định là Responsive**; `VITE_LAYOUT_MODE=desktop` bật lại Desktop-only. Bản FULL mới phải build lại từ commit phát hành (không dùng `dist-full/` cũ, vốn là Desktop-only).
 - Worker phụ `brainroot-2-0` chỉ phục vụ bản tĩnh trên hostname Worker riêng. Đã ngắt kết nối Git ở chính Worker để dừng build dư thừa, giữ Worker và deployment đã có.
 
 ### 6.1 Quy trình phát hành FULL
@@ -72,6 +72,24 @@ npx wrangler pages deploy dist-full --project-name brainroot --branch main
 3. Xác nhận deployment thành công và là production hiện hành của project. Kiểm tra URL chính, CTA ở trang chủ, thư viện và trang chi tiết, nhãn bộ 100 thẻ, đổi VI/EN, tải lại deep-link, hoàn thành một ván và quay về trang chủ. Dùng `/?preview=oanquan3d` để mở prototype rollback.
 4. Nếu cần rollback, chọn deployment trước đó trong Pages → Deployments → Rollback. Giữ automatic production deployments tắt khi rollback thủ công để Git không tự ghi đè production.
 5. Preview Git tiếp tục theo Branch control của project. Chỉ upload FULL lên các URL thuộc phạm vi được duyệt.
+
+### 6.2 Header bảo mật, CSP và SEO kỹ thuật (P-2 / BR-T050)
+
+Mọi bản build (`vite build`, kể cả `npm run build:full`) tự phát thêm vào thư mục output các tệp sau, nên `wrangler pages deploy dist-full` và build Git của Cloudflare đều mang theo chúng:
+
+- `_headers` (sinh bởi `scripts/security-headers.ts`): CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, `Cross-Origin-Opener-Policy`; `X-Robots-Tag: noindex` cho `/screenshots-16-9/*`; R2 (OQ-28a): `Cache-Control: public, max-age=31536000, immutable` chỉ cho `/assets/*.js` và `/assets/*.css` (tệp có băm nội dung; chưa kiểm cú pháp trên Cloudflare Preview). CSP không có `unsafe-eval`, không `unsafe-inline`, không ký tự đại diện; khối `<style>` nội tuyến của chế độ desktop-only được cho phép bằng **băm sha256** tính từ chính nội dung được chèn. Không còn nguồn ngoài nào (từ P-3 phông Be Vietnam Pro được tự host tại `/assets/fonts/be-vietnam-pro/`, giấy phép SIL OFL 1.1 kèm theo; `fonts.googleapis.com` và `fonts.gstatic.com` đã được gỡ khỏi CSP).
+- `robots.txt` (luôn có; chặn `/screenshots*`) và `sitemap.xml` (chỉ khi biết origin: `CF_PAGES=1` dùng `https://brainroot-55i.pages.dev`, hoặc `VITE_SITE_URL=https://…`). Sitemap theo chế độ build: OFF = 7 route; DEMO/FULL thêm `/games/o-an-quan-xanh/play`.
+- `og:image`/`twitter:*` tuyệt đối trong `index.html` (cùng điều kiện origin). Canonical, `og:url`, `og:title` và `robots` theo route được đặt **ở trình duyệt sau khi JS chạy** (không có SSR).
+
+Kiểm tra sau build (chỉ đọc):
+
+```powershell
+node scripts/check-p2-build.mjs dist --mode off --expect-origin https://brainroot-55i.pages.dev
+node scripts/audit-dist-contents.mjs dist
+node scripts/serve-dist-headers.mjs dist 4180   # máy chủ cục bộ mô phỏng _headers + SPA fallback (KHÔNG thay thế kiểm tra trên Cloudflare)
+```
+
+**Chưa kiểm chứng trên hosting thật.** Trước khi gộp vào `main`, mở URL Cloudflare Preview của nhánh và xác nhận bằng DevTools/`curl -I`: header có mặt trên `/` và trên một đường dẫn sâu (ví dụ `/quest`), không có vi phạm CSP ở console trên mọi route, phông Google Fonts vẫn tải, chứng nhận Quest tải PNG/PDF được. Sau khi đổi origin hoặc thêm dịch vụ ngoài phải cập nhật `scripts/security-headers.ts` rồi build lại.
 
 ## 7. Trước khi push (rà soát PR đơn nhất)
 Xem `planning/PROJECT_STATE.md` và nội dung PR dự thảo do BR-T042 chuẩn bị. Quyền công bố art V3 trên repo công khai và website cho Hackathon đã được Product Owner xác nhận (24/11/2026, `OQ-20`), nguồn gốc ghi ở `docs/oanquan-v2/ASSET_AUDIT_DRAFT.md` §5; không bao gồm quyền thương mại hay cấp phép lại. Còn lại: khai báo AI nếu BTC yêu cầu (`docs/HACKATHON_COMPLIANCE.md`).

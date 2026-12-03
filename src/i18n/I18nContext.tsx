@@ -94,9 +94,8 @@ export function I18nProvider({ children }: I18nProviderProps) {
     if (metaDesc) {
       metaDesc.setAttribute('content', desc);
     }
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute('content', desc);
+    for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', desc);
     }
   }, [locale]);
 

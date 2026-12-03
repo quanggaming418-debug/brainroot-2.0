@@ -1,2 +1,19 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# P-1 (TA-17): byte-exact assets. Tests assert SHA-256 of these files, so a Windows checkout
+# (core.autocrlf=true / core.eol=native) must never turn them into CRLF.
+*.svg  text eol=lf
+*.json text eol=lf
+
+# Binary assets: never converted, never diffed as text.
+*.webp binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.avif binary
+*.ico  binary
+*.woff2 binary
+*.pdf  binary
+*.zip  binary

@@ -1,0 +1,480 @@
+/* ==========================================================================
+   /about — "A World That Grows": five scenes.
+   01 where it all begins (dawn valley) · 02 the transformation (3-state stage) · 03 the Brainroot world (diorama map)
+   04 inside the workshop (wood table, two paper sheets) · 05 growing together (sunset valley)
+   Everything is scoped to .about-world (one exception: the brand pill over the hero, below). Shared header/footer are untouched.
+   Motion: transform/opacity/left/top transitions only, on separate layers; prefers-reduced-motion turns them into still states.
+   No sticky or scroll-driven layout, no scroll-jacking.
+   ========================================================================== */
+
+.about-world {
+  --aw-ink: #20382d;
+  --aw-ink-2: #34493d;
+  --aw-forest: #28523b;
+  --aw-paper: #f6f0e2;
+  --aw-sun: #efc498;
+  --aw-terracotta: #8f4d2c;
+  --aw-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --aw-width: min(1200px, calc(100% - 80px)); /* the same 1200px container the other hero pages use, so the breadcrumb and the copy share a left edge */
+  color: var(--aw-ink);
+  background: var(--aw-paper);
+}
+
+/* The brand pill stays legible over the hero panorama (same treatment as the other overlay-header pages). */
+.app-shell:has(.about-world) .brand {
+  padding: 2px 14px 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 244, 0.86);
+  box-shadow: 0 2px 12px rgba(38, 59, 49, 0.14);
+  text-shadow: none;
+}
+
+.about-world :where(a, button):focus-visible {
+  outline: 3px solid #db9e48;
+  outline-offset: 4px;
+}
+
+.about-world h1,
+.about-world h2,
+.about-world h3,
+.about-world p {
+  margin: 0;
+}
+.about-world h1,
+.about-world h2 { text-wrap: balance; }
+
+.about-world .aw-scene { position: relative; isolation: isolate; overflow: hidden; }
+.about-world .aw-shell { width: var(--aw-width); margin: 0 auto; }
+
+.about-world .aw-eyebrow {
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aw-terracotta);
+}
+.about-world .aw-eyebrow--forest { color: var(--aw-forest); }
+.about-world .aw-eyebrow--light { color: var(--aw-sun); }
+
+.about-world .aw-h2 {
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---- the two original mascots (opening and ending): a pair, never cropped or redrawn ---- */
+.about-world .aw-pair {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.about-world .aw-pair img {
+  width: 50%;
+  height: auto;
+  filter: drop-shadow(0 9px 6px rgba(32, 56, 45, 0.33));
+}
+
+/* ==== 01 · opening ====================================================== */
+.about-world .aw-opening {
+  min-height: max(560px, 100svh); /* the opening fills the first screen; scene 02 starts below the fold */
+  display: grid;
+  align-items: center;
+  background: #f3e7c0;
+}
+.about-world .aw-opening__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% center;
+}
+.about-world .aw-opening__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 246, 221, 0.93) 0%, rgba(255, 246, 221, 0.74) 28%, rgba(255, 246, 221, 0.32) 46%, transparent 68%);
+}
+.about-world .aw-opening__inner { padding: 112px 0 40px; }
+.about-world .aw-opening__copy { max-width: min(560px, 48vw); }
+/* The breadcrumb pill is styled in hero-crumbs.css, shared by all hero pages. */
+.about-world .aw-opening .aw-eyebrow { color: #5e2c15; } /* darker than the default terracotta: it sits over the photograph */
+.about-world .aw-opening__title {
+  font-size: clamp(46px, 5vw, 74px);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.about-world .aw-opening__subtitle { font-size: 24px; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+.about-world .aw-opening__lede { max-width: 520px; font-size: 17px; line-height: 1.7; color: var(--aw-ink-2); }
+.about-world .aw-opening__pair { right: 12%; bottom: 9%; width: clamp(220px, 23vw, 460px); }
+
+/* ==== 02 · the transformation ========================================== */
+.about-world .aw-transform {
+  background: radial-gradient(ellipse at 74% 49%, #41604a 0%, #263e31 39%, #20382d 76%);
+  color: var(--aw-paper);
+  padding: clamp(55px, 6vw, 96px) 0;
+  min-height: max(620px, 100svh); /* one full screen, content centred */
+  display: grid;
+  align-items: center;
+}
+.about-world .aw-transform .aw-eyebrow { color: var(--aw-sun); }
+.about-world .aw-transform .aw-h2 { font-size: clamp(34px, 3.6vw, 54px); }
+.about-world .aw-transform__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 68px);
+}
+
+.about-world .aw-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; }
+.about-world .aw-steps__btn {
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 1px solid #a0b5a1;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--aw-paper);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.about-world .aw-steps__btn:hover { border-color: var(--aw-paper); }
+.about-world .aw-steps__btn[aria-pressed='true'] { background: var(--aw-paper); border-color: var(--aw-paper); color: var(--aw-ink); }
+.about-world .aw-steps__copy { min-height: 170px; }
+.about-world .aw-steps__copy h3 { font-size: 26px; line-height: 1.3; font-weight: 800; margin-bottom: 12px; }
+.about-world .aw-steps__copy p { max-width: 500px; font-size: 18px; line-height: 1.7; color: #e3ddc9; }
+
+/* One persistent stage: six independent tiles, the open journal, the roots, the sprout and a glow. */
+.about-world .aw-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  justify-self: center;
+  aspect-ratio: 1.24;
+}
+.about-world .aw-stage > img,
+.about-world .aw-stage > svg { position: absolute; display: block; pointer-events: none; user-select: none; }
+.about-world .aw-stage__glow {
+  position: absolute;
+  inset: 8%;
+  background: radial-gradient(ellipse, rgba(245, 213, 114, 0.36), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.about-world .aw-stage__ring {
+  position: absolute;
+  inset: 12% 8%;
+  border: 1px solid rgba(219, 213, 164, 0.11);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  opacity: 0.7;
+  transition: opacity 0.8s;
+}
+.about-world .aw-stage[data-step='2'] .aw-stage__glow { opacity: 1; }
+.about-world .aw-stage[data-step='2'] .aw-stage__ring { opacity: 0.2; }
+
+.about-world .aw-media {
+  z-index: 3;
+  left: var(--x);
+  top: var(--y);
+  width: 31%;
+  height: auto;
+  transform: rotate(var(--r));
+  filter: drop-shadow(0 9px 10px rgba(20, 38, 27, 0.33));
+  transition: left 0.85s var(--aw-ease), top 0.85s var(--aw-ease), width 0.85s var(--aw-ease), opacity 0.65s, transform 0.85s var(--aw-ease);
+}
+.about-world .aw-media--1 { --x: 5%; --y: 11%; --r: -11deg; --dx: 4px; --dy: -7px; }
+.about-world .aw-media--2 { --x: 37%; --y: 4%; --r: 8deg; --dx: -3px; --dy: 6px; }
+.about-world .aw-media--3 { --x: 68%; --y: 15%; --r: -7deg; --dx: 3px; --dy: -6px; }
+.about-world .aw-media--4 { --x: 2%; --y: 51%; --r: 9deg; --dx: -4px; --dy: 6px; }
+.about-world .aw-media--5 { --x: 35%; --y: 57%; --r: -6deg; --dx: 3px; --dy: 7px; }
+.about-world .aw-media--6 { --x: 67%; --y: 52%; --r: 12deg; --dx: -3px; --dy: -7px; }
+
+/* State 0 · scroll: the tiles float around the stage, unrelated to each other (a gentle drift, off for reduced motion). */
+.about-world .aw-stage[data-step='0'] .aw-media { animation: aw-drift 5.6s ease-in-out infinite alternate; }
+.about-world .aw-stage[data-step='0'] .aw-media--2 { animation-delay: -1.4s; }
+.about-world .aw-stage[data-step='0'] .aw-media--3 { animation-delay: -2.8s; }
+.about-world .aw-stage[data-step='0'] .aw-media--4 { animation-delay: -4.2s; }
+.about-world .aw-stage[data-step='0'] .aw-media--5 { animation-delay: -0.7s; }
+.about-world .aw-stage[data-step='0'] .aw-media--6 { animation-delay: -3.5s; }
+@keyframes aw-drift {
+  from { translate: 0 0; }
+  to { translate: var(--dx) var(--dy); }
+}
+
+/* States 1 and 2: five tiles shrink into the journal; the second one is kept. */
+.about-world .aw-stage:not([data-step='0']) .aw-media:not(.aw-media--kept) {
+  left: 41%;
+  top: 47%;
+  opacity: 0;
+  transform: scale(0.22) rotate(0deg);
+}
+/* The kept tile settles onto the photo already pasted on the right page, then gives way to it. */
+.about-world .aw-stage[data-step='1'] .aw-media--kept {
+  left: 57.8%;
+  top: 58%;
+  width: 18%;
+  transform: rotate(-8deg);
+}
+.about-world .aw-stage[data-step='2'] .aw-media--kept {
+  left: 57.8%;
+  top: 58%;
+  width: 18%;
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.92);
+}
+
+.about-world .aw-book {
+  z-index: 2;
+  left: 50%;
+  bottom: 17%;
+  width: 66%;
+  max-width: 410px; /* the journal's native width: never upscaled */
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, 30px) scale(0.85);
+  filter: drop-shadow(0 15px 14px rgba(17, 35, 25, 0.4));
+  transition: opacity 0.65s, transform 0.85s var(--aw-ease);
+}
+.about-world .aw-stage:not([data-step='0']) .aw-book { opacity: 1; transform: translateX(-50%); }
+
+.about-world .aw-roots {
+  z-index: 3;
+  left: 50%;
+  top: 63%;
+  width: 28%;
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.about-world .aw-roots path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  transition: stroke-dashoffset 0.9s ease-out;
+}
+.about-world .aw-stage[data-step='2'] .aw-roots path { stroke-dashoffset: 0; }
+.about-world .aw-roots__g--1 path { transition-delay: 0.18s; }
+.about-world .aw-roots__g--2 path { transition-delay: 0.6s; }
+.about-world .aw-roots__g--3 path { transition-delay: 0.95s; }
+.about-world .aw-stage:not([data-step='2']) .aw-roots path { transition-delay: 0s; transition-duration: 0.35s; }
+
+.about-world .aw-sprout {
+  z-index: 4;
+  left: 50%;
+  bottom: 37%;
+  width: 32%;
+  height: auto;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.1);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 13px rgba(232, 206, 101, 0.4));
+  transition: opacity 0.65s, transform 0.85s var(--aw-ease);
+}
+.about-world .aw-stage[data-step='2'] .aw-sprout { opacity: 1; transform: translateX(-50%) scale(1); transition-delay: 0.18s; }
+
+/* ==== 03 · the world (diorama map) ====================================== */
+/* Same grammar as scene 02: copy on the left edge of the shared container, the picture on the right; one screen high. */
+.about-world .aw-world {
+  background: radial-gradient(ellipse at 50% 44%, #e1e9cd 0%, #f5f1df 70%);
+  padding: clamp(55px, 6vw, 96px) 0;
+  min-height: max(620px, 100svh);
+  display: grid;
+  align-items: center;
+}
+.about-world .aw-world__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+.about-world .aw-world__lede { margin-top: 16px; max-width: 400px; font-size: 17px; line-height: 1.65; color: var(--aw-ink-2); }
+
+.about-world .aw-map {
+  position: relative;
+  width: min(100%, 1120px);
+  justify-self: center;
+  aspect-ratio: 1672 / 941;
+  border: 1px solid #a6b993;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(38, 59, 38, 0.19);
+}
+.about-world .aw-map__img { display: block; width: 100%; height: 100%; border-radius: 17px; }
+.about-world .aw-map__nav ul { list-style: none; margin: 0; padding: 0; }
+.about-world .aw-map__nav li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+}
+.about-world .aw-pin {
+  display: block;
+  min-width: 128px;
+  padding: 8px 13px 9px;
+  border: 2px solid #9e7844;
+  border-radius: 12px;
+  background: rgba(255, 247, 223, 0.94);
+  color: var(--aw-forest);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 0 rgba(126, 96, 62, 0.6), 0 7px 20px rgba(32, 56, 45, 0.27);
+  transition: transform 0.2s, background 0.2s;
+}
+.about-world .aw-pin strong { display: block; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.25; font-weight: 800; }
+.about-world .aw-pin span { display: block; white-space: nowrap; margin-top: 2px; font-size: 12px; line-height: 1.3; font-weight: 500; color: #5a432a; }
+.about-world .aw-pin:hover,
+.about-world .aw-pin:focus-visible { transform: translateY(-6px); background: #e9f2cb; }
+
+.about-world .aw-method {
+  margin: 30px 0 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+  border-left: 2px solid #a7b299;
+}
+.about-world .aw-method li + li { margin-top: 16px; }
+.about-world .aw-method b { display: block; font-size: 18px; color: var(--aw-forest); }
+.about-world .aw-method p { margin-top: 3px; font-size: 15px; line-height: 1.55; color: var(--aw-ink-2); }
+
+/* ==== 04 · the workshop ================================================= */
+.about-world .aw-workshop {
+  background: linear-gradient(rgba(48, 33, 22, 0.47), rgba(48, 33, 22, 0.21)), var(--aw-wood) center / cover, #b98f63;
+  padding: 120px 0 96px;
+}
+.about-world .aw-h2--light { color: #fff9e9; text-shadow: 0 2px 5px rgba(67, 43, 32, 0.8); max-width: 850px; }
+.about-world .aw-desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch; /* equal sheets even when a product image is absent (OFF build) */
+  gap: 7%;
+  padding: 36px 2% 16px;
+}
+.about-world .aw-sheet {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 38px);
+  border: 1px solid #d8c39e;
+  border-radius: 3px;
+  background: linear-gradient(110deg, rgba(255, 246, 227, 0.8), rgba(255, 240, 214, 0.69)), var(--aw-grain) center / cover, #fbf1d7;
+  box-shadow: 4px 16px 28px rgba(73, 48, 29, 0.44);
+}
+.about-world .aw-sheet__tape { position: absolute; top: -14px; left: 38%; width: 104px; height: auto; transform: rotate(-7deg); pointer-events: none; }
+.about-world .aw-sheet .aw-eyebrow { margin-bottom: 0; }
+.about-world .aw-sheet__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(180px, 19vw, 270px);
+  margin: 12px 0 20px;
+  border: 8px solid #fffdf2;
+  background: #f6efdf;
+  box-shadow: 0 4px 10px rgba(89, 68, 43, 0.13);
+}
+.about-world .aw-sheet__photo img { width: 100%; height: 100%; object-fit: contain; }
+.about-world .aw-sheet__title { margin-top: 14px; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.2; font-weight: 800; }
+.about-world .aw-sheet__photo + .aw-sheet__title { margin-top: 0; }
+.about-world .aw-sheet__text { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--aw-ink-2); }
+.about-world .aw-prop { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(3px 7px 6px rgba(48, 30, 16, 0.45)); }
+.about-world .aw-prop--pencil { right: -34px; bottom: -22px; width: 250px; transform: rotate(-8deg); }
+
+/* ==== 05 · growing together ============================================= */
+.about-world .aw-ending {
+  min-height: clamp(650px, 83vh, max(860px, 40vw));
+  display: grid;
+  align-items: center;
+  background: #f4d9ad;
+}
+.about-world .aw-ending__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% center;
+}
+.about-world .aw-ending__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(270deg, rgba(255, 245, 220, 0.98) 0%, rgba(255, 245, 220, 0.95) 48%, rgba(255, 245, 220, 0.86) 60%, rgba(255, 245, 220, 0.52) 72%, transparent 90%);
+}
+.about-world .aw-ending__pair { left: 10%; bottom: 12%; width: clamp(220px, 23vw, 460px); }
+.about-world .aw-ending__inner { display: flex; justify-content: flex-end; }
+.about-world .aw-ending__copy { width: 52%; padding: 56px 0 70px; }
+.about-world .aw-ending__text { margin-top: 18px; font-size: 17px; line-height: 1.7; color: var(--aw-ink-2); }
+.about-world .aw-audience { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.about-world .aw-audience li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 9px 1px 0; border-radius: 50% 0 50% 0; background: var(--aw-forest); }
+.about-world .aw-roles { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(82, 107, 79, 0.5); font-size: 15px; line-height: 1.55; }
+.about-world .aw-roles p + p { margin-top: 14px; }
+.about-world .aw-roles b { color: var(--aw-ink); }
+.about-world .aw-ending__slogan { margin-top: 32px; font-size: 22px; font-weight: 800; line-height: 1.3; }
+.about-world .aw-ending__tagline { margin-top: 8px; line-height: 1.6; font-size: 16px; color: var(--aw-ink-2); }
+
+/* ==== scene transitions: each scene bleeds into the next through a soft eased fade (no hard edges) ==== */
+.about-world .aw-scene::before,
+.about-world .aw-scene::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: clamp(120px, 16vh, 220px);
+  pointer-events: none;
+}
+.about-world .aw-scene::before { top: 0; }
+.about-world .aw-scene::after { bottom: 0; }
+/* eased gradients (more stops than a plain two-colour ramp, so there is no visible band) */
+/* 01 -> 02: the dawn valley sinks into the deep forest green */
+.about-world .aw-opening::before { display: none; }
+.about-world .aw-opening::after {
+  background: linear-gradient(to bottom, rgba(32, 56, 45, 0) 0%, rgba(32, 56, 45, 0.08) 22%, rgba(32, 56, 45, 0.28) 45%, rgba(32, 56, 45, 0.6) 70%, rgba(32, 56, 45, 0.88) 90%, #20382d 100%);
+}
+.about-world .aw-transform::before, .about-world .aw-transform::after { display: none; }
+/* 02 -> 03: the forest green lifts into the pale meadow */
+.about-world .aw-world::before {
+  background: linear-gradient(to bottom, #20382d 0%, rgba(32, 56, 45, 0.88) 12%, rgba(32, 56, 45, 0.6) 30%, rgba(60, 86, 62, 0.3) 52%, rgba(225, 233, 205, 0.12) 76%, rgba(245, 241, 223, 0) 100%);
+}
+.about-world .aw-world::after { display: none; }
+/* 03 -> 04: the meadow cream settles onto the wooden table */
+.about-world .aw-workshop::before {
+  background: linear-gradient(to bottom, #f1eedb 0%, rgba(241, 238, 219, 0.85) 14%, rgba(236, 226, 200, 0.55) 34%, rgba(210, 185, 150, 0.25) 58%, rgba(185, 143, 99, 0.08) 80%, rgba(185, 143, 99, 0) 100%);
+}
+.about-world .aw-workshop::after { display: none; }
+/* 04 -> 05: a straight edge; the landscape lies on the table, with a soft contact shadow (no arch, no tint over the picture) */
+.about-world .aw-ending::before {
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(40, 25, 15, 0.3), rgba(40, 25, 15, 0.12) 45%, rgba(40, 25, 15, 0));
+}
+/* 05 -> footer: the sunset meadow fades into the ivory page */
+.about-world .aw-ending::after {
+  background: linear-gradient(to bottom, rgba(248, 243, 233, 0) 0%, rgba(248, 243, 233, 0.1) 35%, rgba(248, 243, 233, 0.4) 68%, #f8f3e9 100%);
+  height: clamp(60px, 8vh, 110px);
+}
+.about-world .aw-opening__pair, .about-world .aw-ending__pair { z-index: 2; }
+.about-world .aw-opening__inner, .about-world .aw-ending__inner, .about-world .aw-shell { position: relative; z-index: 2; }
+
+/* ---- motion: still states for reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .about-world *,
+  .about-world *::before,
+  .about-world *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The desktop layout is the supported one; very narrow windows only avoid horizontal overflow (no tuning). */
+@media (max-width: 1100px) {
+  .about-world .aw-transform__grid { grid-template-columns: 1fr; }
+  .about-world .aw-world__grid { grid-template-columns: 1fr; }
+  .about-world .aw-desk { grid-template-columns: 1fr; }
+  .about-world .aw-ending__copy { width: 100%; }
+}

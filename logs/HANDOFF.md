@@ -1,6 +1,61 @@
 # HANDOFF — Current baton pass
 
-> Trạng thái bàn giao mới nhất ở mục BR-T047 (G5 closeout). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+> Trạng thái bàn giao mới nhất ở mục P-3 Performance Optimization (02/12/2026, chưa commit). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
+
+## 2026-12-03 — R2 Final Acceptance · Claude Code → Product Owner (chờ chốt quyết định; NOT COMMITTED)
+
+- **Task/branch:** `BR-T053` (`IMPLEMENTED_LOCAL`). Nhánh `release/final-candidate` từ `49b01cd` (R1 `ACCEPTED_LOCAL`, 3 commit cục bộ). Không push/PR/merge/deploy/Preview.
+- **Thay đổi local (chưa commit):** `scripts/security-headers.ts`, `scripts/serve-dist-headers.mjs`, `tests/p3-performance.test.ts`, `docs/RELEASE_PLAYBOOK.md`, `planning/{TASKS,PROJECT_STATE,R2_FINAL_ACCEPTANCE_REPORT}.md`, `logs/*`. Còn nguyên không thuộc R2: `docs/HACKATHON_BASELINE.md`, Phụ lục A SAFE_CHECKPOINT_REPORT, `tools/`. Không đụng `dist-full/`.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, Full E2E 138/138, build OFF/DEMO/FULL + isolation + p2-build, smoke FULL, ván Ô ăn quan trọn vẹn 390/768/360/1440, chứng nhận PNG/PDF: PASS. NOT RUN: thiết bị thật, Cloudflare Preview/Production.
+- **Bước tiếp theo:** PO trả lời bảng D1–D13 (mục 6 báo cáo R2), cấp phép commit R2, push nhánh, Preview, rồi R3 theo mục 8.
+
+## 2026-12-02 — R1 Release Polish · Claude Code → Product Owner (PO đã nghiệm thu 03/12/2026; đã commit cục bộ)
+
+- **Task/branch:** `BR-T052` (`ACCEPTED_LOCAL`). Nhánh `polish/r1-release-polish` từ `22efc8c` (P-3 đã commit cục bộ, BR-T051 `ACCEPTED_LOCAL`). Không push/PR/merge/deploy/FULL.
+- **Thay đổi local (chưa commit):** `vite.config.ts`, `src/styles.css`, `src/styles/{responsive-r1,truth-or-dare-final,green-connect}.css`, `AGENTS.md`, `docs/QUALITY_AND_TESTING.md`, `planning/{TASKS,PROJECT_STATE,TECHNICAL_DEBT_REGISTER,OPEN_QUESTIONS,R1_RELEASE_POLISH_REPORT}.md`, `logs/*`. Còn nguyên không thuộc R1: `docs/HACKATHON_BASELINE.md`, Phụ lục A của `planning/SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, E2E mục tiêu 134/134, 0 tràn ngang 32/32 (dev) + 16/16 (build DEMO + CSP), chứng nhận PNG/PDF OK, build OFF/DEMO + isolation PASS. NOT RUN: Full E2E (làm ở R2), FULL, thiết bị thật, hiệu năng mobile.
+- **Bước tiếp theo:** PO nghiệm thu responsive và trả lời checklist ở `planning/R1_RELEASE_POLISH_REPORT.md` mục 5; sau đó commit R1 cục bộ, rồi R2 (Full E2E trên release candidate, kiểm Cloudflare Preview).
+
+## 2026-12-02 — P-3 Performance Optimization · Claude Code → Product Owner (đã nghiệm thu; đã commit cục bộ 4 commit)
+
+- **Task/branch:** `BR-T051` (`ACCEPTED_LOCAL`). Nhánh local `polish/p3-performance-optimization` từ `50a22ae` (HEAD P-2: `5183743`, `1cab393`, `50a22ae`; `BR-T050` = `ACCEPTED_LOCAL`). **P-3 đã commit cục bộ (4 commit)**; không push/PR/merge/deploy/FULL. Tiếp theo nhánh `polish/r1-release-polish` (R1).
+- **Thay đổi local (chưa commit):** sửa `index.html`, `src/styles.css`, `src/styles/truth-or-dare-v1.css`, `scripts/security-headers.ts`, `scripts/serve-dist-headers.mjs`, `tests/p2-security-seo.test.ts`, `docs/RELEASE_PLAYBOOK.md`, hồ sơ `planning/*`, `logs/*`; mới `src/styles/fonts.css`, `public/assets/fonts/be-vietnam-pro/` (18 WOFF2 + `OFL.txt`), `reference/fonts/be-vietnam-pro/`, `scripts/measure-perf.mjs`, `scripts/capture-routes.mjs`, `tests/p3-performance.test.ts`, `planning/P3_PERFORMANCE_OPTIMIZATION_REPORT.md`. Bằng chứng ngoài Git: `evidence-baseline/p3-performance/` (git-ignored). Còn nguyên chưa commit **không thuộc P-3**: `docs/HACKATHON_BASELINE.md`, Phụ lục A `planning/SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kết quả:** tự host Be Vietnam Pro (OFL, provenance), bỏ Google Fonts/Patrick Hand, CSP không còn nguồn ngoài, cache phông 7 ngày (không `immutable`), gỡ preload hero tĩnh, khung tải ToD khớp bàn chơi. Lab: desktop cold FCP −34…−77 %, bên thứ 3 → 0, byte −270 KB ở 6 route, CLS ToD 0,060→0,002; throttled không xấu đi (nhiễu lớn). JS không đổi, ảnh không đổi (có lý do). Ảnh chụp VI/EN trước/sau trùng 100 %.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, build OFF/DEMO + isolation + check-p2-build + audit-dist-contents, smoke 11 route × VI/EN (0 lỗi/CSP/origin ngoài), Full E2E 138/138: PASS. **NOT RUN:** INP thật, Cloudflare thật (header/Brotli/cache), FULL build.
+- **Chưa xác minh / blocker:** `_headers` mới (CSP thu hẹp + cache phông) phải kiểm trên Cloudflare Preview; About 3,35 MB ảnh (TD-11), TD-12; ToD warm desktop LCP +68 ms chưa giải thích; cache tệp băm (OQ-28); CSS 182 KB chưa phân tích; soft-404.
+- **Bước tiếp theo:** PO nghiệm thu P-3 → (nếu cho phép) commit theo mục 15 báo cáo (stage theo đường dẫn, loại trừ HACKATHON_BASELINE, Phụ lục A, `tools/`, `evidence-baseline/`); sau đó P-4 (dọn dẹp) / Preview Cloudflare. Khi đo lại: bỏ lượt khởi động trình duyệt đầu tiên.
+
+## 2026-12-02 — P-2 Security & Release Readiness · Claude Code → Product Owner (nghiệm thu có điều kiện; đã commit cục bộ)
+
+- **Task/branch:** `BR-T050` (`ACCEPTED_LOCAL`; PO nghiệm thu có điều kiện, điều kiện manifest đã hoàn thành). Nhánh local `polish/p2-security-release-readiness` từ `9dfde64` (P-1: `0243e0c`, `22260e2`, `9dfde64`, đã commit cục bộ, `BR-T049` = `ACCEPTED_LOCAL`). **P-2 đã commit cục bộ (3 commit, xem `git log`)**, chưa push/PR/merge/deploy; production không đổi (FULL `702ff636-905f-4248-8259-92764ebf186a`, cũ). Nhánh/tag checkpoint P-0 giữ nguyên.
+- **Nội dung commit P-2 (+ closeout: 3 `asset-manifest.json` chuyển `public/` → `reference/`, giữ nguyên byte; test guard):** `package.json`/`package-lock.json` (`engines`, `cross-spawn` 7.1.2), `vite.config.ts` (plugin `seoAndHeaders`), `index.html` (og:type/site_name/locale), `scripts/{security-headers.ts,check-p2-build.mjs,audit-dist-contents.mjs,serve-dist-headers.mjs}`, `src/utils/{seoRoutes,documentSeo}.ts`, `RouteScrollAndFocus.tsx`, `routeNavigation.ts`, `I18nContext.tsx`, `tests/p2-security-seo.test.ts`, `docs/RELEASE_PLAYBOOK.md` §6.2, tài liệu `planning/`/`logs/`. Giữ nguyên chưa commit: `docs/HACKATHON_BASELINE.md` (OQ-24), Phụ lục A của `SAFE_CHECKPOINT_REPORT.md`, `tools/`.
+- **Kiểm thử:** lint, typecheck:all, unit 140/140 (bản sao sạch 139 + 1 skip), npm audit 0/0, build OFF/DEMO + isolation + check-p2-build + audit-dist-contents, mô phỏng header + CSP trong Chromium (0 vi phạm), npm ci sạch: PASS; Full E2E 138/138; FULL, Cloudflare thật, crawler/social thật: NOT RUN.
+- **Chưa xác minh / blocker:** CSP/header **chưa** kiểm trên Cloudflare Preview (bắt buộc trước khi vào `main`); soft-404, canonical không có trong HTML ban đầu, redirect HTTP; quyền artwork (OQ-22) gắn với `og:image` + manifest công khai; nội dung quyền riêng tư; Node của Cloudflare (`engines`). Quyết định PO: OQ-25, OQ-26, OQ-27 và D1–D8 ở mục 11 của báo cáo.
+- **Bước tiếp theo:** P-3 Performance Optimization (nhánh `polish/p3-performance-optimization`, xem mục P-3 phía trên nếu có); Preview Cloudflare để kiểm header trước khi vào `main`; P-4/P-5. `og:image` giữ ở local (OQ-22/OQ-25). CI workflow chưa đổi (đề xuất cho P-5 trong báo cáo mục 8).
+
+## 2026-12-02 — P-1 Engineering Foundation · Claude Code → Product Owner (đã nghiệm thu, đã commit cục bộ)
+
+- **Task/branch:** `BR-T049` (`ACCEPTED_LOCAL`). Nhánh local `polish/p1-engineering-foundation` từ `62e0f14`; nhánh `checkpoint/desktop-ui-baseline` và tag `desktop-ui-baseline-20261202` giữ nguyên. **đã commit cục bộ (3 commit)**, chưa push/PR/merge/deploy; production không đổi (FULL `702ff636-905f-4248-8259-92764ebf186a`).
+- **Đã làm:** pin `tsx` 4.23.15 + `@types/node` (lockfile chỉ thêm 3 gói dev); script test dùng `tsx` local; ESLint ignore kit + `--max-warnings=0` (`npm run lint` PASS); `tsconfig.node.json` + `typecheck:tests`/`typecheck:all`; 11 lỗi typing ở tests sửa tối thiểu; `.gitattributes` (SVG/JSON `eol=lf`, nhị phân tường minh); `.gitignore` (kit, `brainroot-assets*`, `evidence-baseline`, `*.tsbuildinfo`). Không đổi `src/`, `public/`, UI, engine, routing, isolation.
+- **Kiểm thử:** lint PASS; typecheck:all PASS; unit 134/134 (đầy đủ) và 133 + 1 skip đúng thiết kế (môi trường sạch không có `internal-data`); **Full E2E 138/138**; smoke 11 route (dev/OFF/DEMO) PASS; build OFF/DEMO + isolation PASS; `npm ci` + clone Windows mặc định: hash seal/roots khớp. FULL NOT RUN; `dist-full/` không đụng.
+- **Chưa commit — giữ nguyên:** `docs/HACKATHON_BASELINE.md` (OQ-24), Phụ lục A của `SAFE_CHECKPOINT_REPORT.md`. `tools/` untracked (PO quyết định).
+- **Còn lại:** CI chưa chạy `typecheck:all`/E2E (TD-04), `cross-spawn` dev-only (TA-09), `engines` Node. Đề xuất 3 commit cục bộ ở mục 11 của `planning/P1_ENGINEERING_FOUNDATION_REPORT.md`. Dừng tại P-1; chưa sang P-2.
+
+## 2026-12-02 — Checkpoint P-0 (Safe Checkpoint) · Claude Code → Product Owner (nghiệm thu trước P-1)
+
+- **Task/branch:** `BR-T048` → `ACCEPTED_LOCAL`. Nhánh local `checkpoint/desktop-ui-baseline` (từ `793fce3`), tag local `desktop-ui-baseline-20261202` đặt ở đầu nhánh (commit docs). 3 commit cục bộ: `4fe5b0a` (mã nguồn + asset runtime, 194 tệp), `e7bdb5f` (tests/scripts/`test:e2e`, 17 tệp), commit docs (đầu nhánh). **Chưa push/PR/merge/deploy.** Production **không đổi** (FULL `702ff636-905f-4248-8259-92764ebf186a`).
+- **Bảo vệ 3 lớp:** (1) bản sao filesystem `C:\BrainrootBackups\p0-desktop-ui-baseline-20261202\repo-copy` (gồm `.git`, kit, `internal-data/`, `dist-full/`, `brainroot-assets*/`, `tools/`; loại `node_modules/`, `dist/`; 1896 tệp, manifest SHA-256 khớp 100%); (2) nhánh + tag Git; (3) Git bundle `C:\BrainrootBackups\p0-desktop-ui-baseline-20261202\brainroot-desktop-ui-baseline-20261202.bundle` (đã `verify` và khôi phục thử). Chi tiết, SHA-256 và hướng dẫn khôi phục: `planning/SAFE_CHECKPOINT_REPORT.md`. Chỉ có một ổ vật lý (NVMe, C:) — chưa có bản sao ở ổ độc lập/ổ ngoài.
+- **Không đưa vào Git (giữ trong bản sao filesystem):** `brainroot-assets/`, `brainroot-assets-v1/`, `tools/`, `tsconfig.tsbuildinfo` (vẫn `??` trong working tree), mọi `*DesignKit*`/`*PolishKit*`, `internal-data/`, `dist-full/`, `evidence-baseline/` (ignored). `docs/HACKATHON_BASELINE.md` bản local **cũ hơn** HEAD nên không commit (OQ-24).
+- **Kiểm thử tại checkpoint:** tsc PASS; eslint `src tests scripts vite.config.ts` PASS; `npm test` 134/134; build OFF + DEMO vào thư mục tạm + `check-oqv2-isolation` PASS; `npm run lint` vẫn FAIL 51 lỗi do kit cục bộ (TD-01, chưa sửa); E2E đầy đủ NOT RUN (kết quả 134/134 + 86/86 trước đó giữ nguyên phạm vi); FULL NOT RUN, `dist-full/` không đụng.
+- **Bước tiếp theo:** PO nghiệm thu checkpoint rồi quyết định P-1 (hạ tầng kiểm chứng) theo `planning/TECHNICAL_AUDIT_REPORT.md` mục 10; quyết định OQ-24; trước phát hành: PR/merge, build FULL, QA production, OQ-22/OQ-23.
+
+## 2026-12-02 — BR-T048 Desktop UI/UX Closeout · Claude Code → Product Owner / phiên kế tiếp
+
+- **Task/branch:** `BR-T048` (`IN_REVIEW`; PO đã nghiệm thu thiết kế). Nhánh `claude/baseline-no-user-testing`, HEAD `793fce3`, **NOT COMMITTED**, chưa push/PR/merge/deploy. Production **không đổi**: FULL `702ff636-905f-4248-8259-92764ebf186a` (build từ `main` `64d750e`), rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`.
+- **Đã triển khai local (chưa phát hành):** thiết kế desktop của Homepage, Green Play, Truth or Dare, Ô ăn quan xanh (chrome), Green Quest, Green Explorer Certificate, Green Learn, Green Connect, About, Navigation. Hai trang giới thiệu game đã gỡ; redirect: `/games/fact-act` → `/games/fact-act/play`; `/games/o-an-quan-xanh` → `/play` (V2 bật) hoặc `/games` (V2 tắt).
+- **Kiểm thử:** Full E2E 134/134 (trước redirect); sau redirect: tsc, eslint (src/tests/scripts) PASS, `npm test` 134/134, E2E bị ảnh hưởng 86/86, smoke 11 route (dev/OFF/DEMO) PASS, build OFF + DEMO (scratch) + isolation PASS. `npm run lint` FAIL do thư mục kit cục bộ (TD-01). FULL NOT RUN; `dist-full/` không đụng.
+- **Git:** staged chỉ 2 mục có sẵn (xóa `truth-or-dare.webp` br-t047, xóa `FeaturedGreenPlaySection.tsx`); còn lại unstaged/untracked (xem báo cáo). `docs/HACKATHON_BASELINE.md` và `logs/WORK_LOG.md` có thay đổi cục bộ của phiên khác, giữ nguyên.
+- **Còn lại:** (1) PO quyết định commit/PR; (2) `OQ-22` (quyền artwork, ảnh Connect), `OQ-23` (nội dung ToD); (3) nợ kỹ thuật ở `planning/TECHNICAL_DEBT_REGISTER.md` (chưa audit/polish); (4) trước phát hành: build FULL + QA production theo `docs/RELEASE_PLAYBOOK.md`; (5) điền `[PO ĐIỀN]` trong `docs/HACKATHON_BASELINE.md`.
 
 ## 2026-11-30 — Phát hành gỡ nhãn Learn · Claude Code → Product Owner
 
@@ -439,3 +494,8 @@
   3. Commit BR-T031 trong worktree lên trên commit BR-T030 và mở PR BR-T031 (xếp chồng sau PR BR-T030, hoặc gộp vào `main` sau khi BR-T030 merge).
   4. Sau merge: smoke test `/about` trên Cloudflare Pages và GitHub Pages thật.
 - **Rủi ro:** sửa thêm About trong checkout gốc trước khi gộp sẽ xung đột với `AboutPage.tsx`/`about.ts` của BR-T031.
+
+## R3 — trạng thái giữa chừng (03/12/2026, Claude Code)
+- PO xác nhận quyền artwork/mascot/logo và công bố FULL 100 thẻ; cho push + Preview. Đã push `release/final-candidate` @ `282f0a7` (không merge/PR/deploy production).
+- Preview FULL (build thủ công từ `282f0a7`, `CF_PAGES=1`, 404.html đã xóa): https://4887d6d1.brainroot-55i.pages.dev (alias `release-final-candidate.brainroot-55i.pages.dev`). Header/CSP/immutable JS+CSS (splat giữa đường dẫn hoạt động)/font 7 ngày, robots/sitemap/canonical, deep-link 200, route desktop+mobile/tablet, ToD, Ô ăn quan trọn ván, chứng nhận PNG/PDF: PASS. Lưu ý: bản đầu deploy nhầm còn `404.html` → deep-link 404; đã sửa và deploy lại (phải luôn xóa `404.html` khi deploy Cloudflare thủ công, hoặc dùng `npm run build:full`).
+- Chờ PO cấp phép PR → merge `main` → build FULL từ commit merge → deploy production. Rollback: `702ff636-905f-4248-8259-92764ebf186a` (còn tồn tại).

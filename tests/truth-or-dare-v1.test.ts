@@ -39,8 +39,8 @@ import {
   persistLocale,
   resolveInitialLocale,
 } from '../src/i18n/I18nContext';
+import * as aboutData from '../src/data/about';
 import {
-  getAboutPageCopy,
   getFooterCopy,
   getHeaderCopy,
   getHeroCopy,
@@ -134,7 +134,7 @@ test('BR-T028 data contract: exactly the 20 owner-approved public cards (verbati
 test('all 19 Truth or Dare SVGs and official mascots exist in public/', () => {
   const publicDir = path.resolve(process.cwd(), 'public');
   const assetUrls = Object.values(TOD_ASSETS);
-  assert.equal(assetUrls.length, 21); // 19 SVGs + brainie.webp + rootie.webp
+  assert.equal(assetUrls.length, 24); // 19 SVGs + brainie.webp + rootie.webp + brainie-advisor.webp (chatbot) + original card back + garden table
 
   for (const url of assetUrls) {
     const cleanRel = url.replace(/^\/+/, '');
@@ -327,7 +327,7 @@ test('global VI/EN i18n helpers persist locale, translate titles, and stay free 
     headerEn: getHeaderCopy('en'),
     heroEn: getHeroCopy('en'),
     footerEn: getFooterCopy('en'),
-    aboutEn: getAboutPageCopy('en'),
+    aboutEn: aboutData, // /about now renders from src/data/about.ts (getAboutPageCopy was removed with the six-chapter redesign)
     todVi: getTruthOrDareUiCopy('vi'),
     todEn: getTruthOrDareUiCopy('en'),
   });

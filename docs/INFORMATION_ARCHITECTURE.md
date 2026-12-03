@@ -13,6 +13,7 @@
 
 ## Nested proposed routes
 - `/games/fact-act`, `/games/o-an-quan-xanh` (mỗi page thể hiện rõ trạng thái; ít nhất 1 playable demo R0)
+  - **Cập nhật 02/12/2026 (Desktop UI/UX Closeout, local, chưa phát hành):** hai trang giới thiệu này đã bị gỡ theo quyết định của Product Owner; URL cũ chuyển hướng tương thích: `/games/fact-act` → `/games/fact-act/play`; `/games/o-an-quan-xanh` → `/games/o-an-quan-xanh/play` khi Ô ăn quan V2 bật, ngược lại → `/games`. Tuyến chơi hiện hành: `/games/fact-act/play`, `/games/o-an-quan-xanh/play`. Production hiện tại chưa phản ánh thay đổi này.
 - `/games/[slug]/play` và `/games/[slug]/result`; không đưa paid content trong static bundle.
 - `/discover/[slug]`, `/discover/air-quality`, `/challenges/[slug]`.
 - `/join` hoặc `/join/[code]` cho lớp học, không buộc account ở participant.

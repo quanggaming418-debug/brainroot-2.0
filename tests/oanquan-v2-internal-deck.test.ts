@@ -31,7 +31,7 @@ function synthetic(): InternalDeckFile {
 test('validateDeckFile accepts a 100-card 7/7/6 deck and rejects broken ones', () => {
   assert.deepEqual(validateDeckFile(synthetic()), []);
   const dup = synthetic();
-  (dup.cards as { id: string }[])[1].id = dup.cards[0].id;
+  (dup.cards as unknown as { id: string }[])[1].id = dup.cards[0].id;
   assert.ok(validateDeckFile(dup).some((e) => e.includes('trùng id')));
   assert.ok(validateDeckFile({ schemaVersion: 1, cards: [] }).length > 0);
   assert.ok(validateDeckFile(null).length > 0);
@@ -91,6 +91,7 @@ test('internal deck (if present locally): 100 cards, unique ids, distribution, t
   for (const c of real.cards) {
     const expected = c.level === 1 ? [15] : c.level === 2 ? [20] : [30, 45];
     assert.ok(expected.includes(c.timeSec), `${c.id} time ${c.timeSec}`);
+    assert.ok(c.source, `${c.id} has source pages`);
     assert.ok(c.source.answerPage !== c.source.cardPage);
     assert.ok(c.no >= 1 && c.no <= 20);
     assert.equal(c.level, c.no <= 7 ? 1 : c.no <= 14 ? 2 : 3, `${c.id} level by number`);

@@ -29,14 +29,9 @@ test('route title resolution handles /, /games, product detail pages, trailing s
     getRouteDocumentTitle('/games/'),
     'Green Play — Thư viện trò chơi giáo dục | Brainroot',
   );
-  assert.equal(
-    getRouteDocumentTitle('/games/fact-act'),
-    'Brainroot - Truth or Dare — Trò chơi thẻ bài kỹ năng xanh | Brainroot',
-  );
-  assert.equal(
-    getRouteDocumentTitle('/games/o-an-quan-xanh'),
-    'Brainroot - Ô ăn quan xanh — Trò chơi dân gian & kỹ năng xanh | Brainroot',
-  );
+  // The two intro pages were removed; their old URLs redirect (App.tsx <Navigate>), so they have no title of their own.
+  assert.equal(getRouteDocumentTitle('/games/fact-act'), NOT_FOUND_TITLE);
+  assert.equal(getRouteDocumentTitle('/games/o-an-quan-xanh'), NOT_FOUND_TITLE);
   assert.equal(getRouteDocumentTitle('/khong-ton-tai'), NOT_FOUND_TITLE);
 });
 
@@ -47,12 +42,12 @@ test('route helpers normalize pathnames and detect active Green Play navigation 
   assert.equal(isHomeRoute('/games'), false);
 
   assert.equal(isGreenPlayRoute('/games'), true);
-  assert.equal(isGreenPlayRoute('/games/fact-act'), true);
-  assert.equal(isGreenPlayRoute('/games/o-an-quan-xanh'), true);
+  assert.equal(isGreenPlayRoute('/games/fact-act/play'), true);
+  assert.equal(isGreenPlayRoute('/games/o-an-quan-xanh/play'), true);
   assert.equal(isGreenPlayRoute('/'), false);
 
   assert.equal(isNavItemActive('/games', '/games'), true);
-  assert.equal(isNavItemActive('/games', '/games/fact-act'), true);
+  assert.equal(isNavItemActive('/games', '/games/fact-act/play'), true);
   assert.equal(isNavItemActive('/games', '/'), false);
   assert.equal(isNavItemActive('#about', '/'), false);
 });
@@ -118,10 +113,10 @@ test('Green Play product catalog preserves approved asset paths and required VIS
   assert.ok(factAct);
   assert.ok(oAnQuan);
 
-  assert.equal(factAct.slug, '/games/fact-act');
+  assert.equal(factAct.slug, '/games/fact-act/play');
   assert.equal(factAct.media.desktopSrc, '/assets/hero-v4/fact-act-deck.webp');
 
-  assert.equal(oAnQuan.slug, '/games/o-an-quan-xanh');
+  assert.equal(oAnQuan.slug, '/games/o-an-quan-xanh/play');
   assert.equal(
     oAnQuan.media.desktopSrc,
     '/assets/green-play/vis-008-o-an-quan-concept.webp',

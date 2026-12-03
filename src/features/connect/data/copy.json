@@ -1,0 +1,81 @@
+{
+  "hero": {
+    "eyebrow": "THE GREEN VILLAGE",
+    "title": "Green Connect",
+    "subtitle": {
+      "vi": "Gặp nhau từ những điều xanh.",
+      "en": "Growing greener, together."
+    },
+    "description": {
+      "vi": "Mỗi cộng đồng mang một câu chuyện, mỗi hành động góp một màu xanh. Cùng Brainroot gặp gỡ những người đang tạo nên sự thay đổi.",
+      "en": "Every community has a story, and every action adds a little green. Meet the people making a difference with Brainroot as your guide."
+    }
+  },
+  "groups": [
+    {
+      "id": "club",
+      "title": {
+        "vi": "Sức trẻ học đường",
+        "en": "Campus changemakers"
+      },
+      "description": {
+        "vi": "Bắt đầu từ chính ngôi trường của mình.",
+        "en": "Change begins on campus."
+      }
+    },
+    {
+      "id": "organization",
+      "title": {
+        "vi": "Những người kiến tạo thay đổi",
+        "en": "People making change"
+      },
+      "description": {
+        "vi": "Đưa giải pháp môi trường đến gần cuộc sống.",
+        "en": "Bringing environmental solutions into everyday life."
+      }
+    },
+    {
+      "id": "network",
+      "title": {
+        "vi": "Kết nối một thế hệ xanh",
+        "en": "Connecting a green generation"
+      },
+      "description": {
+        "vi": "Để ý tưởng của người trẻ đi xa hơn.",
+        "en": "Helping young ideas travel further."
+      }
+    }
+  ],
+  "directoryTitle": {
+    "vi": "Những cộng đồng xanh quanh ta",
+    "en": "Green communities around us"
+  },
+  "storiesTitle": {
+    "vi": "Chuyện xanh quanh mình",
+    "en": "Green stories around us"
+  },
+  "disclaimer": {
+    "vi": "Danh mục tham khảo từ nguồn công khai. Các cộng đồng độc lập với Brainroot; tình trạng tham gia do từng đơn vị công bố.",
+    "en": "A directory based on public sources. Communities are independent of Brainroot; each organization publishes its own participation information."
+  },
+  "sourceLabel": {
+    "vi": "Xem nguồn",
+    "en": "View source"
+  },
+  "officialLabel": {
+    "vi": "Xem kênh chính thức",
+    "en": "Visit official channel"
+  },
+  "noResults": {
+    "vi": "Không tìm thấy cộng đồng phù hợp.",
+    "en": "No matching communities."
+  },
+  "all": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "search": {
+    "vi": "Tìm tên hoặc chủ đề",
+    "en": "Search name or topic"
+  }
+}

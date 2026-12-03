@@ -5,9 +5,7 @@ import * as path from 'path';
 const ROUTES = [
   { path: '/', name: '01-home-16-9' },
   { path: '/games', name: '02-green-play-catalog-16-9' },
-  { path: '/games/fact-act', name: '03-fact-act-detail-16-9' },
   { path: '/games/fact-act/play', name: '04-fact-act-trial-16-9' },
-  { path: '/games/o-an-quan-xanh', name: '05-o-an-quan-detail-16-9' },
   { path: '/?preview=oanquan3d', name: '06-o-an-quan-3d-sandbox-16-9' },
   { path: '/quest', name: '07-green-quest-16-9' },
   { path: '/learn', name: '08-green-learn-16-9' },

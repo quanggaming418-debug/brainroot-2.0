@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Kiểm tra bằng `npm run typecheck`, `npm run build` và `npx --yes tsx --test tests/br-t003.test.ts`.
+Kiểm tra bằng `npm run typecheck`, `npm run build` và `npx tsx --test tests/br-t003.test.ts`.
 
 Mở `http://localhost:5173/brainroot-2.0/` khi chạy Vite với cổng mặc định.
 

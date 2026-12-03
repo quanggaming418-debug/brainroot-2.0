@@ -119,6 +119,9 @@ export interface OfflineFaqEntry {
 
 /** All 19 verified Storybook 2.5D SVGs + official Brainie & Rootie mascots. */
 export const TOD_ASSETS = {
+  gardenTable: publicUrl(
+    '/assets/truth-or-dare/v1/experience/layers/garden_table.webp',
+  ),
   tabletopDesktop: publicUrl(
     '/assets/truth-or-dare/v1/experience/background/tabletop_desktop.svg',
   ),
@@ -133,6 +136,9 @@ export const TOD_ASSETS = {
   ),
   deckShadow: publicUrl(
     '/assets/truth-or-dare/v1/experience/cards/deck_shadow.svg',
+  ),
+  cardBackOriginal: publicUrl(
+    '/assets/truth-or-dare/v1/experience/cards/card_back_original.webp',
   ),
   cardEdge: publicUrl(
     '/assets/truth-or-dare/v1/experience/cards/card_edge.svg',
@@ -177,6 +183,8 @@ export const TOD_ASSETS = {
     '/assets/truth-or-dare/v1/experience/chat/typing_dots.svg',
   ),
   brainieMascot: publicUrl('/assets/hero-v4/brainie.webp'),
+  /** Brainie in an explaining pose, used for the FAQ chatbot so it does not repeat the running pose. */
+  brainieAdvisor: publicUrl('/assets/truth-or-dare/v1/experience/chat/brainie-advisor.webp'),
   rootieMascot: publicUrl('/assets/hero-v4/rootie.webp'),
 } as const;
 
@@ -237,8 +245,8 @@ export const GREEN_PENALTY_SLOTS: readonly GreenPenaltySlot[] = Array.from(
 );
 
 const SPREAD_FOOTNOTE: LocalizedText = {
-  vi: 'Bản chơi thử web · 20/63 thẻ.',
-  en: 'Web preview · 20 of 63 cards.',
+  vi: 'Bản web · 20/63 thẻ.',
+  en: 'Web edition · 20 of 63 cards.',
 };
 
 /** Hardcover rulebook: the team's official 5-step rule (owner-supplied, VI/EN). */
@@ -254,8 +262,8 @@ export const RULEBOOK_SPREADS: readonly RulebookSpread[] = [
         en: 'Draw a card, pour in knowledge',
       },
       body: {
-        vi: 'Brainroot - Truth or Dare là bộ thẻ hai mặt: mặt Truth (Brainie) là một câu hỏi, mặt Dare (Rootie) là một thử thách. Bộ vật lý đầy đủ có 63 thẻ; bản chơi thử trên web có 20 thẻ.',
-        en: 'Brainroot - Truth or Dare is a two-sided deck: the Truth side (Brainie) holds a question, the Dare side (Rootie) holds a challenge. The full physical deck has 63 cards; this web preview has 20.',
+        vi: 'Brainroot - Truth or Dare là bộ thẻ hai mặt: mặt Truth (Brainie) là một câu hỏi, mặt Dare (Rootie) là một thử thách.',
+        en: 'Brainroot - Truth or Dare is a two-sided deck: the Truth side (Brainie) holds a question, the Dare side (Rootie) holds a challenge.',
       },
       mascot: 'both',
     },
@@ -473,8 +481,8 @@ export const OFFLINE_FAQ_ENTRIES: readonly OfflineFaqEntry[] = [
       en: 'Why does the web version have only 20 cards?',
     },
     answer: {
-      vi: 'Bản chơi thử trên web gồm 20 trong 63 thẻ của bộ gốc. Bộ đầy đủ có ở bản thẻ vật lý.',
-      en: 'The web preview includes 20 of the 63 cards in the original deck. The full deck is available as the physical card set.',
+      vi: 'Bản trên web gồm 20 trong 63 thẻ của bộ gốc. Bộ đầy đủ có ở bản thẻ vật lý.',
+      en: 'The web edition includes 20 of the 63 cards in the original deck. The full deck is available as the physical card set.',
     },
     keywords: {
       vi: ['20', '63', 'bao nhieu the', 'bo the', 'la bai', 'noi dung'],
@@ -564,8 +572,8 @@ export function answerBrainieFaq(
     faqId: null,
     text:
       locale === 'en'
-        ? 'I am not sure about that — in Offline FAQ mode I can only explain how this Brainroot - Truth or Dare preview works (starting a turn, the no-two-Truths-in-a-row rule, drawing and flipping, Green Penalties, and stopping). Please check the Rules book for more.'
-        : 'Mình chưa có thông tin cho câu hỏi này. Ở chế độ Hỏi đáp ngoại tuyến, Brainie chỉ giải thích luật chơi Brainroot - Truth or Dare (cách bắt đầu, không chọn Truth liên tiếp, rút và lật thẻ, Green Penalty và cách Dừng). Bạn xem thêm trong sách Luật nhé.',
+        ? 'I am not sure about that — I can only explain how Brainroot - Truth or Dare works (starting a turn, the no-two-Truths-in-a-row rule, drawing and flipping, Green Penalties, and stopping). Please check the Rules book for more.'
+        : 'Mình chưa có thông tin cho câu hỏi này. Brainie chỉ giải thích luật chơi Brainroot - Truth or Dare (cách bắt đầu, không chọn Truth liên tiếp, rút và lật thẻ, Green Penalty và cách Dừng). Bạn xem thêm trong sách Luật nhé.',
   };
 }
 
@@ -594,9 +602,9 @@ export function getTruthOrDareUiCopy(locale: Locale) {
     return {
       breadcrumbHome: 'Home',
       experienceAria: 'Brainroot - Truth or Dare interactive tabletop',
-      brandSubtitle: 'Web preview · 20 of 63 cards',
+      brandSubtitle: 'Web edition · 20 of 63 cards',
       arrivalHeading: 'Brainroot - Truth or Dare',
-      arrivalNote: 'Draw a card, pour in knowledge — 20 of 63 cards in this web preview.',
+      arrivalNote: 'Draw a card, pour in knowledge — 20 of 63 cards in this web edition.',
       rulesIconTitle: 'Open hardcover rulebook',
       langIconTitle: 'Switch language VI / EN',
       shufflingStatus: 'Shuffling the deck on the tabletop...',
@@ -623,6 +631,22 @@ export function getTruthOrDareUiCopy(locale: Locale) {
       timerDone: "Time's up!",
       timerRegion: 'Challenge countdown',
       cardHiddenFaceNote: 'Unchosen side stays sealed.',
+      sessionPanelKicker: 'The Green Game Table',
+      sessionPanelTitle: 'Session',
+      sessionCardsLeft: 'Cards left',
+      sessionNoRepeat: 'Cards do not repeat within a session.',
+      turnTitle: 'Your turn!',
+      turnSideLabel: (side: CardSide) =>
+        side === 'truth' ? 'Brainie · Truth' : 'Rootie · Dare',
+      cardMetaLabel: (id: string, theme: string) => `${id} · ${theme}`,
+      skipPenaltyLabel: 'Skip · Green Penalty',
+      skipPenaltyExplain: 'Skipping opens the Green Penalty wheel.',
+      readerTitle: 'Full text',
+      readerNote: 'This text is long, so it is shown here in full.',
+      chooseRuleTitle: 'Rule',
+      chooseRuleBody: 'You cannot pick Truth two turns in a row.',
+      arrivalPlay: 'Play now',
+      stageAria: 'Card table',
       sessionDoneTitle: 'All cards in this session have been drawn',
       sessionDoneBody: 'Shuffle a fresh session anytime or return to the tabletop.',
       wheelModalTitle: 'Green Penalty',
@@ -636,30 +660,30 @@ export function getTruthOrDareUiCopy(locale: Locale) {
       rulebookNextPage: 'Next',
       rulebookClose: 'Close rulebook',
       rulebookDraftNotice:
-        'The web preview has 20 of the 63 cards; the full deck is the physical set.',
+        'The web edition has 20 of the 63 cards; the full deck is the physical set.',
       rulebookPageLabel: (n: number) => `Page ${n}`,
       rulebookSpreadLabel: (l: number, r: number, total: number) =>
         `Pages ${l}–${r} / ${total}`,
       rulebookMobilePageLabel: (cur: number, total: number) =>
         `Page ${cur} / ${total}`,
-      botButtonAria: 'Open Brainie Offline Rules FAQ',
+      botButtonAria: 'Open Brainie Rules Guide',
       botTitle: 'Brainie Rules Guide',
-      botOfflineBadge: 'Offline FAQ',
+      botOfflineBadge: 'FAQ',
       botIntro:
-        'Hi! I am Brainie in Offline FAQ mode. Ask me how to play Brainroot - Truth or Dare.',
+        'Hi! I am Brainie. Ask me how to play Brainroot - Truth or Dare.',
       botInputPlaceholder: 'Ask a rule question...',
       botSendLabel: 'Ask',
       botCloseAria: 'Close Brainie FAQ',
-      legacyRollbackNote: 'Legacy 3-step preview preserved',
+      legacyRollbackNote: 'Earlier 3-step version preserved',
     };
   }
 
   return {
     breadcrumbHome: 'Trang chủ',
     experienceAria: 'Bàn chơi tương tác Brainroot - Truth or Dare',
-    brandSubtitle: 'Bản chơi thử · 20/63 thẻ',
+    brandSubtitle: 'Bản web · 20/63 thẻ',
     arrivalHeading: 'Brainroot - Truth or Dare',
-    arrivalNote: 'Rút thẻ bài, rót kiến thức — bản chơi thử 20/63 thẻ.',
+    arrivalNote: 'Rút thẻ bài, rót kiến thức — 20/63 thẻ.',
     rulesIconTitle: 'Mở sách luật bìa cứng',
     langIconTitle: 'Chuyển ngôn ngữ VI / EN',
     shufflingStatus: 'Đang trộn bộ thẻ trên mặt bàn...',
@@ -686,6 +710,22 @@ export function getTruthOrDareUiCopy(locale: Locale) {
     timerDone: 'Hết giờ!',
     timerRegion: 'Đồng hồ thử thách',
     cardHiddenFaceNote: 'Mặt không chọn được giữ kín.',
+    sessionPanelKicker: 'Bàn chơi xanh',
+    sessionPanelTitle: 'Phiên chơi',
+    sessionCardsLeft: 'Thẻ còn lại',
+    sessionNoRepeat: 'Thẻ không lặp lại trong cùng một phiên.',
+    turnTitle: 'Đến lượt bạn!',
+    turnSideLabel: (side: CardSide) =>
+      side === 'truth' ? 'Brainie · Truth' : 'Rootie · Dare',
+    cardMetaLabel: (id: string, theme: string) => `${id} · ${theme}`,
+    skipPenaltyLabel: 'Bỏ qua · Green Penalty',
+    skipPenaltyExplain: 'Bỏ qua sẽ mở vòng quay Green Penalty.',
+    readerTitle: 'Nội dung đầy đủ',
+    readerNote: 'Nội dung dài nên được hiển thị đầy đủ ở đây.',
+    chooseRuleTitle: 'Luật',
+    chooseRuleBody: 'Không chọn Truth hai lượt liên tiếp.',
+    arrivalPlay: 'Chơi ngay',
+    stageAria: 'Bàn đặt thẻ',
     sessionDoneTitle: 'Bạn đã rút hết các thẻ trong phiên này',
     sessionDoneBody: 'Bạn có thể trộn lại phiên mới hoặc dừng nhẹ nhàng bất kỳ lúc nào.',
     wheelModalTitle: 'Green Penalty',
@@ -699,20 +739,20 @@ export function getTruthOrDareUiCopy(locale: Locale) {
     rulebookNextPage: 'Trang sau',
     rulebookClose: 'Đóng sách luật',
     rulebookDraftNotice:
-      'Bản chơi thử web có 20/63 thẻ; bộ đầy đủ là bản thẻ vật lý.',
+      'Bản web có 20/63 thẻ; bộ đầy đủ là bản thẻ vật lý.',
     rulebookPageLabel: (n: number) => `Trang ${n}`,
     rulebookSpreadLabel: (l: number, r: number, total: number) =>
       `Trang ${l}–${r} / ${total}`,
     rulebookMobilePageLabel: (cur: number, total: number) =>
       `Trang ${cur} / ${total}`,
-    botButtonAria: 'Mở Brainie Hỏi đáp luật chơi ngoại tuyến',
+    botButtonAria: 'Mở Brainie Hỏi đáp luật chơi',
     botTitle: 'Brainie Hỏi đáp Luật',
-    botOfflineBadge: 'FAQ Ngoại tuyến',
+    botOfflineBadge: 'Hỏi đáp',
     botIntro:
-      'Chào bạn! Mình là Brainie ở chế độ FAQ ngoại tuyến. Hỏi mình cách chơi Brainroot - Truth or Dare nhé.',
+      'Chào bạn! Mình là Brainie. Hỏi mình cách chơi Brainroot - Truth or Dare nhé.',
     botInputPlaceholder: 'Hỏi về luật chơi...',
     botSendLabel: 'Hỏi',
     botCloseAria: 'Đóng hộp thoại Brainie',
-    legacyRollbackNote: 'Bản chơi thử cũ được giữ dự phòng',
+    legacyRollbackNote: 'Bản 3 bước cũ được giữ lại',
   };
 }

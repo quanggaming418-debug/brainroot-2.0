@@ -42,8 +42,8 @@
 |---|---|---|---|---|
 | `/` | Trang chủ (Living World) | Hiểu sứ mệnh trong 10–20s, khám phá 4 vùng hệ sinh thái, dẫn vào Green Play | Đã có nền `BR-T003` + `BR-T020`; nâng cấp ở **M1B** | Luôn hiện |
 | `/games` | Thư viện trò chơi (Green Play Pavilion) | Trưng bày `Fact–Act` & `Ô ăn quan xanh` với trạng thái khả dụng trung thực | `BR-T004` (**M2**) | Chỉ kích hoạt route khi `BR-T004` hoàn tất |
-| `/games/fact-act` | Chi tiết sản phẩm Fact–Act | Giá trị học tập, cơ chế Fact→Act→Phản tư, cầu nối vật lý ↔ số, lối vào bản chơi thử | `BR-T004` (**M2**) | Trong `/games` & nút từ H04 |
-| `/games/o-an-quan-xanh` | Chi tiết sản phẩm Ô ăn quan xanh | Trình bày 5 chủ đề & 3 cấp độ giáo dục; nêu rõ minh họa khái niệm & luật số đang chuẩn hóa | `BR-T004` (**M2**) | Trong `/games` |
+| `/games/fact-act` *(đã gỡ 02/12/2026 → chuyển hướng tới `/games/fact-act/play`)* | Chi tiết sản phẩm Fact–Act | Giá trị học tập, cơ chế Fact→Act→Phản tư, cầu nối vật lý ↔ số, lối vào bản chơi thử | `BR-T004` (**M2**) | Trong `/games` & nút từ H04 |
+| `/games/o-an-quan-xanh` *(đã gỡ 02/12/2026 → chuyển hướng tới `/games/o-an-quan-xanh/play`, hoặc `/games` khi V2 tắt)* | Chi tiết sản phẩm Ô ăn quan xanh | Trình bày 5 chủ đề & 3 cấp độ giáo dục; nêu rõ minh họa khái niệm & luật số đang chuẩn hóa | `BR-T004` (**M2**) | Trong `/games` |
 | `/games/fact-act/play` | Chơi thử miễn phí Fact–Act | 1 vòng lặp giáo dục hoàn chỉnh: hướng dẫn → rút/chọn → phản hồi + nguồn → phản tư → kết quả | `BR-T006` (**M3**) — **[BLOCKED]** bởi `BR-T005` | Chỉ mở khi `BR-T005` + `BR-T006` PASS |
 | `/about` | Về Brainroot & liên hệ chính thức | Sứ mệnh, bối cảnh thử nghiệm ULIS/Hà Nội, nguồn dự án, kênh liên hệ xác nhận | `BR-T007` (**M4**) | Trước `BR-T007`: dùng neo `/#about` |
 | `*` | Fallback 404 thân thiện | Hồi phục an toàn khi nhập sai đường dẫn, có nút về `/` và `/games` | `BR-T004` (**M2**) | Tự động cho mọi route không khớp |

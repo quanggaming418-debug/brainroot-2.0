@@ -1,204 +1,443 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Locale } from '../../i18n/I18nContext';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { getFactById } from '../../data/learnFacts';
-import {
-  createQuizRound,
-  scoreRound,
-  type QuizRoundItem,
-} from './quizEngine';
+import type { Locale } from '../../i18n/I18nContext';
+import { LEARN_ASSETS } from './learnAssets';
+import { getGreenLearnCopy } from '../../i18n/siteCopy';
+import { LEARN_COPY } from './learnCopy';
+import { CheckIcon, CrossIcon, ExternalIcon } from './LearnIcons';
+import { createQuizRound, scoreRound, type QuizRoundItem } from './quizEngine';
 
-const UI = {
-  vi: {
-    eyebrow: 'QUIZ NHANH',
-    heading: 'Thử kiến thức: 5 câu ngẫu nhiên',
-    note: 'Câu hỏi lấy từ các số liệu có nguồn ở trên. Phím 1–4 để chọn đáp án.',
-    progress: (cur: number, total: number) => `Câu ${cur} / ${total}`,
-    correct: 'Chính xác!',
-    wrong: 'Chưa đúng.',
-    correctAnswerIs: 'Đáp án đúng:',
-    source: 'Nguồn',
-    next: 'Câu tiếp',
-    finish: 'Xem kết quả',
-    resultHeading: 'Kết quả của bạn',
-    score: (s: number, t: number) => `${s} / ${t} câu đúng`,
-    again: 'Chơi lại với câu khác',
-    groupAria: 'Các đáp án',
-  },
-  en: {
-    eyebrow: 'QUICK QUIZ',
-    heading: 'Test yourself: 5 random questions',
-    note: 'Questions use the sourced facts above. Press 1–4 to choose an answer.',
-    progress: (cur: number, total: number) => `Question ${cur} of ${total}`,
-    correct: 'Correct!',
-    wrong: 'Not quite.',
-    correctAnswerIs: 'Correct answer:',
-    source: 'Source',
-    next: 'Next question',
-    finish: 'See results',
-    resultHeading: 'Your result',
-    score: (s: number, t: number) => `${s} of ${t} correct`,
-    again: 'Play again with new questions',
-    groupAria: 'Answer options',
-  },
-} as const;
+/** Green Quest Q-05: "answer the Quiz and get at least 4 out of 5 right". */
+export const QUIZ_PASS_SCORE = 4;
 
-export function LearnQuiz({ locale }: { readonly locale: Locale }) {
-  const ui = UI[locale];
-  const [round, setRound] = useState<QuizRoundItem[]>(() => createQuizRound());
+type Phase = 'intro' | 'question' | 'result';
+export type QuizClaimStatus = 'recorded' | 'already' | 'failed';
+
+interface AnswerRecord {
+  /** Position the player clicked (in the shuffled order that was on screen). */
+  readonly position: number;
+  readonly correct: boolean;
+}
+
+interface LearnQuizProps {
+  readonly locale: Locale;
+  /** Q-05 is already done in the Quest board (read fresh by the page). */
+  readonly questDone: boolean;
+  /** Quest progress is complete (12/12) after Q-05 — used only to point at the certificate. */
+  readonly questComplete: boolean;
+  /** Records Q-05 in the Quest board; only ever called after a click on the claim button. */
+  readonly onClaim: () => QuizClaimStatus;
+  /** Opens a topic in the explorer. The quiz round and result stay exactly as they are. */
+  readonly onReadTopic: (topicId: string) => void;
+}
+
+function isEditable(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+}
+
+export function LearnQuiz({ locale, questDone, questComplete, onClaim, onReadTopic }: LearnQuizProps) {
+  const ui = LEARN_COPY[locale].quiz;
+  const topicTitles = new Map(getGreenLearnCopy(locale).topics.map((t) => [t.id, t.topicTitle]));
+  const [phase, setPhase] = useState<Phase>('intro');
+  const [round, setRound] = useState<QuizRoundItem[]>([]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [results, setResults] = useState<boolean[]>([]);
+  const [answers, setAnswers] = useState<AnswerRecord[]>([]);
+  const [showReview, setShowReview] = useState(false);
+  const [claim, setClaim] = useState<QuizClaimStatus | null>(null);
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-  const againRef = useRef<HTMLButtonElement>(null);
+  const claimNoteRef = useRef<HTMLParagraphElement>(null);
+  const reviewRef = useRef<HTMLHeadingElement>(null);
+  /** Move focus to the new heading after a state change the user caused (never on first paint). */
+  const focusHeading = useRef(false);
+  const focusClaimNote = useRef(false);
+  const focusReview = useRef(false);
 
-  const finished = index >= round.length;
-  const item = finished ? null : round[index];
+  const item = phase === 'question' ? round[index] : null;
+  const answered = picked !== null;
+  const score = scoreRound(answers.map((a) => a.correct));
+  const complete = phase === 'result' && answers.length === round.length && round.length > 0;
+  const passed = complete && score >= QUIZ_PASS_SCORE;
 
-  const choose = useCallback(
-    (position: number) => {
-      if (!item || picked !== null) return;
-      setPicked(position);
-      setResults((prev) => [...prev, item.choices[position].isCorrect]);
-    },
-    [item, picked],
-  );
+  /** Topics behind the wrong answers, with how many questions each one covers (one hint per topic). */
+  const revisit: { id: string; count: number }[] = [];
+  if (complete) {
+    round.forEach((entry, i) => {
+      if (answers[i]?.correct !== false) return;
+      const found = revisit.find((r) => r.id === entry.question.topicId);
+      if (found) found.count += 1;
+      else revisit.push({ id: entry.question.topicId, count: 1 });
+    });
+  }
+
+  type MascotKey = 'thinking' | 'correct' | 'wrong';
+  const mascot = (key: MascotKey) => {
+    const src = { thinking: LEARN_ASSETS.mascots.brainieThinking, correct: LEARN_ASSETS.mascots.brainieExcited, wrong: LEARN_ASSETS.mascots.rootieIdea }[key];
+    return <img key={key} className="gl-quiz__mascot" data-mascot={key} src={src} alt="" aria-hidden="true" width={104} height={96} decoding="async" />;
+  };
+
+  useEffect(() => {
+    if (!focusHeading.current) return;
+    focusHeading.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [phase, index]);
 
   useEffect(() => {
     if (picked !== null) nextRef.current?.focus({ preventScroll: true });
   }, [picked]);
 
   useEffect(() => {
-    if (finished) againRef.current?.focus({ preventScroll: true });
-  }, [finished]);
+    if (!focusClaimNote.current || !claim) return;
+    focusClaimNote.current = false;
+    claimNoteRef.current?.focus({ preventScroll: true });
+  }, [claim]);
 
-  const goNext = () => {
-    setPicked(null);
-    setIndex((i) => i + 1);
-  };
+  const choose = useCallback(
+    (position: number) => {
+      if (!item || picked !== null) return;
+      setPicked(position);
+      setAnswers((prev) => [...prev, { position, correct: item.choices[position].isCorrect }]);
+    },
+    [item, picked],
+  );
 
-  const restart = () => {
+  const start = () => {
     setRound(createQuizRound());
     setIndex(0);
     setPicked(null);
-    setResults([]);
+    setAnswers([]);
+    setShowReview(false);
+    setClaim(null);
+    focusHeading.current = true;
+    setPhase('question');
   };
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
-    const n = Number(event.key);
-    if (n >= 1 && n <= 4) {
-      event.preventDefault();
-      choose(n - 1);
-    }
+  const advance = () => {
+    if (!answered) return;
+    focusHeading.current = true;
+    setPicked(null);
+    if (index + 1 >= round.length) setPhase('result');
+    else setIndex((i) => i + 1);
   };
 
-  if (finished) {
+  const handleClaim = () => {
+    if (!passed || questDone) return; // never before 5 answers, never below 4/5, never twice
+    focusClaimNote.current = true;
+    setClaim(onClaim());
+  };
+
+  const toggleReview = () => {
+    if (!showReview) focusReview.current = true;
+    setShowReview((open) => !open);
+  };
+
+  useEffect(() => {
+    if (!showReview || !focusReview.current) return;
+    focusReview.current = false;
+    reviewRef.current?.focus();
+  }, [showReview]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (phase !== 'question' || answered) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || isEditable(event.target)) return;
+    if (!/^[1-4]$/.test(event.key)) return;
+    event.preventDefault();
+    choose(Number(event.key) - 1);
+  };
+
+  const sourceLink = (factId: string) => {
+    const fact = getFactById(factId);
+    if (!fact) return null;
     return (
-      <section className="learn-quiz" aria-labelledby="learn-quiz-heading" data-testid="learn-quiz">
-        <p className="gp-eyebrow">{ui.eyebrow}</p>
-        <h2 className="learn-quiz__title" id="learn-quiz-heading">
-          {ui.resultHeading}
-        </h2>
-        <p className="learn-quiz__score" role="status" data-testid="learn-quiz-score">
-          {ui.score(scoreRound(results), round.length)}
-        </p>
-        <button
-          ref={againRef}
-          type="button"
-          className="gp-button gp-button--primary"
-          data-testid="learn-quiz-again"
-          onClick={restart}
-        >
-          {ui.again}
-        </button>
+      <a
+        className="gl-quiz__source-link"
+        href={fact.source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${ui.source}: ${fact.source.name}${fact.source.year ? ` (${fact.source.year})` : ''} (${LEARN_COPY[locale].panel.opens})`}
+      >
+        {fact.source.name}
+        {fact.source.year ? ` (${fact.source.year})` : ''}
+        <ExternalIcon />
+      </a>
+    );
+  };
+
+  /* ── Intro ───────────────────────────────────────────────────────────── */
+  if (phase === 'intro') {
+    return (
+      <section className="gl-quiz" id="quiz" tabIndex={-1} aria-label={ui.eyebrow} data-testid="learn-quiz" data-phase="intro">
+        <div className="gl-quiz__intro">
+          <figure className="gl-quiz__art">
+            <img src={LEARN_ASSETS.quiz.intro} alt="" width={724} height={543} loading="lazy" decoding="async" />
+          </figure>
+          <div className="gl-quiz__intro-copy">
+            <p className="gl-eyebrow">{ui.eyebrow}</p>
+            <h2 className="gl-quiz__title" ref={headingRef} tabIndex={-1}>
+              {ui.introHeading}
+            </h2>
+            <p className="gl-quiz__body">{ui.introBody}</p>
+            <ul className="gl-quiz__facts">
+              <li>{ui.introMeta}</li>
+              <li>{ui.introGoal}</li>
+              <li>{ui.keyHint}</li>
+            </ul>
+            <button type="button" className="gl-btn gl-btn--primary gl-btn--lg" data-testid="learn-quiz-start" onClick={start}>
+              {ui.start}
+            </button>
+          </div>
+        </div>
       </section>
     );
   }
 
+  /* ── Result ──────────────────────────────────────────────────────────── */
+  if (phase === 'result') {
+    return (
+      <section className="gl-quiz" id="quiz" tabIndex={-1} aria-label={ui.eyebrow} data-testid="learn-quiz" data-phase="result">
+        {mascot(passed ? 'correct' : 'thinking')}
+        <div className="gl-quiz__result">
+          <figure className="gl-quiz__spot">
+            <img
+              src={passed ? LEARN_ASSETS.quiz.success : LEARN_ASSETS.quiz.retry}
+              alt=""
+              width={passed ? 228 : 337}
+              height={passed ? 163 : 144}
+              decoding="async"
+            />
+          </figure>
+          <div className="gl-quiz__result-copy">
+            <p className="gl-eyebrow">{ui.eyebrow}</p>
+            <h2 className="gl-quiz__title" ref={headingRef} tabIndex={-1}>
+              {passed ? ui.resultPass : ui.resultFail}
+            </h2>
+            <p className="gl-quiz__score" role="status" data-testid="learn-quiz-score">
+              <strong>{score}</strong> / {round.length}
+              <span className="gl-visually-hidden"> — {ui.score(score, round.length)}</span>
+            </p>
+            <p className="gl-quiz__body">{passed ? ui.passNote : ui.failNote}</p>
+
+            {revisit.length > 0 ? (
+              <div className="gl-revisit" data-testid="learn-revisit">
+                <span className="gl-revisit__label">{ui.revisit}:</span>
+                {revisit.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="gl-chip"
+                    data-testid={`learn-revisit-${r.id}`}
+                    onClick={() => onReadTopic(r.id)}
+                  >
+                    {topicTitles.get(r.id)} · {ui.questionCount(r.count)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            {passed ? (
+              <div className="gl-claim" data-testid="learn-claim">
+                {questDone ? null : (
+                  <>
+                    <button type="button" className="gl-btn gl-btn--primary" data-testid="learn-claim-btn" onClick={handleClaim}>
+                      {ui.claim}
+                    </button>
+                    <p className="gl-claim__hint">{ui.selfReport}</p>
+                  </>
+                )}
+                {claim === 'failed' ? (
+                  <p className="gl-claim__note is-error" role="status" tabIndex={-1} ref={claimNoteRef} data-testid="learn-claim-status">
+                    {ui.claimFailed}
+                  </p>
+                ) : null}
+                {questDone ? (
+                  <p className="gl-claim__note is-ok" role="status" tabIndex={-1} ref={claimNoteRef} data-testid="learn-claim-status">
+                    <CheckIcon /> {claim === 'recorded' ? ui.claimed : ui.alreadyDone}
+                  </p>
+                ) : null}
+                {questDone && questComplete ? <p className="gl-claim__all">{ui.allDone}</p> : null}
+                {questDone ? (
+                  <Link className="gl-btn gl-btn--ghost" to="/quest">
+                    {ui.viewQuest} →
+                  </Link>
+                ) : null}
+              </div>
+            ) : null}
+
+            <div className="gl-quiz__result-actions">
+              <button
+                type="button"
+                className="gl-btn gl-btn--ghost"
+                aria-expanded={showReview}
+                aria-controls="gl-review"
+                data-testid="learn-review-toggle"
+                onClick={toggleReview}
+              >
+                {showReview ? ui.hideReview : ui.review}
+              </button>
+              <button type="button" className="gl-btn gl-btn--ghost" data-testid="learn-quiz-again" onClick={start}>
+                {ui.again}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="gl-review" id="gl-review" hidden={!showReview}>
+          <h3 className="gl-review__heading" ref={reviewRef} tabIndex={-1}>
+            {ui.reviewHeading}
+          </h3>
+          <ol className="gl-review__list">
+            {round.map((entry, i) => {
+              const answer = answers[i];
+              if (!answer) return null;
+              const q = entry.question;
+              const chosen = entry.choices[answer.position];
+              return (
+                <li key={q.id} className={`gl-review__item${answer.correct ? ' is-right' : ' is-wrong'}`}>
+                  <details open={!answer.correct}>
+                    <summary>
+                      <span className="gl-review__mark">
+                        {answer.correct ? <CheckIcon /> : <CrossIcon />}
+                        {answer.correct ? ui.reviewRight : ui.reviewWrong}
+                      </span>
+                      <span className="gl-review__q" lang={locale}>
+                        {q.q[locale]}
+                      </span>
+                    </summary>
+                    <div className="gl-review__body">
+                      {answer.correct ? null : (
+                        <p>
+                          {ui.yourChoice} <strong lang={locale}>{q.options[locale][chosen.originalIndex]}</strong>
+                        </p>
+                      )}
+                      <p>
+                        {ui.correctAnswerIs} <strong lang={locale}>{q.options[locale][q.answer]}</strong>
+                      </p>
+                      <p lang={locale}>{q.explain[locale]}</p>
+                      <p className="gl-review__source">
+                        {ui.source}: {sourceLink(q.factId)}
+                      </p>
+                      {answer.correct ? null : (
+                        <button
+                          type="button"
+                          className="gl-chip"
+                          data-testid={`learn-reread-${q.id}`}
+                          onClick={() => onReadTopic(q.topicId)}
+                        >
+                          {ui.readAgain}: {topicTitles.get(q.topicId)} →
+                        </button>
+                      )}
+                    </div>
+                  </details>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
+  /* ── Question ────────────────────────────────────────────────────────── */
   const q = item!.question;
-  const fact = getFactById(q.factId);
-  const answered = picked !== null;
   const wasCorrect = answered && item!.choices[picked].isCorrect;
 
   return (
     <section
-      className="learn-quiz"
-      aria-labelledby="learn-quiz-heading"
+      className="gl-quiz"
+      id="quiz"
+      tabIndex={-1}
+      aria-label={ui.eyebrow}
       data-testid="learn-quiz"
+      data-phase="question"
       onKeyDown={onKeyDown}
     >
-      <p className="gp-eyebrow">{ui.eyebrow}</p>
-      <h2 className="learn-quiz__title" id="learn-quiz-heading">
-        {ui.heading}
-      </h2>
-      <p className="learn-quiz__note">{ui.note}</p>
-      <p className="learn-quiz__progress">{ui.progress(index + 1, round.length)}</p>
+      <div className="gl-quiz__top">
+        <p className="gl-eyebrow">
+          {ui.eyebrow} · <span data-testid="learn-quiz-progress">{ui.progress(index + 1, round.length)}</span>
+        </p>
+        <ol className="gl-quiz__steps" aria-hidden="true">
+          {round.map((entry, i) => (
+            <li
+              key={entry.question.id}
+              className={`${i < index || (i === index && answered) ? 'is-done' : ''}${i === index ? ' is-current' : ''}`}
+            />
+          ))}
+        </ol>
+      </div>
 
-      <p className="learn-quiz__question" lang={locale} data-testid="learn-quiz-question">
+      {mascot(!answered ? 'thinking' : wasCorrect ? 'correct' : 'wrong')}
+
+      <h2 className="gl-quiz__question" ref={headingRef} tabIndex={-1} lang={locale} data-testid="learn-quiz-question">
         {q.q[locale]}
-      </p>
+      </h2>
 
-      <div className="learn-quiz__options" role="group" aria-label={ui.groupAria}>
+      <div className="gl-quiz__options" role="group" aria-label={ui.groupAria}>
         {item!.choices.map((choice, position) => {
-          const state = !answered
-            ? ''
-            : choice.isCorrect
-              ? ' is-correct'
-              : position === picked
-                ? ' is-wrong'
-                : '';
+          const isPicked = position === picked;
+          const state = !answered ? '' : choice.isCorrect ? ' is-correct' : isPicked ? ' is-wrong' : ' is-muted';
           return (
             <button
               key={choice.originalIndex}
               type="button"
-              className={`learn-quiz__option${state}`}
+              className={`gl-option${state}`}
               data-testid={`learn-quiz-option-${position}`}
               data-correct={choice.isCorrect ? 'true' : 'false'}
               disabled={answered}
               onClick={() => choose(position)}
             >
-              <span className="learn-quiz__key" aria-hidden="true">
+              <span className="gl-option__key" aria-hidden="true">
                 {position + 1}
               </span>
-              <span lang={locale}>{q.options[locale][choice.originalIndex]}</span>
+              <span className="gl-option__text" lang={locale}>
+                {q.options[locale][choice.originalIndex]}
+              </span>
+              {answered && choice.isCorrect ? (
+                <span className="gl-option__tag">
+                  <CheckIcon /> {ui.reviewRight}
+                </span>
+              ) : null}
+              {answered && !choice.isCorrect && isPicked ? (
+                <span className="gl-option__tag">
+                  <CrossIcon /> {ui.yourChoice.replace(/:$/, '')}
+                </span>
+              ) : null}
             </button>
           );
         })}
       </div>
 
-      <div className="learn-quiz__feedback" role="status" aria-live="polite">
+      {answered ? null : <p className="gl-quiz__hint">{ui.keyHint}</p>}
+
+      <div className="gl-quiz__feedback" role="status" aria-live="polite">
         {answered ? (
-          <>
-            <p className={`learn-quiz__verdict${wasCorrect ? ' is-correct' : ' is-wrong'}`}>
-              {wasCorrect ? ui.correct : ui.wrong}{' '}
+          <div className={`gl-feedback${wasCorrect ? ' is-correct' : ' is-wrong'}`}>
+            <p className="gl-feedback__verdict">
+              {wasCorrect ? <CheckIcon /> : <CrossIcon />}
+              {wasCorrect ? ui.correct : ui.wrong}
               {!wasCorrect ? (
-                <span>
-                  {ui.correctAnswerIs} <strong>{q.options[locale][q.answer]}</strong>
+                <span className="gl-feedback__answer">
+                  {' '}
+                  {ui.correctAnswerIs} <strong lang={locale}>{q.options[locale][q.answer]}</strong>
                 </span>
               ) : null}
             </p>
-            <p className="learn-quiz__explain">{q.explain[locale]}</p>
-            {fact ? (
-              <p className="learn-quiz__source">
-                {ui.source}:{' '}
-                <a href={fact.source.url} target="_blank" rel="noopener noreferrer">
-                  {fact.source.name}
-                  {fact.source.year ? ` (${fact.source.year})` : ''}
-                </a>
-              </p>
-            ) : null}
-          </>
+            <p className="gl-feedback__explain" lang={locale}>
+              {q.explain[locale]}
+            </p>
+            <p className="gl-feedback__source">
+              {ui.source}: {sourceLink(q.factId)}
+            </p>
+          </div>
         ) : null}
       </div>
 
       {answered ? (
-        <button
-          ref={nextRef}
-          type="button"
-          className="gp-button gp-button--forest"
-          data-testid="learn-quiz-next"
-          onClick={goNext}
-        >
-          {index + 1 >= round.length ? ui.finish : ui.next}
+        <button ref={nextRef} type="button" className="gl-btn gl-btn--primary" data-testid="learn-quiz-next" onClick={advance}>
+          {index + 1 >= round.length ? ui.finish : ui.next} →
         </button>
       ) : null}
     </section>

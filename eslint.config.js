@@ -5,7 +5,13 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'dist-full/**', 'node_modules/**', 'reference/**', 'tools/**', 'brainroot-assets*/**', 'internal-data/**', 'scripts/capture.ts'] },
+  // Ngoài phạm vi mã sản phẩm: output build, tài nguyên thiết kế/tham chiếu (DesignKit/PolishKit — chứa mã mẫu của kit, không phải mã Brainroot),
+  // dữ liệu nội bộ, công cụ cục bộ, bằng chứng và thư mục sinh tự động. Mã sản phẩm (src, tests, scripts, cấu hình) KHÔNG bị bỏ qua.
+  { ignores: [
+    'dist/**', 'dist-full/**', 'node_modules/**', 'coverage/**', 'test-results/**', 'playwright-report/**',
+    '**/*-DesignKit/**', '**/*-FinalDesignKit/**', '**/*-PolishKit/**',
+    'reference/**', 'tools/**', 'brainroot-assets*/**', 'internal-data/**', 'evidence-baseline/**',
+  ] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

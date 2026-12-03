@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SiteFooter } from './components/landing/SiteFooter';
 import { SiteHeader } from './components/landing/SiteHeader';
 import { RouteScrollAndFocus } from './components/routing/RouteScrollAndFocus';
@@ -7,7 +7,6 @@ import { HERO_CONTENT } from './data/landing';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
 import { getHeaderCopy, getOAnQuanTabletopCopy } from './i18n/siteCopy';
 import { AboutPage } from './pages/AboutPage';
-import { FactActDetailPage } from './pages/FactActDetailPage';
 import { FactActTrialPage } from './pages/FactActTrialPage';
 import { GameLibraryPage } from './pages/GameLibraryPage';
 import { GreenConnectPage } from './pages/GreenConnectPage';
@@ -15,7 +14,6 @@ import { GreenLearnPage } from './pages/GreenLearnPage';
 import { GreenQuestPage } from './pages/GreenQuestPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { OAnQuanXanhDetailPage } from './pages/OAnQuanXanhDetailPage';
 import { ScreenshotsGalleryPage } from './pages/ScreenshotsGalleryPage';
 import { OQV2_ENABLED } from './utils/featureFlags';
 import { isHomeRoute } from './utils/routeNavigation';
@@ -32,7 +30,8 @@ function AppLayout() {
   const location = useLocation();
   const { locale } = useI18n();
   const headerCopy = getHeaderCopy(locale);
-  const headerVariant = isHomeRoute(location.pathname)
+  // BR-T048: /games, /quest, /learn, /connect and /about share the homepage's transparent overlay header over their full-bleed scenes.
+  const headerVariant = isHomeRoute(location.pathname) || location.pathname === '/games' || location.pathname === '/quest' || location.pathname === '/learn' || location.pathname === '/connect' || location.pathname === '/about' || location.pathname === '/games/fact-act/play' || location.pathname === '/games/o-an-quan-xanh/play'
     ? 'overlay-hero'
     : 'solid-ivory';
 
@@ -50,11 +49,12 @@ function AppLayout() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/games" element={<GameLibraryPage />} />
-          <Route path="/games/fact-act" element={<FactActDetailPage />} />
           <Route path="/games/fact-act/play" element={<FactActTrialPage />} />
+          {/* The two intro pages were removed; old URLs keep working (Desktop UI/UX Closeout, 02/12/2026). */}
+          <Route path="/games/fact-act" element={<Navigate to="/games/fact-act/play" replace />} />
           <Route
             path="/games/o-an-quan-xanh"
-            element={<OAnQuanXanhDetailPage />}
+            element={<Navigate to={OQV2_ENABLED ? '/games/o-an-quan-xanh/play' : '/games'} replace />}
           />
           {OAnQuanV2Page ? (
             <Route

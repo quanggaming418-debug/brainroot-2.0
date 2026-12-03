@@ -13,7 +13,7 @@
 
 The sitewide Desktop-only decision in [AGENTS.md](../AGENTS.md) supersedes mobile layout test gates in older specs and handoffs. Run visual and interaction checks at **1280×720, 1366×768, 1440×900, and 1920×1080**. Use one small-screen smoke to confirm the desktop layout opens and public routes still work. Keep browser zoom available. Treat horizontal scrolling at smaller sizes as expected for the 1280 CSS px layout.
 
-For an explicitly authorized responsive recovery, set `VITE_LAYOUT_MODE=responsive` before starting Vite or building. Restart or rebuild after changing it. The default restores Desktop-only for all hosts and dev entry points. Check the published FULL mode separately from the layout setting.
+**R1 (PO 02/12/2026): the default is now Responsive.** Set `VITE_LAYOUT_MODE=desktop` before starting Vite or building to return to the Desktop-only 1280 CSS px layout; restart or rebuild after changing it. For release polish, check 390×844 and 768×1024 first (extra smoke at 360 and 430) and confirm no horizontal overflow outside intended areas. Check the published FULL mode separately from the layout setting.
 
 ## Priority E2E scenarios
 1. Guest opens landing → catalog → playable sample → feedback (no login).

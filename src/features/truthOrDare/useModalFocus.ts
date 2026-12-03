@@ -10,6 +10,8 @@ const FOCUSABLE =
 export function useModalFocus(
   active: boolean,
   containerRef: RefObject<HTMLElement | null>,
+  /** Optional: element to restore focus to on close (defaults to the element focused when the dialog opened). */
+  restoreTarget?: () => HTMLElement | null,
 ): void {
   useEffect(() => {
     if (!active) return;
@@ -45,9 +47,11 @@ export function useModalFocus(
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      if (opener && document.contains(opener)) {
-        opener.focus({ preventScroll: true });
+      const target = restoreTarget?.() ?? opener;
+      if (target && document.contains(target)) {
+        target.focus({ preventScroll: true });
       }
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- restoreTarget is read only at close time
   }, [active, containerRef]);
 }

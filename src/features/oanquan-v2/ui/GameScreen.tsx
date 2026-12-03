@@ -14,7 +14,7 @@ import { HandSprite } from './Hand';
 import { Mascot, SeedToken } from './Icons';
 import { BASKET, FX, GARDEN_DESKTOP, GARDEN_MOBILE, QUAN_MASCOT, type HandPose, type MascotId, type MascotPose } from './assets';
 import { applyFrame, buildFrames, frameDuration, snapshotOf, type Frame, type Snapshot } from './playback';
-import { RulesDialog, SoundToggle, StatusChips, pitName, useLayout, useReducedMotion, type Setup } from './shared';
+import { RulesDialog, SoundToggle, pitName, useLayout, useReducedMotion, type Setup } from './shared';
 import { useTr, type Key, type Lazy, type Tr } from './i18n';
 
 // ------------------------------------------------------------------ văn bản
@@ -560,7 +560,6 @@ export function GameScreen({ setup, onEnd, onQuit }: {
     <div className={`oq2-game oq2-game--${layout}`} data-stage={anim ? 'playing' : stage.kind} data-frame={curFrame?.kind ?? ''} style={{ '--oq2-dockh': `${dockH}px`, '--oq2-garden': `url(${layout === 'portrait' ? GARDEN_MOBILE : GARDEN_DESKTOP})` } as CSSProperties}>
       <header className="oq2-header" inert={overlay}>
         <span className="oq2-header__brand">Brainroot<span aria-hidden="true">.</span> <em>{t('game.brand')}</em></span>
-        <StatusChips />
         <span className="oq2-header__actions">
           <SoundToggle />
           <button type="button" className="oq2-btn oq2-btn--small" onClick={() => setRulesOpen(true)}>{t('game.rules')}</button>

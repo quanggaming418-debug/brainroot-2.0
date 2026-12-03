@@ -1,0 +1,1148 @@
+/* ==========================================================================
+   Brainroot - Truth or Dare — Final: The Green Game Table × Original Card System
+   Loaded after truth-or-dare-v1.css; it overrides the earlier cream-card tabletop.
+   Layout: Session HUD | Card Stage | Action HUD. Cards use the original artwork (ratio 7:12).
+   Desktop only; the earlier mobile fallbacks in v1 stay untouched.
+   ========================================================================== */
+
+.tod-tabletop {
+  /* Card height follows the viewport below the site header + breadcrumb (≈156px) and never exceeds 600px. */
+  --tod-chrome-h: 156px;
+  --tod-card-h: clamp(400px, calc(100svh - var(--tod-chrome-h) - 96px), 600px);
+  --tod-card-w: calc(var(--tod-card-h) * 7 / 12);
+  --tod-paper: rgba(255, 249, 233, 0.96);
+  --tod-ink: #203e30;
+  min-height: max(560px, calc(100svh - var(--tod-chrome-h)));
+  background: #9db57f;
+}
+
+.tod-tabletop__table {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+/* Rules trigger sits on the table's top-right corner, outside the card art. */
+.tod-hud {
+  position: absolute;
+  top: 14px;
+  right: clamp(16px, 3vw, 44px);
+  left: auto;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  z-index: 8;
+}
+
+.tod-hud__rules {
+  min-height: 42px;
+  padding: 8px 20px;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(38, 59, 49, 0.22);
+}
+
+/* ── Three-column table ─────────────────────────────────────────────────── */
+.tod-table {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 3vw, 44px) 28px;
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr) minmax(250px, 320px);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 2.2vw, 36px);
+}
+
+.tod-slot--left {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+.tod-slot--center {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.tod-slot--right {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+}
+
+.tod-stage-center.tod-slot--center {
+  max-width: 820px;
+}
+
+/* ── Paper panels ───────────────────────────────────────────────────────── */
+.tod-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--tod-paper);
+  border: 1px solid rgba(99, 137, 76, 0.22);
+  box-shadow: 0 14px 34px rgba(46, 38, 26, 0.26);
+  color: var(--tod-ink);
+  text-align: left;
+}
+
+.tod-panel__kicker {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a6a3c;
+}
+
+.tod-panel__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--tod-ink);
+}
+
+.tod-panel__chip {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #dcebd6;
+  color: #264835;
+  border: 1px solid rgba(99, 137, 76, 0.35);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.tod-panel__meta {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #4a5c50;
+}
+
+.tod-panel__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #2f4a3b;
+}
+
+.tod-panel__text--soft {
+  font-size: 13px;
+  color: #4a5c50;
+}
+
+.tod-panel .tod-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Session HUD */
+.tod-session-panel__count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tod-session-panel__count strong {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.tod-session-panel__count small {
+  font-size: 15px;
+  font-weight: 700;
+  color: #4a5c50;
+}
+
+.tod-session-panel__bar {
+  height: 9px;
+  border-radius: 999px;
+  background: #e1dcc8;
+  overflow: hidden;
+}
+
+.tod-session-panel__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #5d8a45;
+  transition: width 260ms ease;
+}
+
+.tod-session-panel__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Action HUD */
+.tod-action-panel__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tod-action-panel .tod-btn--skip {
+  white-space: normal;
+}
+
+.tod-reader {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fffdf4;
+  border: 1px solid #dcdaca;
+  max-height: 230px;
+  overflow: auto;
+}
+
+.tod-reader__title {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a6a3c;
+}
+
+.tod-reader__text {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #23352c;
+}
+
+.tod-action-panel .tod-timer {
+  border-radius: 14px;
+  justify-content: flex-start;
+  padding: 8px 12px;
+}
+
+.tod-rule-panel .tod-rule-lock-note {
+  max-width: none;
+}
+
+/* ── Arrival ────────────────────────────────────────────────────────────── */
+.tod-intro__title {
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--tod-ink);
+}
+
+.tod-intro__note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #2f4a3b;
+}
+
+.tod-slot--center .tod-deck-preview {
+  width: calc(var(--tod-card-w) * 1.2);
+  height: calc(var(--tod-card-h) * 0.98);
+  margin: 0;
+}
+
+.tod-slot--center .tod-deck-stack--idle {
+  width: calc(var(--tod-card-w) * 0.98);
+  height: calc(var(--tod-card-h) * 0.9);
+}
+
+.tod-slot--center .tod-deck-shadow {
+  width: calc(var(--tod-card-w) * 1.5);
+}
+
+.tod-mascot-pair {
+  position: relative;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+
+.tod-mascot-pair img {
+  width: clamp(110px, 9vw, 160px);
+  height: auto;
+  filter: drop-shadow(0 12px 14px rgba(38, 38, 20, 0.32));
+}
+
+/* ── Original card artwork everywhere a card back is shown ──────────────── */
+.tod-mini-card,
+.tod-shuffle__card,
+.tod-back-deck-sheet {
+  overflow: hidden;
+  border: 0;
+  border-radius: 5% / 2.9%;
+  background: #cfe3d6;
+  box-shadow: 0 10px 22px rgba(46, 38, 26, 0.34);
+}
+
+.tod-mini-card--back3,
+.tod-mini-card--back2 {
+  background: #cfe3d6;
+}
+
+.tod-mini-card--top {
+  padding: 0;
+}
+
+.tod-shuffle__stack {
+  width: calc(var(--tod-card-w) * 0.62);
+  height: calc(var(--tod-card-h) * 0.62 + 0px);
+}
+
+.tod-shuffle__field {
+  height: calc(var(--tod-card-h) * 0.8);
+}
+
+.tod-back-deck-anchor,
+.tod-back-deck-stack {
+  width: calc(var(--tod-card-w) - 4px);
+  height: calc(var(--tod-card-h) - 6px);
+}
+
+/* ── The flipping card ──────────────────────────────────────────────────── */
+.tod-card-arena {
+  min-height: calc(var(--tod-card-h) + 12px);
+  width: auto;
+}
+
+.tod-flip-perspective {
+  width: var(--tod-card-w);
+  aspect-ratio: 7 / 12;
+}
+
+.tod-card-3d {
+  border-radius: 5% / 2.9%;
+  box-shadow:
+    0 22px 30px rgba(46, 34, 20, 0.34),
+    0 3px 6px rgba(46, 34, 20, 0.3);
+}
+
+.tod-card-face {
+  border-radius: 5% / 2.9%;
+  background: #fff9e8;
+  border: 0;
+}
+
+.tod-card-face--back {
+  background: #cfe3d6;
+}
+
+.tod-front-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tod-front-prompt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.23;
+  color: #23352c;
+  overflow-wrap: anywhere;
+}
+
+.tod-front-prompt--truth {
+  left: 15%;
+}
+
+.tod-front-prompt[hidden] {
+  display: none !important;
+}
+
+.tod-front-prompt span {
+  display: block;
+  width: 100%;
+}
+
+.tod-flip-perspective.is-deck-top:hover {
+  transform: translateY(-14px) scale(0.95);
+}
+
+/* ── Choose scene ───────────────────────────────────────────────────────── */
+.tod-choose .tod-stage-heading {
+  padding: 10px 26px;
+  border-radius: 16px;
+  background: var(--tod-paper);
+  box-shadow: 0 10px 24px rgba(46, 38, 26, 0.24);
+}
+
+.tod-choice-grid {
+  max-width: 640px;
+  gap: 24px;
+}
+
+.tod-choice-card {
+  box-shadow: 0 16px 30px rgba(46, 38, 26, 0.28);
+  border-width: 3px;
+  border-color: #fff9e9;
+}
+
+.tod-choice-card.is-locked {
+  opacity: 0.62;
+}
+
+.tod-stage-hint,
+.tod-stage-caption {
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tod-paper);
+  color: var(--tod-ink);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(46, 38, 26, 0.2);
+}
+
+.tod-done-box {
+  align-items: center;
+  text-align: center;
+  padding: 28px 32px;
+}
+
+.tod-done-box .tod-tiny-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tod-done-box .tod-tiny-actions .tod-btn {
+  width: auto;
+}
+
+/* The earlier vine/grass layers are gone; keep the Brainie helper clear of the Action HUD. */
+.tod-tabletop .tod-bot,
+.tod-tabletop [class*='tod-bot-fab'] {
+  z-index: 9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tod-session-panel__bar span {
+    transition: none;
+  }
+  .tod-flip-perspective.is-deck-top:hover {
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
+/* Choice cards: the mascot box is fixed so labels never sit on the art. */
+.tod-choice-card {
+  --tod-choice-art-h: clamp(110px, calc(100svh - 560px), 170px);
+  padding: 20px 16px 18px;
+  gap: 8px;
+}
+
+.tod-choice-card__art {
+  flex: none;
+  height: var(--tod-choice-art-h);
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.tod-choice-card__art img {
+  width: auto;
+  height: var(--tod-choice-art-h);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.tod-choice-card__meta {
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+
+.tod-mascot-pair {
+  padding-right: 84px;
+}
+
+.tod-choose .tod-stage-heading {
+  width: auto;
+  max-width: 100%;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.2;
+  padding: 10px 24px;
+  text-align: center;
+}
+
+/* Arrival panel: centred, evenly spaced block (kicker / title / button). */
+.tod-intro {
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 28px 26px 30px;
+}
+
+.tod-intro__title {
+  text-wrap: balance;
+}
+
+.tod-intro .tod-btn {
+  margin-top: 6px;
+}
+
+/* HUD panels: one consistent, centred rhythm (kicker / title / content / actions / note). */
+.tod-session-panel,
+.tod-action-panel,
+.tod-rule-panel {
+  align-items: stretch;
+  text-align: center;
+  gap: 14px;
+  padding: 24px 24px 22px;
+}
+
+.tod-session-panel .tod-panel__chip,
+.tod-action-panel .tod-panel__chip {
+  align-self: center;
+}
+
+.tod-session-panel__count {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tod-session-panel__count span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4a5c50;
+}
+
+.tod-session-panel__count strong {
+  font-size: 44px;
+}
+
+.tod-session-panel__buttons {
+  margin-top: 2px;
+}
+
+.tod-action-panel .tod-timer {
+  justify-content: center;
+}
+
+/* Keep the floating Brainie button clear of the Action HUD's last line. */
+.tod-slot--right.tod-panel {
+  margin-bottom: 64px;
+}
+
+/* Session HUD, simplified: title + counter on one row, bar, two buttons, one small note. */
+.tod-session-panel {
+  text-align: left;
+  gap: 10px;
+  padding: 20px 22px 18px;
+}
+
+.tod-session-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tod-session-panel__count {
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--tod-ink);
+}
+
+.tod-session-panel__count small {
+  font-size: 15px;
+  font-weight: 700;
+  color: #4a5c50;
+}
+
+.tod-session-panel .tod-panel__text--soft:first-of-type {
+  margin-top: -6px;
+}
+
+.tod-session-panel__bar {
+  margin: 2px 0 6px;
+}
+
+/* ── Rulebook (Final): clean paper book, brand palette ─────────────────── */
+.tod-rulebook-shell {
+  width: min(1000px, 94vw);
+  gap: 16px;
+}
+
+.tod-rulebook-topbar {
+  padding: 0 4px;
+}
+
+.tod-rulebook-title {
+  font-size: 22px;
+  letter-spacing: 0.01em;
+}
+
+.tod-rulebook-draft {
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.16);
+  border: 1px solid rgba(255, 250, 240, 0.28);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tod-book-spread {
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #5a7d50, #3f5e3a);
+  box-shadow:
+    0 30px 70px rgba(18, 29, 23, 0.5),
+    inset 0 0 0 2px rgba(231, 154, 124, 0.55);
+}
+
+.tod-book-spread.is-double {
+  grid-template-columns: 1fr 16px 1fr;
+}
+
+.tod-book-spine {
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    rgba(38, 59, 49, 0.32),
+    rgba(255, 250, 240, 0.05) 50%,
+    rgba(38, 59, 49, 0.32)
+  );
+}
+
+.tod-book-page {
+  min-height: 500px;
+  background: linear-gradient(180deg, #fffaf0, #f8f0df);
+  border-radius: 14px 6px 6px 14px;
+  box-shadow: inset 0 0 0 1px rgba(38, 59, 49, 0.08);
+}
+
+.tod-book-page--right {
+  border-radius: 6px 14px 14px 6px;
+}
+
+/* inner page shading toward the spine */
+.tod-book-page--left::after,
+.tod-book-page--right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 46px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tod-book-page--left::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(38, 59, 49, 0.1), transparent);
+}
+
+.tod-book-page--right::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(38, 59, 49, 0.1), transparent);
+}
+
+/* drop the busy paper texture / tape from the old art */
+.tod-book-page__bg,
+.tod-book-page__tape {
+  display: none;
+}
+
+.tod-book-page__leaf {
+  width: 44px;
+  opacity: 0.8;
+  bottom: 16px;
+  left: 22px;
+  right: auto;
+}
+
+.tod-book-page__content {
+  padding: 40px 44px 28px;
+  gap: 14px;
+}
+
+.tod-book-kicker {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(166, 198, 182, 0.4);
+  color: #2f5a3f;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+}
+
+.tod-book-heading {
+  font-size: 26px;
+  line-height: 1.2;
+  color: #1f3329;
+}
+
+.tod-book-art {
+  margin: 2px 0;
+  padding: 14px 0;
+  gap: 22px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, rgba(166, 198, 182, 0.3), transparent 70%);
+}
+
+.tod-book-art img {
+  width: 110px;
+  height: 110px;
+}
+
+.tod-book-body {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #2f463a;
+}
+
+.tod-book-list {
+  list-style: none;
+  padding: 0;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.tod-book-list li {
+  position: relative;
+  padding: 10px 14px 10px 42px;
+  border-radius: 12px;
+  background: rgba(166, 198, 182, 0.2);
+}
+
+.tod-book-list li::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50% 0 50% 50%;
+  background: #6f9a63;
+  transform: rotate(-45deg);
+}
+
+.tod-book-footnote {
+  font-size: 12.5px;
+  border-top: 1px solid rgba(38, 59, 49, 0.12);
+}
+
+.tod-book-pagenum {
+  font-size: 12px;
+  color: #4b7a56;
+}
+
+.tod-rulebook-counter {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.16);
+}
+
+/* ── Rulebook motion (Final): soft page turn ───────────────────────────── */
+.tod-book-spread.is-turning-next .tod-book-page--right,
+.tod-book-spread.is-turning-prev .tod-book-page--left {
+  animation: none;
+}
+
+.tod-book-page__content {
+  animation: todPageContentIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tod-book-spread[data-turn='next'] .tod-book-page__content {
+  --tod-page-dx: 26px;
+}
+
+.tod-book-spread[data-turn='prev'] .tod-book-page__content {
+  --tod-page-dx: -26px;
+}
+
+.tod-book-spread:not([data-turn]) .tod-book-page__content {
+  --tod-page-dx: 0px;
+}
+
+@keyframes todPageContentIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tod-page-dx, 0px)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* A soft light sweep over the page that "arrives" */
+.tod-book-spread[data-turn='next'] .tod-book-page--right::before,
+.tod-book-spread[data-turn='prev'] .tod-book-page--left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to var(--tod-sweep-dir, right),
+    rgba(38, 59, 49, 0.16),
+    rgba(38, 59, 49, 0) 60%
+  );
+  animation: todPageSweep 560ms ease-out both;
+}
+
+.tod-book-spread[data-turn='prev'] .tod-book-page--left::before {
+  --tod-sweep-dir: left;
+}
+
+@keyframes todPageSweep {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.tod-book-open-wrap {
+  animation: todBookPop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tod-rulebook-controls .tod-btn {
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tod-rulebook-controls .tod-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tod-book-page__content,
+  .tod-book-open-wrap,
+  .tod-book-spread[data-turn] .tod-book-page::before {
+    animation: none !important;
+  }
+}
+
+/* ── Brainie FAQ chat (Final): clean helper card ───────────────────────── */
+.tod-bot-popover {
+  width: min(380px, calc(100vw - 28px));
+  max-height: min(560px, calc(100svh - 120px));
+  border-radius: 24px;
+  background: #fffaf0;
+  border: 1px solid rgba(38, 59, 49, 0.1);
+  box-shadow:
+    0 26px 60px rgba(18, 29, 23, 0.32),
+    0 2px 0 rgba(255, 255, 255, 0.7) inset;
+  transform-origin: bottom right;
+  animation: todBotOpen 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes todBotOpen {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tod-bot-popover__border {
+  display: none;
+}
+
+.tod-bot-popover__inner {
+  padding: 0;
+  gap: 0;
+}
+
+.tod-bot-header {
+  padding: 14px 14px 14px 16px;
+  border-bottom: none;
+  background: linear-gradient(135deg, #5a8a67, #3f6b50);
+  color: #fffaf0;
+}
+
+.tod-bot-header__avatar {
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 0 2px rgba(255, 250, 240, 0.5);
+}
+
+.tod-bot-header__title {
+  font-size: 15.5px;
+  color: #fffaf0;
+}
+
+.tod-bot-offline-pill {
+  margin-top: 3px;
+  padding: 2px 9px;
+  background: rgba(255, 250, 240, 0.2);
+  color: #fffaf0;
+  font-size: 11px;
+}
+
+.tod-bot-close {
+  color: #fffaf0;
+  background: rgba(255, 250, 240, 0.14);
+}
+
+.tod-bot-close:hover {
+  background: rgba(255, 250, 240, 0.28);
+}
+
+.tod-bot-messages {
+  min-height: 150px;
+  max-height: 260px;
+  padding: 16px 16px 8px;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.tod-bot-bubble {
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-radius: 18px;
+  animation: todBubbleIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tod-bot-bubble--brainie {
+  background: #e9f2e6;
+  border-bottom-left-radius: 6px;
+}
+
+.tod-bot-bubble--user {
+  background: #e79a7c;
+  color: #2a1a12;
+  border-bottom-right-radius: 6px;
+}
+
+@keyframes todBubbleIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tod-bot-suggestions {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 4px 16px 10px;
+}
+
+.tod-bot-chip {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(99, 137, 76, 0.3);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.tod-bot-chip:hover {
+  background: #eef6ea;
+  border-color: #63894c;
+  transform: translateX(2px);
+}
+
+.tod-bot-form {
+  padding: 10px 14px 14px;
+  border-top: 1px solid rgba(38, 59, 49, 0.08);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.tod-bot-input {
+  padding: 10px 14px;
+  border-color: rgba(99, 137, 76, 0.3);
+}
+
+.tod-bot-input:focus-visible {
+  outline: 2px solid #63894c;
+  outline-offset: 1px;
+}
+
+.tod-bot-send {
+  padding: 10px 16px;
+  background: #4f7a4a;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.tod-bot-send:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tod-bot-popover,
+  .tod-bot-bubble {
+    animation: none !important;
+  }
+}
+
+/* ── Site chrome sync: overlay header + breadcrumb pill, like Quest / Learn / Connect ── */
+.app-shell:has(.tod-page) .brand {
+  padding: 2px 14px 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 244, 0.86);
+  box-shadow: 0 2px 12px rgba(38, 59, 49, 0.14);
+  text-shadow: none;
+}
+
+.tod-tabletop {
+  /* The table now runs full-bleed under the transparent header */
+  min-height: max(560px, 100svh);
+}
+
+.tod-table {
+  padding-top: calc(var(--tod-chrome-h) + 36px);
+}
+
+.tod-hud {
+  top: 104px;
+}
+
+/* ==========================================================================
+   R1 (Responsive, tablet + mobile): the three-column table becomes one column.
+   Order: card stage → action HUD / rule panel → session HUD (arrival: intro → deck → mascots).
+   The card is sized from BOTH height and width, so it never leaves the viewport. Desktop (≥ 901px) is untouched.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .tod-tabletop {
+    --tod-chrome-h: 150px;
+    --tod-card-h: min(clamp(300px, calc(100svh - 400px), 520px), calc((100vw - 56px) * 12 / 7));
+    min-height: 100svh;
+  }
+
+  .tod-hud {
+    top: 112px;
+    right: 14px;
+  }
+
+  .tod-hud__rules {
+    min-height: 44px;
+  }
+
+  .tod-table {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-items: start;
+    justify-items: stretch;
+    row-gap: 16px;
+    padding: 172px 16px 32px;
+  }
+
+  .tod-slot--left,
+  .tod-slot--center,
+  .tod-slot--right {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .tod-slot--center {
+    justify-self: center;
+    order: 2;
+    max-width: 100%;
+  }
+
+  .tod-slot--left.tod-intro {
+    order: 1;
+  }
+
+  .tod-slot--right {
+    order: 3;
+  }
+
+  .tod-session-panel {
+    order: 4;
+  }
+
+  .tod-stage-center.tod-slot--center {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .tod-intro__title {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .tod-mascot-pair {
+    align-self: center;
+    justify-self: center;
+  }
+
+  .tod-mascot-pair img {
+    width: clamp(84px, 24vw, 130px);
+  }
+
+  .tod-choice-grid {
+    max-width: 100%;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tod-choice-card {
+    padding: 14px 8px 12px;
+    min-width: 0;
+  }
+
+  .tod-choice-card__label {
+    font-size: 18px;
+  }
+
+  .tod-choose .tod-stage-heading {
+    padding: 10px 16px;
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .tod-panel .tod-btn,
+  .tod-hud__pill,
+  .tod-btn {
+    min-height: 44px;
+  }
+
+  .tod-reader {
+    max-height: 200px;
+  }
+
+  .tod-done-box {
+    padding: 22px 18px;
+  }
+}

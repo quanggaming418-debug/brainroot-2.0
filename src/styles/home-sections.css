@@ -1,0 +1,46 @@
+/* Homepage only: Four Gateways (#worlds) and Growth Journey (#about). Scoped to .home-gateways / .home-growth; shared header, hero, footer untouched. */
+.home-gateways{--gate-paper:#f6f1e5;--gate-forest:#203d2e;--gate-muted:#526659;position:relative;background:var(--gate-paper);color:var(--gate-forest);padding:42px 0 28px;overflow:hidden;isolation:isolate;scroll-margin-top:24px}
+.home-gateways__inner{width:min(80%,1180px);margin-inline:auto;position:relative;z-index:1}
+.home-gateways__heading{text-align:center;margin:0 0 30px;position:relative}
+.home-gateways__eyebrow{font-size:14px;font-weight:700;letter-spacing:.075em;color:#527747;margin:0 0 9px;line-height:1.5}
+.home-gateways__title{font-weight:800;font-size:clamp(30px,3vw,44px);line-height:1.18;margin:0 0 13px;color:var(--gate-forest);letter-spacing:-.025em}
+.home-gateways__summary{font-size:18px;line-height:1.5;margin:0 auto;max-width:750px;color:var(--gate-muted)}
+.home-gateways__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.home-gateway{position:relative;display:block;aspect-ratio:9/4;overflow:hidden;isolation:isolate;border-radius:22px;text-decoration:none;color:#fffaf0;background:#304a35;box-shadow:0 8px 22px #253e281c;outline-offset:5px;transition:box-shadow .26s ease;min-width:0}
+.home-gateway__scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:scale(1);z-index:0;pointer-events:none}
+.home-gateway__scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(18,40,29,.12) 46%,rgba(18,40,29,.78) 72%,rgba(18,40,29,.92) 100%);z-index:1;pointer-events:none}
+.home-gateway__copy{position:absolute;z-index:2;left:22px;right:76px;bottom:18px;pointer-events:none}
+.home-gateway__title{display:block;font-size:clamp(21px,1.7vw,27px);line-height:1.16;font-weight:800;margin:0 0 5px;color:inherit;text-shadow:0 1px 3px #17291b66}
+.home-gateway__desc{display:block;font-size:16px;line-height:1.4;margin:0;color:inherit}
+.home-gateway__arrow{position:absolute;z-index:2;right:16px;bottom:17px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#203d2e;background:#fff5df;transition:transform .25s ease,background .25s ease;pointer-events:none}
+.home-gateway__arrow svg{width:21px;height:21px;display:block}
+@media(hover:hover){.home-gateway:hover{box-shadow:0 10px 26px #203d2e38}.home-gateway:hover .home-gateway__scene{transform:scale(1.035)}.home-gateway:hover .home-gateway__arrow{transform:translate(3px,-3px);background:#e3ebd2}}
+.home-gateway:focus-visible{outline:3px solid #174e42;outline-offset:4px;box-shadow:0 10px 26px #203d2e38}
+.home-gateway:focus-visible .home-gateway__scene{transform:scale(1.035)}
+.home-gateway:focus-visible .home-gateway__arrow{transform:translate(3px,-3px);background:#e3ebd2}
+/* The section only receives programmatic focus (Hero CTA / anchor); it is not a control, so no ring around it. */
+.home-gateways:focus,.home-gateways:focus-visible{outline:none}
+
+.home-growth{--growth-paper:#f6f1e5;--growth-forest:#203d2e;position:relative;isolation:isolate;background:var(--growth-paper);color:var(--growth-forest);min-height:100svh;display:flex;align-items:center;padding:56px 0 72px;scroll-margin-top:24px;overflow:hidden}
+.home-growth__scene{margin:0 auto;flex:0 1 auto;width:min(100%,1774px);position:relative;aspect-ratio:2/1}
+.home-growth__art{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}
+/* Edge blend is decoration only; the image stays full-frame. A browser without mask support shows the intact image. */
+@supports(mask-image:linear-gradient(#000,transparent)){.home-growth__art{mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 92%,transparent 100%),linear-gradient(to right,transparent 0%,#000 1.5%,#000 98.5%,transparent 100%);mask-composite:intersect}}
+/* Copy sits on the sky of the panorama; a cream scrim behind it keeps the text above 4.5:1. */
+.home-growth__scene::before{content:"";position:absolute;inset:0 0 auto 0;height:46%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 66% 100% at 50% 0,rgba(246,241,229,.97) 0%,rgba(246,241,229,.93) 52%,rgba(246,241,229,0) 100%)}
+.home-growth__intro{position:absolute;z-index:2;left:50%;top:5.5%;transform:translateX(-50%);width:min(80%,1000px);text-align:center}
+.home-growth__eyebrow{margin:0 0 8px;color:#2c4a27;font-size:14px;font-weight:700;letter-spacing:.09em;line-height:1.5}
+.home-growth__heading{margin:0 auto 12px;max-width:1100px;font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.home-growth__mission{max-width:760px;margin:0 auto;font-size:18px;line-height:1.6;color:#3f5547}
+.home-growth__link-row{position:absolute;z-index:2;left:0;right:0;bottom:5%;margin:0;text-align:center}
+.home-growth__link{display:inline-flex;align-items:center;gap:12px;color:var(--growth-forest);font-size:18px;font-weight:750;line-height:1.5;text-decoration:none;padding:9px 24px;outline-offset:4px;border-radius:999px;background:rgba(255,250,240,.94);box-shadow:0 6px 18px #203d2e30}
+.home-growth__link-label{text-decoration:underline;text-underline-offset:5px}
+.home-growth__link span[aria-hidden]{display:inline-block;text-decoration:none;transition:transform .2s ease}
+.home-growth__link:hover span[aria-hidden],.home-growth__link:focus-visible span[aria-hidden]{transform:translateX(4px)}
+.home-growth__link:focus-visible{outline:3px solid #174e42}
+.home-growth:focus,.home-growth:focus-visible{outline:none}
+
+@media(prefers-reduced-motion:reduce){
+.home-gateway,.home-gateway__scene,.home-gateway__arrow,.home-growth__link span[aria-hidden]{transition:none!important}
+.home-gateway:hover .home-gateway__scene,.home-gateway:focus-visible .home-gateway__scene,.home-gateway:hover .home-gateway__arrow,.home-gateway:focus-visible .home-gateway__arrow,.home-growth__link:hover span[aria-hidden],.home-growth__link:focus-visible span[aria-hidden]{transform:none!important}
+}

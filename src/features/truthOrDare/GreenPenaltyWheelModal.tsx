@@ -177,7 +177,7 @@ export function GreenPenaltyWheelModal({
               disabled={isSpinning}
               onClick={onStopSession}
             >
-              {labels.stop} ({copy.wheelSafeExitLabel})
+              {labels.stop}
             </button>
           </div>
         </div>
