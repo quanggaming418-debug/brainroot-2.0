@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   CATEGORIES,
@@ -86,13 +86,21 @@ test('event dates follow the locale and never shift with the time zone', () => {
   assert.equal(formatEventDate('2022-08', 'vi'), '08/2022');
 });
 
-test('no photo is cleared for production: every photo is unverified and none is runtime-enabled', () => {
+test('only the 7 community photos confirmed by the Product Owner are runtime-enabled; the 3 story photos stay unverified', () => {
   assert.equal(PHOTOS.length, 10);
-  for (const p of PHOTOS) {
-    assert.equal(p.allowRuntime, false, p.id);
+  const cleared = PHOTOS.filter((p) => p.allowRuntime);
+  assert.equal(cleared.length, 7);
+  assert.deepEqual(cleared.map((p) => p.id).sort(), COMMUNITIES.map((c) => c.imageId).sort());
+  for (const p of cleared) {
+    assert.match(p.runtimePath ?? '', /^assets\/green-connect\/photos\/[a-z0-9-]+\.webp$/, p.id);
+    assert.ok(existsSync(`public/${p.runtimePath}`), `${p.id}: tệp ảnh local tồn tại`);
+    assert.match(p.exactPhotoSourceUrl ?? '', /^https:\/\//, p.id);
+    assert.ok(p.credit, p.id);
+    assert.notEqual(p.rightsStatus, 'unverified', p.id);
+    assert.equal(resolvePhoto(p)?.review, false, p.id);
+  }
+  for (const p of PHOTOS.filter((x) => !x.allowRuntime)) {
     assert.equal(p.runtimePath, null, p.id);
-    assert.equal(p.credit, null, p.id);
-    assert.equal(p.exactPhotoSourceUrl, null, p.id);
     assert.equal(p.rightsStatus, 'unverified', p.id);
     // Non-production contexts resolve to nothing (review photos exist only on the Vite dev server).
     if (!reviewPhotosEnabled()) assert.equal(resolvePhoto(p), null, p.id);
