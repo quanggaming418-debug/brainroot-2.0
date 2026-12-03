@@ -93,3 +93,7 @@ node scripts/serve-dist-headers.mjs dist 4180   # máy chủ cục bộ mô ph�
 
 ## 7. Trước khi push (rà soát PR đơn nhất)
 Xem `planning/PROJECT_STATE.md` và nội dung PR dự thảo do BR-T042 chuẩn bị. Quyền công bố art V3 trên repo công khai và website cho Hackathon đã được Product Owner xác nhận (24/11/2026, `OQ-20`), nguồn gốc ghi ở `docs/oanquan-v2/ASSET_AUDIT_DRAFT.md` §5; không bao gồm quyền thương mại hay cấp phép lại. Còn lại: khai báo AI nếu BTC yêu cầu (`docs/HACKATHON_COMPLIANCE.md`).
+
+## Ghi chú vận hành thực tế (R3, 03/12/2026)
+- Merge/push vào `main` hiện tự kích hoạt build production từ Git (không có dữ liệu FULL). Sau mỗi thay đổi mã trên `main`, deploy lại FULL thủ công (`npm run build:full` → `wrangler pages deploy <thư mục mới> --project-name brainroot --branch main`). Commit chỉ tài liệu dùng `[CF-Pages-Skip]`.
+- Deploy tay luôn xóa `404.html` (mất SPA fallback nếu còn). Production hiện tại: deployment `555438d4-3474-49e2-95b5-161694119464`, rollback `702ff636-905f-4248-8259-92764ebf186a`.

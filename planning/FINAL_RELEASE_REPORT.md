@@ -1,0 +1,45 @@
+# FINAL RELEASE REPORT — Brainroot 2.0 (R3, 03/12/2026)
+
+## 1. Phiên bản phát hành
+Brainroot 2.0.0 — bản **FULL** (Ô ăn quan xanh 100 thẻ), Responsive mặc định, SPA, Truth or Dare 20/63 lá, minh họa trung tính cho Green Connect.
+
+## 2. Production URL
+https://brainroot-55i.pages.dev (Cloudflare Pages, project `brainroot`). Chuyển hướng từ GitHub Pages (`/brainroot-2.0/…`) → Cloudflare: PASS.
+
+## 3. Commit SHA và release tag
+- Commit phát hành (merge PR vào `main`): `0441323` (`04413230b78192daa7653e4a58b4d8903f6f3036`). Cây mã bằng đúng nhánh `release/final-candidate` @ `f6eb52a`.
+- Tag: `v2.0.0` (annotated, trỏ `0441323`).
+
+## 4. Cloudflare deployment
+- Production: `555438d4-3474-49e2-95b5-161694119464` — https://555438d4.brainroot-55i.pages.dev (deploy thủ công bằng wrangler từ build FULL mới, Node 24.16, `CF_PAGES=1`, không có `404.html`).
+- Preview đã kiểm: `4887d6d1` (alias `release-final-candidate.brainroot-55i.pages.dev`).
+- Rollback: `702ff636-905f-4248-8259-92764ebf186a` (xác minh còn tồn tại 03/12).
+- Lưu ý: merge vào `main` đã kích hoạt một deployment production từ Git (`7bc0b79c`, build không có dữ liệu FULL); bản FULL thủ công được deploy sau đó và là bản đang phục vụ (xác minh bằng bundle `index-CK89Ale5.js`, nạp đủ luồng Ô ăn quan).
+
+## 5. Phạm vi tính năng
+Home; Green Play (Truth or Dare 20 lá + Green Penalty wheel; Ô ăn quan xanh 100 thẻ); Green Quest + Green Explorer Certificate (PNG/PDF); Green Learn; Green Connect; About; VI/EN; Responsive mobile/tablet/desktop.
+
+## 6. Kết quả Preview và production smoke
+- Unit 147/147, Full E2E 138/138 (R2), lint/typecheck PASS; CI GitHub (typecheck, lint, test, build) PASS trên PR.
+- Preview và production: header/CSP đúng; JS/CSS băm `immutable`, phông 7 ngày, HTML revalidate; robots, sitemap (8 URL), canonical; 12 route và deep-link 200; 16 lượt route desktop 1440/1280 không tràn ngang, không lỗi console/request; 7 route VI/EN × 390/768 không tràn ngang, không lỗi; Ô ăn quan chơi trọn ván (390; Preview thêm 1440); Truth or Dare + vòng quay; chứng nhận PNG/PDF; không PDF/internal-data/tên tệp nguồn trong build (`check-oqv2-isolation --full`, `check-p2-build` PASS).
+- Sự cố tự gây và đã sửa: lần deploy Preview đầu còn `404.html` làm mất SPA fallback; đã xóa và deploy lại trước khi lên production.
+- NOT RUN: thiết bị iOS/Android thật; hiệu năng mobile; luồng bấm đầy đủ VI/EN mọi route trên Preview (đã có ở R2/dev và kiểm nạp trang trên Preview/production).
+
+## 7. Quyết định công bố tài nguyên
+PO xác nhận (03/12/2026): quyền artwork/mascot/logo/ảnh redesign cho phát hành chính thức (OQ-22, D1/D4) và công bố FULL 100 thẻ với mã `BR-RC1-PUBLICATION-20261124` (OQ-19, D2). Giữ minh họa trung tính Green Connect (D3), 20/63 lá ToD (D5), bản HEAD của `HACKATHON_BASELINE.md` (bản local sao lưu ngoài Git). Không đưa lên remote: PDF, 43 lá ToD chưa công khai, `internal-data`, DesignKit, evidence, `tools/`.
+
+## 8. Known Limitations / Post-launch backlog
+- Đường dẫn không tồn tại có đuôi tệp (vd `/x.png`) trả 200 (HTML SPA) do hành vi Cloudflare không có `404.html`.
+- Dữ liệu FULL nằm trong bundle JS nên người dùng truy xuất được (đã được PO chấp nhận khi duyệt công bố).
+- Chưa test thiết bị thật/hiệu năng mobile; chưa ghim Node 24 trên dashboard, chưa bật HSTS, chưa thêm thông báo quyền riêng tư (OQ-27); nợ kỹ thuật không chặn phát hành xem `planning/TECHNICAL_DEBT_REGISTER.md`.
+- Push/merge vào `main` kích hoạt build production Git (không có FULL) — xem mục 9.
+
+## 9. Rollback và quy tắc vận hành
+- Rollback: Cloudflare Pages → Deployments → `702ff636-905f-4248-8259-92764ebf186a` → Rollback (hoặc `wrangler pages deployment` tương đương).
+- **Cẩn thận:** mọi commit mới lên `main` tự build production từ Git (OFF/không FULL). Commit tài liệu dùng `[CF-Pages-Skip]`; thay đổi mã thì phải deploy lại FULL bằng `npm run build:full` rồi `wrangler pages deploy <thư mục mới> --project-name brainroot --branch main`. Luôn xóa `404.html` khi deploy tay.
+
+## 10. Vị trí mã nguồn, tài liệu, backup
+Repo https://github.com/quanggaming418-debug/brainroot-2.0 (`main`, tag `v2.0.0`); tài liệu `docs/`, `planning/`, `logs/`; checkpoint P-0 (tag `desktop-ui-baseline-20261202`, nhánh `checkpoint/desktop-ui-baseline`, backup/bundle) giữ nguyên; dữ liệu nội bộ chỉ ở máy cục bộ (`internal-data/`, `dist-full/`, `brainroot-assets*`, `tools/`).
+
+## 11. Trạng thái
+**PROJECT CLOSED — BRAINROOT RELEASED** (03/12/2026). Chuyển hướng GitHub Pages, production smoke PASS; không phát hiện lỗi chặn.

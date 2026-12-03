@@ -186,3 +186,9 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — lint, typecheck:all, unit 147/147, Full E2E 138/138, build OFF/DEMO/FULL + isolation + p2-build, smoke FULL 1440/1280/768/390, ván Ô ăn quan trọn vẹn (390/768/360/1440), ToD, chứng nhận PNG/PDF, luồng chính VI/EN: PASS. NOT RUN: thiết bị thật, Cloudflare Preview/Production.
 - **Trạng thái Git** — R2 NOT COMMITTED; NO PUSH/PR/MERGE/DEPLOY.
 - **Bàn giao** — `planning/R2_FINAL_ACCEPTANCE_REPORT.md` (bảng D1–D13, kế hoạch R3).
+
+## 2026-12-03 — BR-T054 R3 Release & Project Closure
+- Commit R2 (282f0a7), push `release/final-candidate`, Preview FULL `4887d6d1` (sửa lỗi 404.html tự gây), PR + CI PASS, merge `0441323`, build FULL mới từ cây mã tương đương, deploy production `555438d4`, tag `v2.0.0`.
+- Kiểm thử: headers/CSP/cache, 12 route + deep-link, 16 lượt desktop, VI/EN mobile/tablet nạp trang, Ô ăn quan trọn ván, ToD, chứng nhận PNG/PDF, redirect GitHub Pages, isolation FULL — PASS. NOT RUN: thiết bị thật, hiệu năng mobile.
+- Quyết định PO: xác nhận quyền artwork/mascot/logo và công bố FULL; cho push, Preview, merge, deploy.
+- Rủi ro đã ghi: merge vào `main` kích hoạt build production Git không-FULL (đã bị bản FULL thủ công thay thế).
