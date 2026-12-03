@@ -10,11 +10,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/usth-cleanup-2023.webp",
+    "exactPhotoSourceUrl": "https://usth.edu.vn/green-campus-clean-up-vast-2023-15256/",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://usth.edu.vn/green-campus-clean-up-vast-2023-15256/"
   },
   {
     "id": "photo-greenhub",
@@ -61,11 +61,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/phuc-tan-cleanup.webp",
+    "exactPhotoSourceUrl": "https://keepvietnamclean.org/keep-vietnam-clean-and-projects-abroad-for-vietnam-join-forces-to-clean-up-at-phuc-tan-park-hong-ha-ward.html",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://keepvietnamclean.org/keep-vietnam-clean-and-projects-abroad-for-vietnam-join-forces-to-clean-up-at-phuc-tan-park-hong-ha-ward.html"
   },
   {
     "id": "photo-story-ynet",
@@ -78,11 +78,11 @@
     },
     "fit": "cover",
     "objectPosition": "center",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/lcoy-2024.webp",
+    "exactPhotoSourceUrl": "https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html"
   },
   {
     "id": "photo-kvc",

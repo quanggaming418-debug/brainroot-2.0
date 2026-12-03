@@ -16,7 +16,6 @@ import {
   groupByCategory,
   normalizeSearch,
   resolvePhoto,
-  reviewPhotosEnabled,
 } from '../src/features/connect/connectLogic';
 import { CONNECT_UI } from '../src/features/connect/connectCopy';
 
@@ -86,24 +85,18 @@ test('event dates follow the locale and never shift with the time zone', () => {
   assert.equal(formatEventDate('2022-08', 'vi'), '08/2022');
 });
 
-test('only the 7 community photos confirmed by the Product Owner are runtime-enabled; the 3 story photos stay unverified', () => {
+test('all 10 photos (7 community cards + 3 stories) are confirmed by the Product Owner and runtime-enabled from local assets', () => {
   assert.equal(PHOTOS.length, 10);
-  const cleared = PHOTOS.filter((p) => p.allowRuntime);
-  assert.equal(cleared.length, 7);
-  assert.deepEqual(cleared.map((p) => p.id).sort(), COMMUNITIES.map((c) => c.imageId).sort());
-  for (const p of cleared) {
+  assert.equal(PHOTOS.filter((p) => p.allowRuntime).length, 10);
+  const used = new Set([...COMMUNITIES.map((c) => c.imageId), ...STORIES.map((s) => s.imageId)]);
+  assert.deepEqual([...used].sort(), PHOTOS.map((p) => p.id).sort());
+  for (const p of PHOTOS) {
     assert.match(p.runtimePath ?? '', /^assets\/green-connect\/photos\/[a-z0-9-]+\.webp$/, p.id);
     assert.ok(existsSync(`public/${p.runtimePath}`), `${p.id}: tệp ảnh local tồn tại`);
     assert.match(p.exactPhotoSourceUrl ?? '', /^https:\/\//, p.id);
     assert.ok(p.credit, p.id);
     assert.notEqual(p.rightsStatus, 'unverified', p.id);
     assert.equal(resolvePhoto(p)?.review, false, p.id);
-  }
-  for (const p of PHOTOS.filter((x) => !x.allowRuntime)) {
-    assert.equal(p.runtimePath, null, p.id);
-    assert.equal(p.rightsStatus, 'unverified', p.id);
-    // Non-production contexts resolve to nothing (review photos exist only on the Vite dev server).
-    if (!reviewPhotosEnabled()) assert.equal(resolvePhoto(p), null, p.id);
   }
 });
 
