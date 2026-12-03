@@ -40,7 +40,9 @@ function parseHeaders(text) {
   }
   return rules;
 }
-const matches = (pattern, path) => (pattern.endsWith('*') ? path.startsWith(pattern.slice(0, -1)) : path === pattern);
+// `*` khớp mọi chuỗi (kể cả ở giữa đường dẫn, ví dụ `/assets/*.js`); không có `*` → so khớp chính xác.
+const escapeRe = (text) => text.replace(/[.+?^${}()|[\]\\]/g, (c) => `\\${c}`);
+const matches = (pattern, path) => (pattern.includes('*') ? new RegExp(`^${pattern.split('*').map(escapeRe).join('.*')}$`).test(path) : path === pattern);
 const rules = existsSync(join(root, '_headers')) ? parseHeaders(readFileSync(join(root, '_headers'), 'utf8')) : [];
 
 createServer((req, res) => {

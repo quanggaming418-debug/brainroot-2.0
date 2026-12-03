@@ -2,6 +2,13 @@
 
 > Trạng thái bàn giao mới nhất ở mục P-3 Performance Optimization (02/12/2026, chưa commit). Snapshot sản phẩm ở [PROJECT_STATE.md](../planning/PROJECT_STATE.md).
 
+## 2026-12-03 — R2 Final Acceptance · Claude Code → Product Owner (chờ chốt quyết định; NOT COMMITTED)
+
+- **Task/branch:** `BR-T053` (`IMPLEMENTED_LOCAL`). Nhánh `release/final-candidate` từ `49b01cd` (R1 `ACCEPTED_LOCAL`, 3 commit cục bộ). Không push/PR/merge/deploy/Preview.
+- **Thay đổi local (chưa commit):** `scripts/security-headers.ts`, `scripts/serve-dist-headers.mjs`, `tests/p3-performance.test.ts`, `docs/RELEASE_PLAYBOOK.md`, `planning/{TASKS,PROJECT_STATE,R2_FINAL_ACCEPTANCE_REPORT}.md`, `logs/*`. Còn nguyên không thuộc R2: `docs/HACKATHON_BASELINE.md`, Phụ lục A SAFE_CHECKPOINT_REPORT, `tools/`. Không đụng `dist-full/`.
+- **Kiểm thử:** lint, typecheck:all, unit 147/147, Full E2E 138/138, build OFF/DEMO/FULL + isolation + p2-build, smoke FULL, ván Ô ăn quan trọn vẹn 390/768/360/1440, chứng nhận PNG/PDF: PASS. NOT RUN: thiết bị thật, Cloudflare Preview/Production.
+- **Bước tiếp theo:** PO trả lời bảng D1–D13 (mục 6 báo cáo R2), cấp phép commit R2, push nhánh, Preview, rồi R3 theo mục 8.
+
 ## 2026-12-02 — R1 Release Polish · Claude Code → Product Owner (PO đã nghiệm thu 03/12/2026; đã commit cục bộ)
 
 - **Task/branch:** `BR-T052` (`ACCEPTED_LOCAL`). Nhánh `polish/r1-release-polish` từ `22efc8c` (P-3 đã commit cục bộ, BR-T051 `ACCEPTED_LOCAL`). Không push/PR/merge/deploy/FULL.

@@ -55,11 +55,14 @@ test('P-3: không còn tham chiếu Google Fonts trong mã nguồn CSS/TS của 
   assert.deepEqual(offenders, []);
 });
 
-test('P-3: _headers cache phông 7 ngày, không immutable (URL phông cố định)', () => {
+test('P-3: _headers cache phông 7 ngày, không immutable (URL phông cố định); R2: immutable chỉ cho JS/CSS băm', () => {
   assert.equal(FONT_CACHE_CONTROL, 'public, max-age=604800');
   const file = buildHeadersFile({ inlineStyleHashes: [] });
   assert.match(file, /\/assets\/fonts\/\*\n {2}Cache-Control: public, max-age=604800\n/);
-  assert.ok(!/immutable/.test(file));
+  const blocks = file.split(/\n(?=\/)/);
+  const immutableBlocks = blocks.filter((block) => /immutable/.test(block)).map((block) => block.split('\n')[0]);
+  assert.deepEqual(immutableBlocks, ['/assets/*.js', '/assets/*.css'], 'immutable chỉ cho JS/CSS, không cho HTML/phông/ảnh');
+  assert.ok(!blocks.some((block) => block.startsWith('/*\n') && /immutable/.test(block)), 'khối /* (HTML) không được immutable');
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(file), 'CSP không còn nguồn ngoài');
 });
 

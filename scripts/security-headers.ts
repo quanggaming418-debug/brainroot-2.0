@@ -48,6 +48,14 @@ export function buildContentSecurityPolicy(options: CspOptions): string {
 /** 7 ngày, không `immutable`: URL phông cố định nên vẫn có thể thay bằng cách đổi tên tệp/đợi hết hạn. */
 export const FONT_CACHE_CONTROL = 'public, max-age=604800';
 
+/**
+ * R2 (OQ-28a, PO đã duyệt): `immutable` CHỈ cho JS/CSS do Vite phát với băm nội dung trong tên tệp (`/assets/*.js|css`;
+ * `public/` không chứa .js/.css nên mọi tệp khớp đều có băm — `check-p2-build` kiểm lại trên từng bản build).
+ * KHÔNG áp cho HTML, `/assets/fonts/*` hay ảnh `public/` có URL cố định. Chưa kiểm cú pháp splat giữa đường dẫn trên Cloudflare
+ * Preview: nếu Cloudflare không khớp thì chỉ mất lợi ích cache (mặc định vẫn là revalidate), không hỏng nội dung.
+ */
+export const HASHED_ASSET_CACHE_CONTROL = 'public, max-age=31536000, immutable';
+
 export const PERMISSIONS_POLICY =
   'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()';
 
@@ -66,6 +74,12 @@ export function buildHeadersFile(options: CspOptions): string {
     '# P-3 (BR-T051): phông tự host có URL cố định (không băm) → cache 7 ngày, không đặt cờ bất biến; thay phông = đổi tên tệp.',
     '/assets/fonts/*',
     `  Cache-Control: ${FONT_CACHE_CONTROL}`,
+    '',
+    '# R2 (OQ-28a): JS/CSS có băm nội dung trong tên tệp → cache dài hạn bất biến.',
+    '/assets/*.js',
+    `  Cache-Control: ${HASHED_ASSET_CACHE_CONTROL}`,
+    '/assets/*.css',
+    `  Cache-Control: ${HASHED_ASSET_CACHE_CONTROL}`,
     '',
     '# Thư viện ảnh nội bộ: không lập chỉ mục (khớp robots.txt Disallow).',
     '/screenshots-16-9/*',

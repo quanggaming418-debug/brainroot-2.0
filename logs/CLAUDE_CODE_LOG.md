@@ -177,3 +177,12 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - **Kiểm thử thực tế** — lint, typecheck:all, unit 147/147, E2E mục tiêu 134/134, tràn ngang 32/32 + 16/16 (build DEMO + CSP), chứng nhận PNG/PDF (dev và build), build OFF/DEMO + isolation + check-p2-build + audit: PASS. NOT RUN: Full E2E, FULL, thiết bị thật, hiệu năng mobile, ván Ô ăn quan trọn vẹn trên mobile.
 - **Trạng thái Git** — đã commit cục bộ (PO nghiệm thu 03/12); NO PUSH/PR/MERGE/DEPLOY.
 - **Bàn giao** — `planning/R1_RELEASE_POLISH_REPORT.md` (checklist PO cho R2).
+
+## Session — 2026-12-03 — Claude Code — R2 Final Acceptance (BR-T053)
+- **Phạm vi** — Closeout R1 (3 commit cục bộ, nhánh `release/final-candidate`), RC FULL cục bộ, kiểm thử còn thiếu (ván Ô ăn quan trọn vẹn mobile, luồng chính), Final QA một lượt, kế hoạch phát hành.
+- **Git** — `release/final-candidate` @ `49b01cd`. R2 NOT COMMITTED. Giữ nguyên `docs/HACKATHON_BASELINE.md`, Phụ lục A SAFE_CHECKPOINT, `tools/`, `dist-full/`.
+- **Thay đổi và lý do** — `immutable` cho `/assets/*.js|css` (OQ-28a, PO duyệt), mô phỏng `*` giữa đường dẫn trong `serve-dist-headers.mjs`, test P-3 cập nhật; playbook ghi mặc định Responsive. Build FULL dùng tham chiếu OQ-19 `BR-RC1-PUBLICATION-20261124` vào thư mục tạm.
+- **Sai sót và sửa** — heredoc Python làm hỏng regex trong test/serve (escape) → sửa bằng Edit và chạy lại test; `audit-dist-contents` không có chế độ FULL nên báo 1 FAIL có chủ đích (100 thẻ).
+- **Kiểm thử thực tế** — lint, typecheck:all, unit 147/147, Full E2E 138/138, build OFF/DEMO/FULL + isolation + p2-build, smoke FULL 1440/1280/768/390, ván Ô ăn quan trọn vẹn (390/768/360/1440), ToD, chứng nhận PNG/PDF, luồng chính VI/EN: PASS. NOT RUN: thiết bị thật, Cloudflare Preview/Production.
+- **Trạng thái Git** — R2 NOT COMMITTED; NO PUSH/PR/MERGE/DEPLOY.
+- **Bàn giao** — `planning/R2_FINAL_ACCEPTANCE_REPORT.md` (bảng D1–D13, kế hoạch R3).
