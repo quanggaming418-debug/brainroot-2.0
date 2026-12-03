@@ -192,3 +192,7 @@ Các phiên Claude Code trước BR-T044 vẫn nằm trong [CODEX_LOG.md](CODEX_
 - Kiểm thử: headers/CSP/cache, 12 route + deep-link, 16 lượt desktop, VI/EN mobile/tablet nạp trang, Ô ăn quan trọn ván, ToD, chứng nhận PNG/PDF, redirect GitHub Pages, isolation FULL — PASS. NOT RUN: thiết bị thật, hiệu năng mobile.
 - Quyết định PO: xác nhận quyền artwork/mascot/logo và công bố FULL; cho push, Preview, merge, deploy.
 - Rủi ro đã ghi: merge vào `main` kích hoạt build production Git không-FULL (đã bị bản FULL thủ công thay thế).
+
+## 2026-12-03 — BR-T055 v2.0.1 Green Connect Image Hotfix
+- Bật 7 ảnh cộng đồng (PO xác nhận quyền), asset local, credit/nguồn tham chiếu; sửa 2 test; PR #29 merge `83a2482`; deploy FULL `b2df2d16`; tag `v2.0.1`.
+- Kiểm thử: 7/7 ảnh thẻ+modal, VI/EN, 1440/390, CSP, isolation FULL, E2E Green Connect 25/25, unit 147/147. NOT RUN: Full E2E (theo chỉ đạo).

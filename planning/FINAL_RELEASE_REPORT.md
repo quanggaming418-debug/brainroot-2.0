@@ -43,3 +43,9 @@ Repo https://github.com/quanggaming418-debug/brainroot-2.0 (`main`, tag `v2.0.0`
 
 ## 11. Trạng thái
 **PROJECT CLOSED — BRAINROOT RELEASED** (03/12/2026). Chuyển hướng GitHub Pages, production smoke PASS; không phát hiện lỗi chặn.
+
+## Phụ lục — v2.0.1 Green Connect Image Hotfix (03/12/2026)
+- Sự cố: production v2.0.0 hiển thị 7 ảnh cộng đồng Green Connect bằng minh họa trung tính (cờ quyền `allowRuntime=false`, ảnh chỉ có ở dev từ kit git-ignored).
+- PO xác nhận quyền dùng 7 ảnh và cho dùng trang nguồn làm tham chiếu (TD-17/OQ-22 phần ảnh Connect: RESOLVED). Đã bật 7 ảnh thẻ làm asset local `public/assets/green-connect/photos/`; 3 ảnh câu chuyện vẫn là minh họa trung tính (chưa được xác nhận). Fallback khi lỗi tải giữ nguyên.
+- PR #29 merge `83a2482`; tag `v2.0.1`; production FULL deployment `b2df2d16-c252-42f0-b1a2-213734e6778f` (deploy thủ công sau build Git `266942a4` không-FULL, không phục vụ). Rollback: `555438d4-3474-49e2-95b5-161694119464` (v2.0.0).
+- Kiểm thử: 7/7 ảnh trên thẻ và modal, 1440/390, VI/EN, không lỗi console/request, không tràn ngang; build FULL qua CSP; check-p2-build, check-oqv2-isolation --full PASS; E2E chỉ Green Connect 25/25; unit 147/147. Không chạy lại Full E2E.

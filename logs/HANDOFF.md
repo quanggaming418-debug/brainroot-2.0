@@ -502,3 +502,6 @@
 
 ## R3 — HOÀN TẤT (03/12/2026)
 PROJECT CLOSED. PR merge `0441323` → `main`; tag `v2.0.0`; production FULL deployment `555438d4-3474-49e2-95b5-161694119464`; smoke PASS. Báo cáo: `planning/FINAL_RELEASE_REPORT.md`. Việc còn lại chỉ là backlog sau phát hành. Cảnh báo: push vào `main` tự build production không-FULL từ Git; dùng `[CF-Pages-Skip]` cho commit tài liệu, deploy lại FULL nếu đổi mã.
+
+## v2.0.1 — HOÀN TẤT (03/12/2026)
+Green Connect: 7 ảnh cộng đồng khôi phục (PR #29, `83a2482`, tag `v2.0.1`, production `b2df2d16-c252-42f0-b1a2-213734e6778f`). Merge vào `main` vẫn tự build Git không-FULL: luôn deploy lại FULL ngay sau merge và kiểm bundle.
