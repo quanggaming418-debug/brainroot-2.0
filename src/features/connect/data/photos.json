@@ -27,11 +27,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/greenhub.webp",
+    "exactPhotoSourceUrl": "https://greenhub.org.vn/chung-tay-xay-dung-truong-hoc-khong-rac-thai-cung-hoc-vien-chinh-sach-va-phat-trien",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://greenhub.org.vn/chung-tay-xay-dung-truong-hoc-khong-rac-thai-cung-hoc-vien-chinh-sach-va-phat-trien"
   },
   {
     "id": "photo-guc",
@@ -44,11 +44,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/guc.webp",
+    "exactPhotoSourceUrl": "https://ulis.vnu.edu.vn/gioi-thieu-clb-ngoai-ngu-xanh-guc/",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://ulis.vnu.edu.vn/gioi-thieu-clb-ngoai-ngu-xanh-guc/"
   },
   {
     "id": "photo-story-kvc",
@@ -95,11 +95,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/keep-vietnam-clean.webp",
+    "exactPhotoSourceUrl": "https://keepvietnamclean.org/",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://keepvietnamclean.org/"
   },
   {
     "id": "photo-thx",
@@ -112,11 +112,11 @@
     },
     "fit": "contain",
     "objectPosition": "center",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/live-learn-the-he-xanh.webp",
+    "exactPhotoSourceUrl": "https://thehexanh.net/dien-dan-tham-van-thanh-nien-hanh-dong-vi-khi-hau-2/",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://thehexanh.net/dien-dan-tham-van-thanh-nien-hanh-dong-vi-khi-hau-2/"
   },
   {
     "id": "photo-neu",
@@ -129,11 +129,11 @@
     },
     "fit": "contain",
     "objectPosition": "center",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/neu-ngc.webp",
+    "exactPhotoSourceUrl": "https://vitamvocviet.vn/vi/trien-lam-plastic-talk-khi-nhua-len-tieng-khi-nghe-thuat-duoc-lay-cam-hung-tu-rac-thai-nhua-pj748.html",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://vitamvocviet.vn/vi/trien-lam-plastic-talk-khi-nhua-len-tieng-khi-nghe-thuat-duoc-lay-cam-hung-tu-rac-thai-nhua-pj748.html"
   },
   {
     "id": "photo-usth",
@@ -146,11 +146,11 @@
     },
     "fit": "cover",
     "objectPosition": "center 62%",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/usth-ecoclub.webp",
+    "exactPhotoSourceUrl": "https://usth.edu.vn/usth-eco-club-cau-lac-bo-cua-nhung-nha-hoat-dong-vi-moi-truong-8607/",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://usth.edu.vn/usth-eco-club-cau-lac-bo-cua-nhung-nha-hoat-dong-vi-moi-truong-8607/"
   },
   {
     "id": "photo-ynet",
@@ -163,10 +163,10 @@
     },
     "fit": "contain",
     "objectPosition": "center",
-    "rightsStatus": "unverified",
-    "allowRuntime": false,
-    "runtimePath": null,
-    "exactPhotoSourceUrl": null,
-    "credit": null
+    "rightsStatus": "confirmed-by-product-owner-20261203",
+    "allowRuntime": true,
+    "runtimePath": "assets/green-connect/photos/ynet.webp",
+    "exactPhotoSourceUrl": "https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html",
+    "credit": "Ảnh do đội Brainroot cung cấp, Product Owner xác nhận quyền sử dụng (03/12/2026). Trang nguồn tham chiếu: https://vntravel.org.vn/hoi-nghi-thanh-nien-viet-nam-ve-khi-hau-lcoy-viet-nam-2024-a5342.html"
   }
 ]

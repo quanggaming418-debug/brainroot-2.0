@@ -305,6 +305,7 @@ describe('photo rights and fallback', () => {
   test('when no photo can be loaded, every card, story and dialog falls back to a labelled illustration', async () => {
     const { ctx, page } = await open();
     await ctx.route('**/__connect-review/**', (route) => route.abort());
+    await ctx.route('**/assets/green-connect/photos/**', (route) => route.abort());
     await connect(page);
     await scrollThrough(page);
     await page.waitForTimeout(300);
@@ -318,11 +319,12 @@ describe('photo rights and fallback', () => {
     await ctx.close();
   });
 
-  test('review photos come only from the dev route', async () => {
+  test('7 community photos load from local assets; story photos come only from the dev route', async () => {
     const { ctx, page } = await open();
     await connect(page);
     const srcs = await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.gc-photo img')].map((i) => i.getAttribute('src')!));
-    assert.ok(srcs.length > 0 && srcs.every((s) => s.includes('/__connect-review/')));
+    assert.equal(srcs.filter((s) => s.includes('/assets/green-connect/photos/')).length, 7);
+    assert.ok(srcs.every((s) => s.includes('/assets/green-connect/photos/') || s.includes('/__connect-review/')));
     await ctx.close();
   });
 });
