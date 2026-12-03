@@ -1,6 +1,9 @@
 # PROJECT_STATE — Read before every agent run
 
 - **Updated:** 2026-12-03 · BR-T053 · R2 Final Acceptance (ACCEPTED_LOCAL, đã commit cục bộ; R3 chờ quyền công bố) · trước đó BR-T052 · R1 Release Polish (ACCEPTED_LOCAL, đã commit cục bộ; R2 Final Acceptance đang chạy) · trước đó BR-T050 · P-2 Security & Release Readiness (PO nghiệm thu có điều kiện, ACCEPTED_LOCAL, đã commit cục bộ) · trước đó BR-T049 · P-1 Engineering Foundation (PO đã nghiệm thu, đã commit cục bộ) · trước đó BR-T048 · Checkpoint P-0: PO đã nghiệm thu thiết kế desktop; đã commit cục bộ trên nhánh `checkpoint/desktop-ui-baseline` (tag local `desktop-ui-baseline-20261202`), CHƯA push/merge/phát hành. Production không đổi: FULL `702ff636-905f-4248-8259-92764ebf186a` (build từ `main` `64d750e`, PR #26); rollback `3c115ef7-01ba-4aeb-b4dd-b69a6da9746a`.
+- **v2.0.2 (BR-T056, 03/12/2026, DONE):** production = FULL `1f09262` (tag `v2.0.2`, deployment `34697043`); rollback `b2df2d16-c252-42f0-b1a2-213734e6778f`. Cả 10 ảnh Green Connect đã bật.
+- **v2.0.1 (BR-T055, 03/12/2026, DONE):** production = FULL `83a2482` (tag `v2.0.1`, deployment `b2df2d16-c252-42f0-b1a2-213734e6778f`); rollback `555438d4-3474-49e2-95b5-161694119464`. 7 ảnh Green Connect đã bật; 3 ảnh câu chuyện vẫn minh họa.
+- **R3 (BR-T054, 03/12/2026, DONE):** PROJECT CLOSED. Production `https://brainroot-55i.pages.dev` = FULL v2.0.0 (`0441323`, tag `v2.0.0`, deployment `555438d4-3474-49e2-95b5-161694119464`); rollback `702ff636-905f-4248-8259-92764ebf186a`. Xem `planning/FINAL_RELEASE_REPORT.md`.
 
 ## Trạng thái hiện hành (cập nhật 02/12/2026; các mục sau là snapshot 30/11 còn hiệu lực trừ khi được dòng đầu thay thế)
 

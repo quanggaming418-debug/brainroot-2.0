@@ -499,3 +499,12 @@
 - PO xác nhận quyền artwork/mascot/logo và công bố FULL 100 thẻ; cho push + Preview. Đã push `release/final-candidate` @ `282f0a7` (không merge/PR/deploy production).
 - Preview FULL (build thủ công từ `282f0a7`, `CF_PAGES=1`, 404.html đã xóa): https://4887d6d1.brainroot-55i.pages.dev (alias `release-final-candidate.brainroot-55i.pages.dev`). Header/CSP/immutable JS+CSS (splat giữa đường dẫn hoạt động)/font 7 ngày, robots/sitemap/canonical, deep-link 200, route desktop+mobile/tablet, ToD, Ô ăn quan trọn ván, chứng nhận PNG/PDF: PASS. Lưu ý: bản đầu deploy nhầm còn `404.html` → deep-link 404; đã sửa và deploy lại (phải luôn xóa `404.html` khi deploy Cloudflare thủ công, hoặc dùng `npm run build:full`).
 - Chờ PO cấp phép PR → merge `main` → build FULL từ commit merge → deploy production. Rollback: `702ff636-905f-4248-8259-92764ebf186a` (còn tồn tại).
+
+## R3 — HOÀN TẤT (03/12/2026)
+PROJECT CLOSED. PR merge `0441323` → `main`; tag `v2.0.0`; production FULL deployment `555438d4-3474-49e2-95b5-161694119464`; smoke PASS. Báo cáo: `planning/FINAL_RELEASE_REPORT.md`. Việc còn lại chỉ là backlog sau phát hành. Cảnh báo: push vào `main` tự build production không-FULL từ Git; dùng `[CF-Pages-Skip]` cho commit tài liệu, deploy lại FULL nếu đổi mã.
+
+## v2.0.1 — HOÀN TẤT (03/12/2026)
+Green Connect: 7 ảnh cộng đồng khôi phục (PR #29, `83a2482`, tag `v2.0.1`, production `b2df2d16-c252-42f0-b1a2-213734e6778f`). Merge vào `main` vẫn tự build Git không-FULL: luôn deploy lại FULL ngay sau merge và kiểm bundle.
+
+## v2.0.2 — HOÀN TẤT (03/12/2026)
+3 ảnh Green Stories bật (PR #30, `1f09262`, tag `v2.0.2`, production `34697043`). Cả 10 ảnh Green Connect hiển thị.

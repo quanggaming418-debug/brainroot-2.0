@@ -33,3 +33,6 @@
 | OQ-29 | **(R1, 02/12/2026, bố cục)** Mặc định Responsive thay Desktop-only để hoàn thiện mobile/tablet trước phát hành. | **ĐÃ QUYẾT (PO, brief R1 02/12/2026):** Responsive mặc định; `VITE_LAYOUT_MODE=desktop` bật lại Desktop-only; giữ UI desktop đã nghiệm thu | Product Owner | RESOLVED |
 
 **Protocol:** không giải quyết một open question bằng “AI suy ra”. Khi có quyết định, thêm record vào `docs/decisions/`, cập nhật PRD/TASKS và chuyển status `RESOLVED`.
+
+## Chốt R3 (03/12/2026, PO)
+OQ-19 (công bố 100 thẻ) và OQ-22/OQ-02 (artwork, mascot, logo, ảnh redesign) **RESOLVED**: PO xác nhận áp dụng cho phát hành chính thức v2.0.0. D3–D10 theo phương án A (xem `planning/R2_FINAL_ACCEPTANCE_REPORT.md`, `planning/FINAL_RELEASE_REPORT.md`). Còn lại là backlog sau phát hành.
