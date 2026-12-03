@@ -54,3 +54,9 @@ Repo https://github.com/quanggaming418-debug/brainroot-2.0 (`main`, tag `v2.0.0`
 - PO xác nhận quyền dùng 3 ảnh câu chuyện (Phúc Tân/KVC, LCOY 2024/YNet, Green Campus 2023/USTH) và nguồn tham chiếu là bài viết của từng câu chuyện. Bật làm asset local; giờ cả 10 ảnh Green Connect hiển thị thật. Fallback khi lỗi tải giữ nguyên.
 - PR #30 merge `1f09262`; tag `v2.0.2`; production FULL deployment `34697043` (deploy thủ công sau build Git `7ad32ac2` không-FULL, không phục vụ). Rollback: `b2df2d16-c252-42f0-b1a2-213734e6778f` (v2.0.1).
 - Kiểm thử: 10/10 ảnh, 1440/390, VI/EN, không lỗi; build FULL, check-p2-build, isolation FULL PASS; E2E chỉ Green Connect 25/25; production smoke route/headers/Ô ăn quan/chứng nhận PASS. Hai lần chạy Ô ăn quan đầu bị crash trình duyệt do tiến trình Chromium rò rỉ của công cụ kiểm thử; dọn tiến trình rồi chạy lại PASS.
+
+## Phụ lục — Đóng gói cuối (03/12/2026)
+
+- Hồ sơ đóng dự án được đưa vào `main` bằng PR `docs/closure-records` (cherry-pick 3 commit hồ sơ `[CF-Pages-Skip]`; không đổi mã). Sau merge, bản FULL được deploy lại thủ công từ đúng cây mã `v2.0.2` + hồ sơ để thay bản Git không-FULL.
+- Các nhánh đã merge được dọn theo Repository Hygiene: `hotfix/v2.0.1-green-connect-photos`, `hotfix/v2.0.2-green-stories-photos`, `release/final-candidate`, `docs/closure-records`. Tag `v2.0.0`, `v2.0.1`, `v2.0.2` được giữ.
+- Việc còn lại của Product Owner trên Cloudflare dashboard: tắt automatic production deployments cho `main` và ghim Node 24.
