@@ -319,12 +319,14 @@ describe('photo rights and fallback', () => {
     await ctx.close();
   });
 
-  test('7 community photos load from local assets; story photos come only from the dev route', async () => {
+  test('all 10 photos (7 cards + 3 stories) load from local assets, never from the dev review route', async () => {
     const { ctx, page } = await open();
     await connect(page);
+    await scrollThrough(page);
+    await page.waitForTimeout(300);
     const srcs = await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.gc-photo img')].map((i) => i.getAttribute('src')!));
-    assert.equal(srcs.filter((s) => s.includes('/assets/green-connect/photos/')).length, 7);
-    assert.ok(srcs.every((s) => s.includes('/assets/green-connect/photos/') || s.includes('/__connect-review/')));
+    assert.equal(srcs.length, 10);
+    assert.ok(srcs.every((s) => s.includes('/assets/green-connect/photos/')));
     await ctx.close();
   });
 });
